@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Repaso Básico de HTML - Guía de Etiquetas</title>
+</head>
+
+<body>
+
+    <!-- ==========================================
+         1. ENCABEZADOS (Headings: h1 a h6)
+         ========================================== -->
+    <h1>1. Encabezado de nivel 1 (h1) - Título principal</h1>
+    <h2>Encabezado de nivel 2 (h2) - Subtítulo</h2>
+    <h3>Encabezado de nivel 3 (h3)</h3>
+    <h4>Encabezado de nivel 4 (h4)</h4>
+    <h5>Encabezado de nivel 5 (h5)</h5>
+    <h6>Encabezado de nivel 6 (h6) - El más pequeño</h6>
+
+    <hr /> <!-- Línea divisoria horizontal -->
+
+    <!-- ==========================================
+         2. PÁRRAFOS Y FORMATO DE TEXTO
+         ========================================== -->
+    <h2>2. Párrafos y formato de texto</h2>
+
+    <p>Esto es un párrafo normal usando la etiqueta <code>&lt;p&gt;</code>.</p>
+
+    <p>
+        Dentro de un párrafo podemos aplicar distintos formatos:<br />
+        <strong>Texto importante en negrita (&lt;strong&gt;)</strong> o <b>negrita visual (&lt;b&gt;)</b>.<br />
+        <em>Texto enfatizado en cursiva (&lt;em&gt;)</em> o <i>cursiva visual (&lt;i&gt;)</i>.<br />
+        <u>Texto subrayado (&lt;u&gt;)</u>.<br />
+        <mark>Texto resaltado (&lt;mark&gt;)</mark>.<br />
+        <small>Texto pequeño (&lt;small&gt;)</small>.<br />
+        <del>Texto tachado/eliminado (&lt;del&gt;)</del>.<br />
+        Subíndice: H<sub>2</sub>O (&lt;sub&gt;) y Superíndice: E = mc<sup>2</sup> (&lt;sup&gt;).
+    </p>
+
+    <!-- Citas y texto preformateado -->
+    <blockquote>
+        "Esto es una cita en bloque usando la etiqueta &lt;blockquote&gt;."
+    </blockquote>
+
+    <pre>
+Texto preformateado (&lt;pre&gt;):
+    Respeta los espacios     en blanco
+    y los saltos de línea tal cual se escriben.
+    </pre>
+
+    <hr />
+
+    <!-- ==========================================
+         3. ENLACES (Links)
+         ========================================== -->
+    <h2>3. Enlaces (&lt;a&gt;)</h2>
+
+    <ul>
+        <li>
+            <!-- Enlace externo que abre en pestaña nueva -->
+            <a href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank">
+                Ir a la documentación de HTML (abre en nueva pestaña con target="_blank")
+            </a>
+        </li>
+        <li>
+            <!-- Enlace a otro archivo del proyecto -->
+            <a href="index.html">Ir al archivo index.html</a>
+        </li>
+        <li>
+            <!-- Enlace interno (ancla) -->
+            <a href="#seccion-formulario">Ir abajo a la sección de Formularios</a>
+        </li>
+    </ul>
+
+    <hr />
+
+    <!-- ==========================================
+         4. IMÁGENES (&lt;img&gt;)
+         ========================================== -->
+    <h2>4. Imágenes (&lt;img&gt;)</h2>
+    <p>Se usa el atributo <code>src</code> para la ruta y <code>alt</code> como texto alternativo:</p>
+
+    <img src="https://via.placeholder.com/250x120?text=Ejemplo+Imagen+HTML"
+         alt="Imagen de ejemplo de 250x120 píxeles"
+         width="250"
+         height="120" />
+
+    <hr />
+
+    <!-- ==========================================
+         5. LISTAS (Desordenadas, Ordenadas y de Definición)
+         ========================================== -->
+    <h2>5. Listas</h2>
+
+    <h3>Lista desordenada (&lt;ul&gt; - con viñetas)</h3>
+    <ul>
+        <li>Elemento 1</li>
+        <li>Elemento 2</li>
+        <li>Elemento 3
+            <ul>
+                <li>Subelemento 3.1 (lista anidada)</li>
+                <li>Subelemento 3.2</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h3>Lista ordenada (&lt;ol&gt; - numerada)</h3>
+    <ol>
+        <li>Primer paso</li>
+        <li>Segundo paso</li>
+        <li>Tercer paso</li>
+    </ol>
+
+    <h3>Lista de definición (&lt;dl&gt;, &lt;dt&gt;, &lt;dd&gt;)</h3>
+    <dl>
+        <dt><strong>HTML</strong></dt>
+        <dd>Lenguaje de Marcado de Hipertexto para estructurar páginas web.</dd>
+        <dt><strong>CSS</strong></dt>
+        <dd>Hojas de Estilo en Cascada para dar diseño visual.</dd>
+    </dl>
+
+    <hr />
+
+    <!-- ==========================================
+         6. TABLAS (&lt;table&gt;)
+         ========================================== -->
+    <h2>6. Tablas (&lt;table&gt;)</h2>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <caption>Ejemplo de tabla de usuarios</caption>
+        <thead>
+            <tr>
+                <th>Nombre (&lt;th&gt;)</th>
+                <th>Edad</th>
+                <th>País</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Ana (&lt;td&gt;)</td>
+                <td>28</td>
+                <td>España</td>
+            </tr>
+            <tr>
+                <td>Carlos</td>
+                <td>34</td>
+                <td>México</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3">Pie de tabla (&lt;tfoot&gt; con colspan="3")</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <hr />
+
+    <!-- ==========================================
+         7. CONTENEDORES Y ETIQUETAS SEMÁNTICAS
+         ========================================== -->
+    <h2>7. Contenedores (&lt;div&gt;, &lt;span&gt; y semánticas)</h2>
+
+    <div>
+        <p>
+            Un <code>&lt;div&gt;</code> es un contenedor de bloque genérico, mientras que un
+            <span><code>&lt;span&gt;</code> es un contenedor en línea</span> dentro de un texto.
+        </p>
+    </div>
+
+    <header>
+        <strong>&lt;header&gt;:</strong> Cabecera de la página o sección.
+    </header>
+    <nav>
+        <strong>&lt;nav&gt;:</strong> Barra o menú de navegación.
+    </nav>
+    <main>
+        <section>
+            <strong>&lt;section&gt;:</strong> Sección temática del documento.
+            <article>
+                <strong>&lt;article&gt;:</strong> Contenido independiente (ej. una noticia o post).
+            </article>
+        </section>
+        <aside>
+            <strong>&lt;aside&gt;:</strong> Contenido lateral o secundario.
+        </aside>
+    </main>
+
+    <hr />
+
+    <!-- ==========================================
+         8. FORMULARIOS (&lt;form&gt;)
+         ========================================== -->
+    <h2 id="seccion-formulario">8. Formularios (&lt;form&gt;)</h2>
+
+    <form action="#" method="post">
+        <fieldset>
+            <legend>Datos de contacto</legend>
+
+            <!-- Campo de texto -->
+            <p>
+                <label for="nombre">Nombre:</label><br />
+                <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre..." required />
+            </p>
+
+            <!-- Correo electrónico -->
+            <p>
+                <label for="email">Correo electrónico:</label><br />
+                <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" />
+            </p>
+
+            <!-- Contraseña -->
+            <p>
+                <label for="password">Contraseña:</label><br />
+                <input type="password" id="password" name="password" />
+            </p>
+
+            <!-- Número -->
+            <p>
+                <label for="edad">Edad:</label><br />
+                <input type="number" id="edad" name="edad" min="1" max="120" />
+            </p>
+
+            <!-- Fecha -->
+            <p>
+                <label for="fecha">Fecha de nacimiento:</label><br />
+                <input type="date" id="fecha" name="fecha" />
+            </p>
+
+            <!-- Radio buttons (opción única) -->
+            <p>
+                Turno preferido:<br />
+                <input type="radio" id="manana" name="turno" value="manana" checked />
+                <label for="manana">Mañana</label>
+                <input type="radio" id="tarde" name="turno" value="tarde" />
+                <label for="tarde">Tarde</label>
+            </p>
+
+            <!-- Checkboxes (opción múltiple) -->
+            <p>
+                Lenguajes que estudias:<br />
+                <input type="checkbox" id="chk-html" name="lenguajes" value="html" checked />
+                <label for="chk-html">HTML</label>
+                <input type="checkbox" id="chk-css" name="lenguajes" value="css" />
+                <label for="chk-css">CSS</label>
+                <input type="checkbox" id="chk-js" name="lenguajes" value="js" />
+                <label for="chk-js">JavaScript</label>
+            </p>
+
+            <!-- Lista desplegable (select) -->
+            <p>
+                <label for="pais">País:</label><br />
+                <select id="pais" name="pais">
+                    <option value="es">España</option>
+                    <option value="mx">México</option>
+                    <option value="ar">Argentina</option>
+                    <option value="co">Colombia</option>
+                </select>
+            </p>
+
+            <!-- Área de texto multilínea -->
+            <p>
+                <label for="mensaje">Comentarios:</label><br />
+                <textarea id="mensaje" name="mensaje" rows="4" cols="40" placeholder="Escribe un comentario..."></textarea>
+            </p>
+
+            <!-- Botones -->
+            <p>
+                <button type="submit">Enviar formulario</button>
+                <button type="reset">Limpiar campos</button>
+            </p>
+        </fieldset>
+    </form>
+
+    <hr />
+
+    <!-- ==========================================
+         9. DETALLES INTERACTIVOS (&lt;details&gt; y &lt;summary&gt;)
+         ========================================== -->
+    <h2>9. Acordeón nativo (&lt;details&gt;)</h2>
+    <details>
+        <summary>Haz clic aquí para ver más información oculta</summary>
+        <p>Este texto estaba oculto y se despliega sin necesidad de usar JavaScript gracias a la etiqueta <code>&lt;details&gt;</code>.</p>
+    </details>
+
+    <hr />
+
+    <footer>
+        <p><small>&lt;footer&gt;: Pie de página del documento de repaso HTML.</small></p>
+    </footer>
+
+</body>
+
+</html>
+
