@@ -4,10 +4,16 @@ body {
 
 .flex-container {
     border: 1px solid black;
-    display: flex;
-    background-color: white;
+    background: #ccc;
     padding: 20px;
     display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    align-content: center;
+    width: 80%;
+    height: 600px;
+    margin: 0 auto;
+
 }
 
 .caja {
@@ -16,9 +22,27 @@ body {
     color: black;
     font-family: 'Courier New', Courier, monospace;
     font-weight: bold;
-    width: 120px;
-    height: 120px;
-    line-height: 120px;
+    width: 200px;
+    height: 200px;
+    line-height: 200px;
     text-align: center;
     margin: 5px;
+}
+
+.c1 {
+    background-color: blue;
+    order: 3;
+    flex-grow: 1;
+}
+
+.c2 {
+    background-color: green;
+    order: 1;
+    flex-grow: 3;
+}
+
+.c3 {
+    background-color: red;
+    order: 1;
+    flex-grow: 1;
 }

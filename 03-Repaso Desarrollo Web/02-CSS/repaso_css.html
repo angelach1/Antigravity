@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guía Visual de Repaso - CSS Básico</title>
+    <link rel="stylesheet" href="repaso_css.css" />
+</head>
+
+<body>
+    <header class="cabecera-principal">
+        <h1>Guía Práctica de Repaso: CSS Esencial</h1>
+        <p>Ejemplos visuales de las propiedades más utilizadas en hojas de estilo CSS</p>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- ==========================================
+             1. SELECTORES BÁSICOS (Etiqueta, Clase, ID)
+             ========================================== -->
+        <section class="tarjeta">
+            <h2>1. Selectores básicos (Etiqueta, <code>.clase</code> e <code>#id</code>)</h2>
+            <p>Este párrafo tiene el estilo general aplicado por selector de etiqueta (<code>p</code>).</p>
+            <p class="texto-destacado">
+                Este párrafo usa un selector de <strong>clase</strong> (<code>.texto-destacado</code>), que se puede reutilizar en varios elementos.
+            </p>
+            <p id="elemento-unico">
+                Este párrafo usa un selector de <strong>ID</strong> (<code>#elemento-unico</code>), pensado para un único elemento en toda la página.
+            </p>
+        </section>
+
+        <!-- ==========================================
+             2. PROPIEDADES DE TEXTO Y TIPOGRAFÍA
+             ========================================== -->
+        <section class="tarjeta">
+            <h2>2. Tipografía y formato de texto</h2>
+            <p class="fuente-serif"><code>font-family: Georgia, serif; font-size: 20px;</code></p>
+            <p class="texto-centrado"><code>text-align: center; text-transform: uppercase; letter-spacing: 3px;</code></p>
+            <p class="texto-sombra">Texto con sombra usando <code>text-shadow: 2px 2px 4px rgba(0,0,0,0.3);</code></p>
+        </section>
+
+        <!-- ==========================================
+             3. COLORES, FONDOS Y DEGRADADOS
+             ========================================== -->
+        <section class="tarjeta">
+            <h2>3. Colores y fondos (<code>color</code> y <code>background</code>)</h2>
+            <div class="galeria-colores">
+                <div class="muestra-color bg-hex">
+                    <strong>Hexadecimal</strong><br />
+                    <code>#2563eb</code>
+                </div>
+                <div class="muestra-color bg-rgba">
+                    <strong>RGBA (con opacidad)</strong><br />
+                    <code>rgba(22, 163, 74, 0.85)</code>
+                </div>
+                <div class="muestra-color bg-degradado">
+                    <strong>Degradado lineal</strong><br />
+                    <code>linear-gradient(...)</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4. EL MODELO DE CAJA (Box Model)
+             ========================================== -->
+        <section class="tarjeta">
+            <h2>4. El Modelo de Caja (<code>margin</code>, <code>border</code>, <code>padding</code>, <code>border-radius</code>)</h2>
+            <p>Toda etiqueta HTML es una caja compuesta por margen externo (<code>margin</code>), borde (<code>border</code>), relleno interno (<code>padding</code>) y contenido:</p>
+
+            <div class="zona-modelo-caja">
+                <div class="caja-ejemplo">
+                    <strong>Contenido de la caja</strong><br />
+                    <code>width: 80%</code> | <code>margin: 20px auto</code> (centrada)<br />
+                    <code>padding: 25px</code> (espacio interior)<br />
+                    <code>border: 3px dashed #1e293b</code> | <code>border-radius: 12px</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             5. DISPLAY (block, inline, inline-block)
+             ========================================== -->
+        <section class="tarjeta">
+            <h2>5. Tipos de visualización (<code>display</code>)</h2>
+
+            <h3><code>display: block;</code> (Ocupa todo el ancho disponible y salta de línea)</h3>
+            <div class="demo-block">Caja Block 1</div>
+            <div class="demo-block">Caja Block 2</div>
+
+            <h3><code>display: inline-block;</code> (En la misma línea pero respeta <code>width</code>, <code>height</code> y <code>padding</code>)</h3>
+            <div>
+                <span class="demo-inline-block">Inline-Block 1</span>
+                <span class="demo-inline-block">Inline-Block 2</span>
+                <span class="demo-inline-block">Inline-Block 3</span>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             6. FLOTADOS (float y clear / clearfix)
+             ========================================== -->
+        <section class="tarjeta">
+            <h2>6. Maquetación clásica con <code>float</code> y <code>clear: both</code></h2>
+            <p>Permite colocar cajas a la izquierda o derecha y limpiar el flotado con <code>clear: both</code>:</p>
+
+            <div class="contenedor-float">
+                <div class="columna-izquierda">
+                    <strong>Contenido principal</strong><br />
+                    <code>float: left; width: 68%;</code>
+                </div>
+                <aside class="columna-derecha">
+                    <strong>Barra lateral</strong><br />
+                    <code>float: right; width: 28%;</code>
+                </aside>
+                <!-- Limpiador de flotados -->
+                <div class="clearfix"></div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             7. POSICIONAMIENTO (position: relative y absolute)
+             ========================================== -->
+        <section class="tarjeta">
+            <h2>7. Posicionamiento (<code>position: relative</code> y <code>absolute</code>)</h2>
+            <p>Un hijo con <code>position: absolute</code> se coloca respecto a su contenedor padre si el padre tiene <code>position: relative</code>:</p>
+
+            <div class="caja-padre-relativa">
+                Contenedor padre (<code>position: relative; height: 130px;</code>)
+                <div class="etiqueta-absoluta">
+                    Hijo con <code>position: absolute; top: 10px; right: 10px;</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             8. PSEUDOCLASES (:hover, :focus) Y TRANSICIONES
+             ========================================== -->
+        <section class="tarjeta">
+            <h2>8. Pseudoclases (<code>:hover</code>, <code>:focus</code>), sombras y transiciones</h2>
+            <p>Pasa el ratón por encima del botón o haz clic en el campo de texto para ver el cambio animado con <code>transition</code>:</p>
+
+            <div class="demo-interactiva">
+                <button type="button" class="boton-animado">Pasa el ratón por aquí (:hover)</button>
+                <input type="text" class="input-animado" placeholder="Haz clic aquí para ver :focus" />
+            </div>
+        </section>
+
+    </main>
+</body>
+
+</html>
+

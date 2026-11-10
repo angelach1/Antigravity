@@ -1,0 +1,300 @@
+/* =========================================================
+   RESET BÁSICO Y ESTILOS GENERALES
+   ========================================================= */
+* {
+    box-sizing: border-box; /* Incluye padding y border dentro del width/height total */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+    padding-bottom: 50px;
+}
+
+.cabecera-principal {
+    background-color: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-bottom: 30px;
+    border-bottom: 4px solid #3b82f6;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 960px;
+    margin: 0 auto; /* Centra el contenedor horizontalmente */
+}
+
+.tarjeta {
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); /* Sombra suave en la caja */
+}
+
+.tarjeta h2 {
+    color: #0f172a;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+}
+
+.tarjeta h3 {
+    font-size: 0.95rem;
+    color: #475569;
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+code {
+    background-color: #e2e8f0;
+    color: #0f172a;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+
+/* =========================================================
+   1. SELECTORES BÁSICOS (Clase e ID)
+   ========================================================= */
+/* Selector de clase: empieza por punto (.) */
+.texto-destacado {
+    background-color: #fef9c3;
+    border-left: 4px solid #eab308;
+    padding: 10px 12px;
+    margin: 10px 0;
+}
+
+/* Selector de ID: empieza por almohadilla (#) */
+#elemento-unico {
+    background-color: #dbeafe;
+    border-left: 4px solid #2563eb;
+    padding: 10px 12px;
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   2. TIPOGRAFÍA Y TEXTO
+   ========================================================= */
+.fuente-serif {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 20px;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.texto-centrado {
+    text-align: center;
+    text-transform: uppercase; /* Convierte el texto a MAYÚSCULAS */
+    letter-spacing: 2px;       /* Espacio entre letras */
+    background-color: #f8fafc;
+    padding: 8px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 10px;
+}
+
+.texto-sombra {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1d4ed8;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25); /* Desplazamiento X, Y, desenfoque, color */
+}
+
+
+/* =========================================================
+   3. COLORES, FONDOS Y DEGRADADOS
+   ========================================================= */
+.galeria-colores {
+    text-align: center;
+}
+
+.muestra-color {
+    display: inline-block;
+    width: 31%;
+    min-width: 200px;
+    color: white;
+    padding: 20px 10px;
+    margin: 5px 1%;
+    border-radius: 6px;
+    vertical-align: top;
+}
+
+.muestra-color code {
+    background-color: rgba(0, 0, 0, 0.25);
+    color: white;
+}
+
+.bg-hex {
+    background-color: #2563eb;
+}
+
+.bg-rgba {
+    background-color: rgba(22, 163, 74, 0.85);
+}
+
+.bg-degradado {
+    background: linear-gradient(135deg, #9333ea, #ec4899);
+}
+
+
+/* =========================================================
+   4. MODELO DE CAJA (Box Model: margin, border, padding)
+   ========================================================= */
+.zona-modelo-caja {
+    background-color: #e2e8f0; /* Fondo gris para ver el margin exterior */
+    padding: 5px;
+    margin-top: 10px;
+    border-radius: 6px;
+}
+
+.caja-ejemplo {
+    width: 80%;
+    margin: 20px auto;             /* 20px arriba/abajo y 'auto' a los lados para centrar */
+    padding: 25px;                 /* Espacio interno entre el texto y el borde */
+    background-color: #dcfce7;
+    border: 3px dashed #15803d;    /* Grosor, estilo y color del borde */
+    border-radius: 12px;           /* Esquinas redondeadas */
+    text-align: center;
+}
+
+
+/* =========================================================
+   5. DISPLAY (block vs inline-block)
+   ========================================================= */
+.demo-block {
+    display: block;
+    background-color: #3b82f6;
+    color: white;
+    padding: 10px;
+    margin-bottom: 6px;
+    border-radius: 4px;
+}
+
+.demo-inline-block {
+    display: inline-block;
+    width: 180px;
+    background-color: #0d9488;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    margin-right: 8px;
+    border-radius: 4px;
+}
+
+
+/* =========================================================
+   6. FLOTADOS (float y clearfix)
+   ========================================================= */
+.contenedor-float {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 6px;
+}
+
+.columna-izquierda {
+    float: left;
+    width: 68%;
+    background-color: #bfdbfe;
+    padding: 20px;
+    border-radius: 4px;
+}
+
+.columna-derecha {
+    float: right;
+    width: 28%;
+    background-color: #fed7aa;
+    padding: 20px;
+    border-radius: 4px;
+}
+
+/* Limpia los flotados para que el contenedor padre no pierda su altura */
+.clearfix {
+    clear: both;
+}
+
+
+/* =========================================================
+   7. POSICIONAMIENTO (position: relative y absolute)
+   ========================================================= */
+.caja-padre-relativa {
+    position: relative; /* Sirve de referencia para los hijos absolutos */
+    height: 130px;
+    background-color: #e0e7ff;
+    border: 2px solid #6366f1;
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 6px;
+}
+
+.etiqueta-absoluta {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #dc2626;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.etiqueta-absoluta code {
+    background-color: rgba(0, 0, 0, 0.25);
+    color: white;
+}
+
+
+/* =========================================================
+   8. PSEUDOCLASES (:hover, :focus) Y TRANSICIONES
+   ========================================================= */
+.demo-interactiva {
+    margin-top: 15px;
+}
+
+.boton-animado {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 15px;
+    /* Suaviza el cambio de color y transformación durante 0.25 segundos */
+    transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* :hover se activa al pasar el cursor por encima */
+.boton-animado:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.4);
+}
+
+.input-animado {
+    padding: 11px 14px;
+    font-size: 1rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+    width: 280px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* :focus se activa cuando el usuario hace clic dentro del input */
+.input-animado:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+

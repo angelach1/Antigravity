@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guía Visual de Repaso - CSS Flexbox</title>
+    <link rel="stylesheet" href="repaso_flexbox.css" />
+</head>
+
+<body>
+    <header class="cabecera">
+        <h1>Guía Práctica de Repaso: CSS Flexbox</h1>
+        <p>Ejemplos visuales de las propiedades del contenedor (padre) y de los elementos (hijos)</p>
+    </header>
+
+    <main class="contenedor-principal">
+
+        <!-- ==========================================
+             1. FLEX-DIRECTION (Dirección del eje principal)
+             ========================================== -->
+        <section class="bloque">
+            <h2>1. Dirección de los elementos (<code>flex-direction</code>)</h2>
+            <p>Define cuál es el eje principal en el que se colocan los elementos hijos.</p>
+
+            <h3><code>flex-direction: row;</code> (Por defecto: en fila de izquierda a derecha)</h3>
+            <div class="flex-demo dir-row">
+                <div class="item c1">Caja 1</div>
+                <div class="item c2">Caja 2</div>
+                <div class="item c3">Caja 3</div>
+            </div>
+
+            <h3><code>flex-direction: row-reverse;</code> (En fila invertida: derecha a izquierda)</h3>
+            <div class="flex-demo dir-row-reverse">
+                <div class="item c1">Caja 1</div>
+                <div class="item c2">Caja 2</div>
+                <div class="item c3">Caja 3</div>
+            </div>
+
+            <h3><code>flex-direction: column;</code> (En columna: de arriba a abajo)</h3>
+            <div class="flex-demo dir-column">
+                <div class="item c1">Caja 1</div>
+                <div class="item c2">Caja 2</div>
+                <div class="item c3">Caja 3</div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             2. FLEX-WRAP Y GAP (Salto de línea y espaciado)
+             ========================================== -->
+        <section class="bloque">
+            <h2>2. Salto de línea y separación (<code>flex-wrap</code> y <code>gap</code>)</h2>
+            <p>Por defecto (<code>nowrap</code>), Flexbox encoge las cajas para que quepan en una sola línea. Con <code>wrap</code> saltan a la siguiente fila cuando no hay espacio.</p>
+
+            <h3><code>flex-flow: row wrap;</code> + <code>gap: 15px;</code></h3>
+            <div class="flex-demo wrap-demo">
+                <div class="item-fijo c1">1 (180px)</div>
+                <div class="item-fijo c2">2 (180px)</div>
+                <div class="item-fijo c3">3 (180px)</div>
+                <div class="item-fijo c4">4 (180px)</div>
+                <div class="item-fijo c1">5 (180px)</div>
+                <div class="item-fijo c2">6 (180px)</div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3. JUSTIFY-CONTENT (Alineación en eje principal / horizontal)
+             ========================================== -->
+        <section class="bloque">
+            <h2>3. Alineación en el eje principal (<code>justify-content</code>)</h2>
+            <p>Distribuye el espacio libre a lo largo del eje principal (horizontal cuando es <code>row</code>).</p>
+
+            <h3><code>justify-content: flex-start;</code> (Al inicio - por defecto)</h3>
+            <div class="flex-demo jc-start">
+                <div class="item c1">Caja 1</div>
+                <div class="item c2">Caja 2</div>
+                <div class="item c3">Caja 3</div>
+            </div>
+
+            <h3><code>justify-content: center;</code> (Centrados)</h3>
+            <div class="flex-demo jc-center">
+                <div class="item c1">Caja 1</div>
+                <div class="item c2">Caja 2</div>
+                <div class="item c3">Caja 3</div>
+            </div>
+
+            <h3><code>justify-content: flex-end;</code> (Al final)</h3>
+            <div class="flex-demo jc-end">
+                <div class="item c1">Caja 1</div>
+                <div class="item c2">Caja 2</div>
+                <div class="item c3">Caja 3</div>
+            </div>
+
+            <h3><code>justify-content: space-between;</code> (Extremos pegados, espacio igual entre cajas)</h3>
+            <div class="flex-demo jc-between">
+                <div class="item c1">Caja 1</div>
+                <div class="item c2">Caja 2</div>
+                <div class="item c3">Caja 3</div>
+            </div>
+
+            <h3><code>justify-content: space-around;</code> (Espacio alrededor de cada caja)</h3>
+            <div class="flex-demo jc-around">
+                <div class="item c1">Caja 1</div>
+                <div class="item c2">Caja 2</div>
+                <div class="item c3">Caja 3</div>
+            </div>
+
+            <h3><code>justify-content: space-evenly;</code> (Espacio exactamente idéntico en bordes y entre cajas)</h3>
+            <div class="flex-demo jc-evenly">
+                <div class="item c1">Caja 1</div>
+                <div class="item c2">Caja 2</div>
+                <div class="item c3">Caja 3</div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4. ALIGN-ITEMS (Alineación en eje secundario / vertical)
+             ========================================== -->
+        <section class="bloque">
+            <h2>4. Alineación en el eje secundario (<code>align-items</code>)</h2>
+            <p>Alinea las cajas en el eje perpendicular (vertical cuando <code>flex-direction</code> es <code>row</code>).</p>
+
+            <h3><code>align-items: center;</code> (Centrado vertical) + <code>justify-content: center;</code></h3>
+            <div class="flex-demo alto ai-center">
+                <div class="item c1">Caja 1</div>
+                <div class="item c2">Centrado perfecto</div>
+                <div class="item c3">Caja 3</div>
+            </div>
+
+            <h3><code>align-items: flex-start;</code> (Arriba) vs <code>align-self</code> individual</h3>
+            <div class="flex-demo alto ai-start">
+                <div class="item c1">Arriba (flex-start)</div>
+                <div class="item c2 self-center">Hijo con <code>align-self: center</code></div>
+                <div class="item c3 self-end">Hijo con <code>align-self: flex-end</code></div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             5. PROPIEDADES DE LOS HIJOS (order, flex-grow, flex-basis)
+             ========================================== -->
+        <section class="bloque">
+            <h2>5. Propiedades de los elementos hijos (<code>order</code>, <code>flex-grow</code>, <code>flex-basis</code>)</h2>
+
+            <h3>A) Cambiar el orden visual con <code>order</code> (sin tocar el HTML)</h3>
+            <p>En el HTML están escritas como 1, 2 y 3, pero mediante CSS cambiamos su propiedad <code>order</code>:</p>
+            <div class="flex-demo">
+                <div class="item c1 orden-3">1º en HTML (<code>order: 3</code>)</div>
+                <div class="item c2 orden-1">2º en HTML (<code>order: 1</code>)</div>
+                <div class="item c3 orden-2">3º en HTML (<code>order: 2</code>)</div>
+            </div>
+
+            <h3>B) Repartir el espacio sobrante con <code>flex-grow</code></h3>
+            <p>La Caja 2 tiene <code>flex-grow: 3</code> (crece el triple que las laterales con <code>flex-grow: 1</code>):</p>
+            <div class="flex-demo">
+                <div class="item c1 grow-1"><code>flex-grow: 1</code></div>
+                <div class="item c2 grow-3"><code>flex-grow: 3</code></div>
+                <div class="item c3 grow-1"><code>flex-grow: 1</code></div>
+            </div>
+
+            <h3>C) Tamaño base con <code>flex-basis</code> y atajo <code>flex</code></h3>
+            <p><code>flex: 1 1 200px</code> equivale a <code>flex-grow: 1; flex-shrink: 1; flex-basis: 200px;</code></p>
+            <div class="flex-demo">
+                <div class="item c4 flex-atajo"><code>flex: 1 1 200px</code></div>
+                <div class="item c1 flex-atajo-doble"><code>flex: 2 1 200px</code></div>
+            </div>
+        </section>
+
+    </main>
+</body>
+
+</html>
+

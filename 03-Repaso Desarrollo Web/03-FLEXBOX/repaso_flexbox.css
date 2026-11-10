@@ -1,0 +1,206 @@
+/* =========================================================
+   ESTILOS GENERALES DE LA PÁGINA DE REPASO FLEXBOX
+   ========================================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f4ec;
+    color: #222;
+    line-height: 1.5;
+    padding-bottom: 50px;
+}
+
+.cabecera {
+    background-color: #1e293b;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-bottom: 30px;
+}
+
+.contenedor-principal {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.bloque {
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.bloque h2 {
+    color: #0f172a;
+    margin-bottom: 8px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 6px;
+}
+
+.bloque h3 {
+    font-size: 1rem;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    color: #334155;
+}
+
+code {
+    background-color: #e2e8f0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* =========================================================
+   CONTENEDOR FLEX BASE Y CAJAS HIJAS
+   ========================================================= */
+.flex-demo {
+    display: flex; /* Activa Flexbox en el contenedor padre */
+    background-color: #cbd5e1;
+    border: 2px dashed #475569;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.item,
+.item-fijo {
+    color: white;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    padding: 15px 20px;
+    margin: 5px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.item code {
+    background-color: rgba(0, 0, 0, 0.25);
+    color: #fff;
+}
+
+/* Colores para distinguir cada caja */
+.c1 { background-color: #2563eb; } /* Azul */
+.c2 { background-color: #16a34a; } /* Verde */
+.c3 { background-color: #dc2626; } /* Rojo */
+.c4 { background-color: #9333ea; } /* Morado */
+
+
+/* =========================================================
+   1. FLEX-DIRECTION (Dirección del eje principal)
+   ========================================================= */
+.dir-row {
+    flex-direction: row; /* Izquierda a derecha (valor por defecto) */
+}
+
+.dir-row-reverse {
+    flex-direction: row-reverse; /* Derecha a izquierda */
+}
+
+.dir-column {
+    flex-direction: column; /* De arriba hacia abajo */
+}
+
+
+/* =========================================================
+   2. FLEX-WRAP Y GAP (Multilínea y separación)
+   ========================================================= */
+.wrap-demo {
+    /* flex-flow combina flex-direction y flex-wrap en una sola línea */
+    flex-flow: row wrap;
+    gap: 15px; /* Espacio limpio entre filas y columnas sin depender de margin */
+}
+
+.item-fijo {
+    width: 180px;
+    margin: 0; /* Usamos el gap del padre en lugar de margin */
+}
+
+
+/* =========================================================
+   3. JUSTIFY-CONTENT (Alineación en el eje principal)
+   ========================================================= */
+.jc-start {
+    justify-content: flex-start;
+}
+
+.jc-center {
+    justify-content: center;
+}
+
+.jc-end {
+    justify-content: flex-end;
+}
+
+.jc-between {
+    justify-content: space-between;
+}
+
+.jc-around {
+    justify-content: space-around;
+}
+
+.jc-evenly {
+    justify-content: space-evenly;
+}
+
+
+/* =========================================================
+   4. ALIGN-ITEMS Y ALIGN-SELF (Alineación en eje secundario)
+   ========================================================= */
+.alto {
+    height: 180px; /* Damos altura al contenedor para ver la alineación vertical */
+}
+
+.ai-center {
+    justify-content: center;
+    align-items: center;
+}
+
+.ai-start {
+    align-items: flex-start;
+}
+
+/* Propiedad align-self: sobrescribe align-items solo para ese hijo */
+.self-center {
+    align-self: center;
+}
+
+.self-end {
+    align-self: flex-end;
+}
+
+
+/* =========================================================
+   5. PROPIEDADES DE LOS ELEMENTOS HIJOS (order, flex-grow, flex)
+   ========================================================= */
+/* Order: menor número aparece antes */
+.orden-1 { order: 1; }
+.orden-2 { order: 2; }
+.orden-3 { order: 3; }
+
+/* Flex-grow: factor de crecimiento para ocupar el espacio libre */
+.grow-1 {
+    flex-grow: 1;
+}
+
+.grow-3 {
+    flex-grow: 3;
+}
+
+/* Atajo flex: <flex-grow> <flex-shrink> <flex-basis> */
+.flex-atajo {
+    flex: 1 1 200px;
+}
+
+.flex-atajo-doble {
+    flex: 2 1 200px;
+}
+
