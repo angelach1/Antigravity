@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guía Visual de Repaso - Unidades REM y EM en CSS</title>
+    <link rel="stylesheet" href="repaso_em_rem.css" />
+</head>
+
+<body>
+    <header class="cabecera">
+        <h1>Guía Práctica: Medidas <code>rem</code> vs <code>em</code> en CSS</h1>
+        <p>Cómo funcionan las unidades relativas, en qué se diferencian de <code>px</code> y cuándo usar cada una</p>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- ==========================================
+             1. DIFERENCIA CONCEPTUAL: PX vs REM vs EM
+             ========================================== -->
+        <section class="bloque">
+            <h2>1. Diferencia clave entre <code>px</code>, <code>rem</code> y <code>em</code></h2>
+            <p>
+                Por defecto, en todos los navegadores el tamaño de letra de la etiqueta raíz <code>&lt;html&gt;</code> es de <strong>16px</strong>:
+            </p>
+
+            <div class="grid-comparativa">
+                <div class="tarjeta-unidad u-px">
+                    <h3><code>px</code> (Píxeles)</h3>
+                    <p><strong>Medida fija/absoluta.</strong></p>
+                    <p><code>16px</code> siempre mide 16 píxeles, sin importar el contenedor padre ni la configuración de tamaño de fuente del usuario.</p>
+                </div>
+
+                <div class="tarjeta-unidad u-rem">
+                    <h3><code>rem</code> (Root EM)</h3>
+                    <p><strong>Relativa a la raíz (<code>&lt;html&gt;</code>).</strong></p>
+                    <p>Si <code>html</code> tiene <code>16px</code>:<br />
+                        <code>1rem = 16px</code><br />
+                        <code>1.5rem = 24px</code><br />
+                        <code>2rem = 32px</code>
+                    </p>
+                </div>
+
+                <div class="tarjeta-unidad u-em">
+                    <h3><code>em</code> (Elemento / Padre)</h3>
+                    <p><strong>Relativa al contenedor padre (o al propio elemento).</strong></p>
+                    <p>Si el padre directo tiene <code>font-size: 20px</code>:<br />
+                        <code>1em = 20px</code><br />
+                        <code>2em = 40px</code>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             2. COMPARATIVA EN CONTENEDOR CON PADRE GRANDE
+             ========================================== -->
+        <section class="bloque">
+            <h2>2. ¿Qué pasa cuando cambiamos el <code>font-size</code> del contenedor padre?</h2>
+            <p>
+                El siguiente contenedor padre tiene <code>font-size: 24px</code> (en lugar de los <code>16px</code> del <code>&lt;html&gt;</code>). Observa cómo reaccionan sus dos hijos:
+            </p>
+
+            <div class="padre-24px">
+                <p class="etiqueta-padre">Contenedor Padre con <code>font-size: 24px;</code></p>
+
+                <div class="hijo-rem">
+                    <strong>Hijo con <code>font-size: 1.5rem;</code></strong><br />
+                    Ignora los 24px del padre y multiplica la raíz (<code>16px × 1.5 = 24px</code>).
+                </div>
+
+                <div class="hijo-em">
+                    <strong>Hijo con <code>font-size: 1.5em;</code></strong><br />
+                    Multiplica el tamaño de su padre directo (<code>24px × 1.5 = 36px</code>).
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3. EL PROBLEMA DE ANIDAR EM (EFECTO BOLA DE NIEVE)
+             ========================================== -->
+        <section class="bloque">
+            <h2>3. El "efecto bola de nieve" al anidar <code>em</code> vs la estabilidad de <code>rem</code></h2>
+            <p>
+                Si aplicamos <code>font-size: 1.3em</code> a cajas que están unas dentro de otras, el tamaño se multiplica en cada nivel. Con <code>1.3rem</code> se mantiene constante:
+            </p>
+
+            <div class="dos-columnas">
+                <!-- Columna EM anidado -->
+                <div class="panel-demo">
+                    <h3>Anidando con <code>1.3em</code> (Se multiplica)</h3>
+                    <div class="nivel-em">
+                        Nivel 1: <code>1.3em</code> (20.8px)
+                        <div class="nivel-em">
+                            Nivel 2: <code>1.3em</code> (27px)
+                            <div class="nivel-em">
+                                Nivel 3: <code>1.3em</code> (35.1px)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna REM anidado -->
+                <div class="panel-demo">
+                    <h3>Anidando con <code>1.3rem</code> (Siempre igual)</h3>
+                    <div class="nivel-rem">
+                        Nivel 1: <code>1.3rem</code> (20.8px)
+                        <div class="nivel-rem">
+                            Nivel 2: <code>1.3rem</code> (20.8px)
+                            <div class="nivel-rem">
+                                Nivel 3: <code>1.3rem</code> (20.8px)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4. CUÁNDO USAR EM: PADDING Y MARGEN PROPORCIONAL
+             ========================================== -->
+        <section class="bloque">
+            <h2>4. ¿Cuándo brilla <code>em</code>? En <code>padding</code> de botones y componentes</h2>
+            <p>
+                Si defines el relleno de un botón en <code>em</code> (por ejemplo, <code>padding: 0.6em 1.2em;</code>), el relleno crecerá o encogerá automáticamente en proporción al <code>font-size</code> del botón sin tener que reescribir el <code>padding</code>:
+            </p>
+
+            <div class="fila-botones">
+                <button type="button" class="btn-em btn-pequeno">
+                    Pequeño (<code>font-size: 0.8rem</code>)
+                </button>
+                <button type="button" class="btn-em btn-normal">
+                    Normal (<code>font-size: 1rem</code>)
+                </button>
+                <button type="button" class="btn-em btn-grande">
+                    Grande (<code>font-size: 1.4rem</code>)
+                </button>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             5. EL TRUCO DEL 62.5% PARA CALCULAR REM FÁCILMENTE
+             ========================================== -->
+        <section class="bloque">
+            <h2>5. El truco profesional: <code>html { font-size: 62.5%; }</code></h2>
+            <p>
+                Como dividir entre 16 de cabeza es incómodo, muchos proyectos aplican el <code>62.5%</code> en la etiqueta <code>html</code> (porque el 62.5% de 16px son exactamente <strong>10px</strong>):
+            </p>
+            <pre class="codigo-bloque">html {
+    font-size: 62.5%; /* Ahora 1rem = 10px */
+}
+body {
+    font-size: 1.6rem; /* 16px */
+}
+h1 {
+    font-size: 3.2rem; /* 32px */
+}</pre>
+        </section>
+
+    </main>
+</body>
+
+</html>
+

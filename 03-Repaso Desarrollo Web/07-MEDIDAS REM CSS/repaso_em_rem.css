@@ -1,0 +1,240 @@
+/* =========================================================
+   CONFIGURACIÓN DEL ELEMENTO RAÍZ (<html>)
+   =========================================================
+   Por defecto en el navegador: 16px.
+   1rem siempre será igual al font-size definido aquí en html.
+*/
+html {
+    font-size: 16px; /* Base: 1rem = 16px */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.5;
+    padding-bottom: 3rem; /* 3 * 16px = 48px */
+}
+
+.cabecera {
+    background-color: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 1.6rem 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 4px solid #8b5cf6;
+}
+
+.cabecera h1 {
+    font-size: 1.8rem; /* 28.8px */
+    margin-bottom: 0.4rem;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 62.5rem; /* 62.5 * 16px = 1000px */
+    margin: 0 auto;
+}
+
+.bloque {
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem; /* 8px */
+    padding: 1.4rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.bloque h2 {
+    font-size: 1.35rem; /* 21.6px */
+    color: #0f172a;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.8rem;
+}
+
+.bloque > p {
+    margin-bottom: 1rem;
+    color: #334155;
+}
+
+code {
+    background-color: rgba(148, 163, 184, 0.25);
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+
+/* =========================================================
+   1. COMPARATIVA PX vs REM vs EM
+   ========================================================= */
+.grid-comparativa {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.tarjeta-unidad {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    border-top: 4px solid #64748b;
+    background-color: #f8fafc;
+}
+
+.tarjeta-unidad h3 {
+    margin-bottom: 0.5rem;
+}
+
+.u-px {
+    border-top-color: #64748b;
+}
+
+.u-rem {
+    border-top-color: #2563eb;
+    background-color: #eff6ff;
+}
+
+.u-em {
+    border-top-color: #16a34a;
+    background-color: #f0fdf4;
+}
+
+
+/* =========================================================
+   2. CONTENEDOR PADRE CON FONT-SIZE DE 24PX
+   ========================================================= */
+.padre-24px {
+    font-size: 24px; /* Cambiamos el tamaño de fuente de este contenedor padre */
+    background-color: #e2e8f0;
+    border: 2px dashed #475569;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.etiqueta-padre {
+    font-size: 16px;
+    color: #334155;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+/* 1.5rem toma como referencia <html> (16px * 1.5 = 24px) */
+.hijo-rem {
+    font-size: 1.5rem;
+    background-color: #dbeafe;
+    border-left: 5px solid #2563eb;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 4px;
+}
+
+/* 1.5em toma como referencia .padre-24px (24px * 1.5 = 36px) */
+.hijo-em {
+    font-size: 1.5em;
+    background-color: #dcfce7;
+    border-left: 5px solid #16a34a;
+    padding: 12px;
+    border-radius: 4px;
+}
+
+
+/* =========================================================
+   3. ANIDAMIENTO: EM (SE MULTIPLICA) VS REM (CONSTANTE)
+   ========================================================= */
+.dos-columnas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+}
+
+.panel-demo {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 1rem;
+    border-radius: 0.5rem;
+}
+
+.panel-demo h3 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    color: #0f172a;
+}
+
+/* Cada nivel con 1.3em multiplica el tamaño del nivel anterior */
+.nivel-em {
+    font-size: 1.3em;
+    background-color: rgba(220, 38, 38, 0.08);
+    border-left: 3px solid #dc2626;
+    padding: 8px 12px;
+    margin-top: 8px;
+}
+
+/* Cada nivel con 1.3rem mira siempre a <html> (16px * 1.3 = 20.8px) */
+.nivel-rem {
+    font-size: 1.3rem;
+    background-color: rgba(37, 99, 235, 0.08);
+    border-left: 3px solid #2563eb;
+    padding: 8px 12px;
+    margin-top: 8px;
+}
+
+
+/* =========================================================
+   4. BOTONES CON PADDING EN EM (ESCALADO AUTOMÁTICO)
+   ========================================================= */
+.fila-botones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Al usar 'em' en padding y border-radius, ambos escalan según el font-size del propio botón */
+.btn-em {
+    background-color: #7c3aed;
+    color: white;
+    border: none;
+    font-weight: bold;
+    padding: 0.65em 1.25em;   /* Relativo al font-size de este mismo botón */
+    border-radius: 0.4em;     /* Relativo al font-size de este mismo botón */
+    cursor: pointer;
+}
+
+.btn-em code {
+    background-color: rgba(0, 0, 0, 0.25);
+    color: white;
+}
+
+.btn-pequeno {
+    font-size: 0.8rem; /* 12.8px -> su padding se reduce proporcionalmente */
+}
+
+.btn-normal {
+    font-size: 1rem;   /* 16px */
+}
+
+.btn-grande {
+    font-size: 1.35rem; /* 21.6px -> su padding crece proporcionalmente */
+}
+
+
+/* =========================================================
+   5. BLOQUE DE CÓDIGO DEMOSTRATIVO DEL 62.5%
+   ========================================================= */
+.codigo-bloque {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.95rem;
+    overflow-x: auto;
+}
+
