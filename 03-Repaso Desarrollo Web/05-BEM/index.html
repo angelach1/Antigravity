@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprendiendo BEM (Block, Element, Modifier / Bloque, Elemento, Modificador)</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <h1>Aprendiendo BEM (Block, Element, Modifier / Bloque, Elemento, Modificador)</h1>
+
+    <!-- FORMA INCORRECTA 
+    <section class="cards">
+        <div class="card">
+            <h3>Tarjeta 1</h3>
+            <p>Contenido tarjeta 1</p>
+            <a href="#">victorroblesweb.es</a>
+        </div>
+        <div class="card">
+            <h3>Tarjeta 2</h3>
+            <p>Contenido tarjeta 2</p>
+            <a href="#">victorroblesweb.es</a>
+        </div>
+        <div class="card">
+            <h3>Tarjeta 3</h3>
+            <p>Contenido tarjeta 3</p>
+            <a href="#">victorroblesweb.es</a>
+        </div>
+        <div class="card">
+            <h3>Tarjeta 4</h3>
+            <p>Contenido tarjeta 4</p>
+            <a href="#">victorroblesweb.es</a>
+        </div>
+    </section>
+    -->
+
+    <!-- FORMA CORRECTA -->
+    <section class="cards">
+
+        <article class=" cards__card">
+            <h3 class="card__title">Tarjeta 1</h3>
+            <p class="card__content">Contenido tarjeta 1
+                <span class="card__readmore">Leer más</span>
+            </p>
+            <a class="card__link" href="#">victorroblesweb.es</a>
+        </article>
+
+        <article class="cards__card">
+            <h3 class="card__title">Tarjeta 2</h3>
+            <p class="card__content">Contenido tarjeta 2</p>
+            <a class="card__link card__link--rojo" href="#">victorroblesweb.es</a>
+        </article>
+
+        <article class="cards__card">
+            <h3 class="card__title">Tarjeta 3</h3>
+            <p class="card__content">Contenido tarjeta 3</p>
+            <a class="card__link" href="#">victorroblesweb.es</a>
+        </article>
+
+        <article class="cards__card">
+            <h3 class="card__title">Tarjeta 4</h3>
+            <p class="card__content">Contenido tarjeta 4</p>
+            <a class="card__link" href="#">victorroblesweb.es</a>
+        </article>
+    </section>
+</body>
+
+</html>

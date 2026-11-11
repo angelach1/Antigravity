@@ -1,0 +1,93 @@
+/* 
+    BEM (Block, Element, Modifier / Bloque, Elemento, Modificador)
+
+    BEM es una metodología de desarrollo frontend que se utiliza para 
+    organizar el código CSS y hacerlo más mantenible.
+
+    Bloque: Es un componente independiente y reutilizable.
+    Elemento: Es una parte del bloque que no tiene sentido sin el bloque.
+    Modificador: Es una variante del bloque o del elemento.
+
+    Se usa siempre class y no id.
+    Se usa class para aplicar estilos.
+    Se usa id para aplicar funcionalidad (javascript y anchors).
+
+    Forma de usar: class="bloque__elemento--modificador"
+    .bloque
+    .bloque__elemento
+    .bloque__elemento--modificador
+
+    1. No usar id.
+    2. No usar etiquetas
+    3. Que todo sea un Key selector o un block selector (Que solo tenga una clase). 
+
+    
+*/
+/*BEM - Forma correcta */
+.cards {
+    width: 400px;
+    margin: 10px auto;
+    padding: 10px;
+    border: 1px solid gray;
+    box-shadow: 0px 0px 20px gray;
+    border-radius: 5px;
+}
+
+/*bloque__elemento - clave__key selector*/
+.cards__card {
+    font-family: 'Courier New', Courier, monospace;
+    padding: 10px;
+    margin: 5px;
+    background-color: lightskyblue;
+}
+
+.card__title {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.card__link {
+    padding: 10px;
+    background: green;
+    color: white;
+    text-decoration: none;
+}
+
+.card__link--rojo {
+    background-color: red;
+}
+
+/* FORMA INCORRECTA 
+.cards {
+    width: 400px;
+    margin: 10px auto;
+    padding: 10px;
+    border: 1px solid gray;
+    box-shadow: 0px 0px 20px gray;
+    border-radius: 5px;
+}
+
+.cards .card {
+    font-family: 'Courier New', Courier, monospace;
+    padding: 10px;
+    margin: 5px;
+    background-color: lightskyblue;
+}
+
+.cards .card h3 {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.cards .card a {
+    padding: 10px;
+    background: green;
+    color: white;
+    text-decoration: none;
+}
+
+.cards .card a:hover {
+    text-decoration: underline;
+    background-color: lightgreen;
+}
+*/

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guía Visual de Repaso - Metodología BEM en CSS</title>
+    <link rel="stylesheet" href="repaso_bem.css" />
+</head>
+
+<body class="page">
+
+    <!-- ==========================================
+         CABECERA INFORMATIVA DE LA GUÍA
+         ========================================== -->
+    <header class="hero">
+        <h1 class="hero__title">Guía Práctica: Metodología BEM en CSS</h1>
+        <p class="hero__subtitle">
+            <strong>B</strong>lock (<code>.bloque</code>) &nbsp;|&nbsp;
+            <strong>E</strong>lement (<code>.bloque__elemento</code>) &nbsp;|&nbsp;
+            <strong>M</strong>odifier (<code>.bloque--modificador</code>)
+        </p>
+    </header>
+
+    <main class="page__container">
+
+        <!-- ==========================================
+             1. RESUMEN VISUAL DE LA NOMENCLATURA BEM
+             ========================================== -->
+        <section class="panel">
+            <h2 class="panel__title">1. ¿Cómo se nombran las clases en BEM?</h2>
+            <p class="panel__text">
+                El objetivo de BEM es usar <strong>solo clases</strong> (nunca IDs ni selectores de etiquetas anidadas) para que cada selector CSS sea plano, rápido y fácil de mantener:
+            </p>
+
+            <div class="cheatsheet">
+                <div class="cheatsheet__item cheatsheet__item--block">
+                    <span class="cheatsheet__badge">B — Bloque</span>
+                    <code class="cheatsheet__code">.card</code>
+                    <p class="cheatsheet__desc">Componente independiente que se puede reutilizar en cualquier parte de la web.</p>
+                </div>
+
+                <div class="cheatsheet__item cheatsheet__item--element">
+                    <span class="cheatsheet__badge">E — Elemento (doble guion bajo <code>__</code>)</span>
+                    <code class="cheatsheet__code">.card__title</code>
+                    <p class="cheatsheet__desc">Parte interna que pertenece al bloque (título, imagen, enlace, pie).</p>
+                </div>
+
+                <div class="cheatsheet__item cheatsheet__item--modifier">
+                    <span class="cheatsheet__badge">M — Modificador (doble guion medio <code>--</code>)</span>
+                    <code class="cheatsheet__code">.card--destacada</code> / <code class="cheatsheet__code">.card__btn--rojo</code>
+                    <p class="cheatsheet__desc">Variante de color, tamaño o estado. Se añade junto a la clase original.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             2. EJEMPLO PRÁCTICO 1: BARRA DE NAVEGACIÓN (.navbar)
+             ========================================== -->
+        <section class="panel">
+            <h2 class="panel__title">2. Ejemplo de Bloque de Navegación (<code>.navbar</code>)</h2>
+            <p class="panel__text">
+                Observa cómo el elemento activo lleva tanto su clase de elemento (<code>navbar__link</code>) como su modificador (<code>navbar__link--active</code>):
+            </p>
+
+            <nav class="navbar">
+                <a href="#" class="navbar__brand">MiProyectoBEM</a>
+                <ul class="navbar__menu">
+                    <li class="navbar__item">
+                        <a href="#" class="navbar__link navbar__link--active">Inicio (activo)</a>
+                    </li>
+                    <li class="navbar__item">
+                        <a href="#" class="navbar__link">Cursos</a>
+                    </li>
+                    <li class="navbar__item">
+                        <a href="#" class="navbar__link">Blog</a>
+                    </li>
+                    <li class="navbar__item">
+                        <a href="#" class="navbar__link navbar__link--cta">Contacto (--cta)</a>
+                    </li>
+                </ul>
+            </nav>
+        </section>
+
+        <!-- ==========================================
+             3. EJEMPLO PRÁCTICO 2: TARJETAS (.card) Y VARIANTES
+             ========================================== -->
+        <section class="panel">
+            <h2 class="panel__title">3. Ejemplo de Tarjetas (<code>.card</code>) con Modificadores</h2>
+            <p class="panel__text">
+                Las tres tarjetas comparten la misma estructura base (<code>.card</code>), pero aplicamos modificadores al bloque completo (<code>.card--featured</code>, <code>.card--dark</code>) o a sus elementos hijos:
+            </p>
+
+            <div class="cards-grid">
+
+                <!-- Tarjeta 1: Estándar -->
+                <article class="card">
+                    <span class="card__badge">Estándar</span>
+                    <h3 class="card__title">Plan Básico</h3>
+                    <p class="card__description">
+                        Tarjeta usando únicamente las clases base del bloque y sus elementos sin modificadores.
+                    </p>
+                    <p class="card__price">9€ <span class="card__period">/ mes</span></p>
+                    <a href="#" class="card__button">Elegir plan</a>
+                </article>
+
+                <!-- Tarjeta 2: Modificador en el Bloque (.card--featured) y en elementos -->
+                <article class="card card--featured">
+                    <span class="card__badge card__badge--warning">Más popular (--warning)</span>
+                    <h3 class="card__title">Plan Profesional</h3>
+                    <p class="card__description">
+                        Esta tarjeta añade el modificador de bloque <code>.card--featured</code> y el botón <code>.card__button--success</code>.
+                    </p>
+                    <p class="card__price">19€ <span class="card__period">/ mes</span></p>
+                    <a href="#" class="card__button card__button--success">Contratar ahora</a>
+                </article>
+
+                <!-- Tarjeta 3: Modificador oscuro (.card--dark) y botón deshabilitado -->
+                <article class="card card--dark">
+                    <span class="card__badge card__badge--danger">Sin plazas (--danger)</span>
+                    <h3 class="card__title">Plan Empresa</h3>
+                    <p class="card__description">
+                        Usa el modificador de bloque <code>.card--dark</code> y en el enlace <code>.card__button--disabled</code>.
+                    </p>
+                    <p class="card__price">49€ <span class="card__period">/ mes</span></p>
+                    <a href="#" class="card__button card__button--disabled">Agotado</a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4. EJEMPLO PRÁCTICO 3: BOTONES Y ALERTAS REUTILIZABLES
+             ========================================== -->
+        <section class="panel">
+            <h2 class="panel__title">4. Bloques independientes reutilizables (<code>.btn</code> y <code>.alert</code>)</h2>
+            <p class="panel__text">
+                En BEM nunca reemplazamos la clase base por el modificador: siempre ponemos <strong>ambas clases</strong> (ej. <code>class="btn btn--danger btn--large"</code>):
+            </p>
+
+            <div class="button-showcase">
+                <button type="button" class="btn">Botón base (.btn)</button>
+                <button type="button" class="btn btn--success">Éxito (.btn--success)</button>
+                <button type="button" class="btn btn--danger">Peligro (.btn--danger)</button>
+                <button type="button" class="btn btn--outline">Contorno (.btn--outline)</button>
+                <button type="button" class="btn btn--success btn--large">Grande (.btn--large)</button>
+            </div>
+
+            <div class="alert alert--info">
+                <strong class="alert__title">Información (<code>.alert--info</code>):</strong>
+                <span class="alert__message">Nunca encadenes dos elementos como <code>.card__header__title</code>; escribe simplemente <code>.card__title</code>.</span>
+            </div>
+
+            <div class="alert alert--warning">
+                <strong class="alert__title">Regla clave (<code>.alert--warning</code>):</strong>
+                <span class="alert__message">En el archivo CSS evita anidar selectores como <code>.card .card__title</code>; escribe directamente <code>.card__title</code>.</span>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+
+</html>
+
