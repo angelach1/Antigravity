@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guía Visual de Repaso - CSS Grid Layout</title>
+    <link rel="stylesheet" href="repaso_grid.css" />
+</head>
+
+<body>
+    <header class="cabecera">
+        <h1>Guía Práctica de Repaso: CSS Grid Layout</h1>
+        <p>Ejemplos visuales de cuadrículas bidimensionales (filas y columnas)</p>
+    </header>
+
+    <main class="contenedor-principal">
+
+        <!-- ==========================================
+             1. DEFINICIÓN DE COLUMNAS, UNIDAD FR Y REPEAT()
+             ========================================== -->
+        <section class="bloque">
+            <h2>1. Columnas, unidad <code>fr</code> y función <code>repeat()</code></h2>
+            <p>La unidad <code>fr</code> (fracción) reparte el espacio libre proporcionalmente. Con <code>gap</code> definimos la separación entre filas y columnas.</p>
+
+            <h3>A) <code>grid-template-columns: 1fr 2fr 1fr;</code> (Columna central el doble de ancha)</h3>
+            <div class="grid-demo grid-fracciones">
+                <div class="celda c1">1fr</div>
+                <div class="celda c2">2fr (Doble)</div>
+                <div class="celda c3">1fr</div>
+                <div class="celda c4">1fr</div>
+                <div class="celda c1">2fr (Doble)</div>
+                <div class="celda c2">1fr</div>
+            </div>
+
+            <h3>B) <code>grid-template-columns: repeat(4, 1fr);</code> (4 columnas iguales)</h3>
+            <div class="grid-demo grid-repeat">
+                <div class="celda c1">Col 1</div>
+                <div class="celda c2">Col 2</div>
+                <div class="celda c3">Col 3</div>
+                <div class="celda c4">Col 4</div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             2. EXPANSIÓN DE FILAS Y COLUMNAS (grid-column / grid-row)
+             ========================================== -->
+        <section class="bloque">
+            <h2>2. Expandir elementos por varias celdas (<code>grid-column</code> y <code>grid-row</code>)</h2>
+            <p>Podemos indicar de qué línea a qué línea va una caja (ej. <code>1 / 3</code>) o cuántas celdas ocupa usando <code>span</code>:</p>
+
+            <div class="grid-demo grid-expansion">
+                <div class="celda c1 span-dos-cols">
+                    Caja 1: <code>grid-column: 1 / 3;</code> (Ocupa 2 columnas)
+                </div>
+                <div class="celda c2 span-dos-filas">
+                    Caja 2:<br /><code>grid-row: span 2;</code><br />(Ocupa 2 filas de alto)
+                </div>
+                <div class="celda c3">Caja 3 (1x1)</div>
+                <div class="celda c4">Caja 4 (1x1)</div>
+                <div class="celda c1 span-fila-completa">
+                    Caja 5: <code>grid-column: 1 / -1;</code> (De principio a fin de la fila)
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3. MAQUETACIÓN COMPLETA CON GRID-TEMPLATE-AREAS
+             ========================================== -->
+        <section class="bloque">
+            <h2>3. Maquetación visual por áreas (<code>grid-template-areas</code> y <code>grid-area</code>)</h2>
+            <p>Permite "dibujar" la estructura de la página con nombres descriptivos en el contenedor padre y asignar cada hijo con <code>grid-area</code>:</p>
+
+            <div class="grid-maqueta">
+                <header class="area-cabecera">
+                    <strong>CABECERA</strong><br />
+                    <code>grid-area: cabecera;</code>
+                </header>
+                <nav class="area-menu">
+                    <strong>MENÚ DE NAVEGACIÓN</strong> — <code>grid-area: menu;</code>
+                </nav>
+                <article class="area-contenido">
+                    <strong>CONTENIDO PRINCIPAL</strong><br />
+                    <code>grid-area: contenido;</code> (70% del ancho)
+                </article>
+                <aside class="area-lateral">
+                    <strong>BARRA LATERAL</strong><br />
+                    <code>grid-area: lateral;</code> (30% del ancho)
+                </aside>
+                <footer class="area-footer">
+                    <strong>PIE DE PÁGINA (FOOTER)</strong> — <code>grid-area: footer;</code>
+                </footer>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4. CUADRÍCULA RESPONSIVE AUTOMÁTICA (auto-fit + minmax)
+             ========================================== -->
+        <section class="bloque">
+            <h2>4. Cuadrícula adaptable automática (<code>auto-fit</code> + <code>minmax()</code>)</h2>
+            <p>Con <code>grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));</code> las tarjetas tienen un mínimo de <code>180px</code> y se reorganizan solas al cambiar el tamaño de la ventana:</p>
+
+            <div class="grid-demo grid-responsive">
+                <div class="celda c1">Tarjeta 1 (min 180px)</div>
+                <div class="celda c2">Tarjeta 2 (min 180px)</div>
+                <div class="celda c3">Tarjeta 3 (min 180px)</div>
+                <div class="celda c4">Tarjeta 4 (min 180px)</div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             5. ALINEACIÓN DENTRO DE LAS CELDAS (place-items / place-self)
+             ========================================== -->
+        <section class="bloque">
+            <h2>5. Alineación de elementos dentro de sus celdas (<code>justify-items</code> y <code>align-items</code>)</h2>
+            <p>Por defecto las celdas se estiran (<code>stretch</code>), pero podemos centrarlas o alinear una celda concreta con <code>justify-self</code> / <code>align-self</code>:</p>
+
+            <div class="grid-demo grid-alineacion">
+                <div class="celda c1">Centrado por el padre</div>
+                <div class="celda c2">Centrado por el padre</div>
+                <div class="celda c3 esquina-inferior">
+                    <code>justify-self: end;</code><br />
+                    <code>align-self: end;</code>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</body>
+
+</html>
+

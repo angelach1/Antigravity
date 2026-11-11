@@ -1,0 +1,226 @@
+/* =========================================================
+   ESTILOS GENERALES DE LA PÁGINA DE REPASO GRID LAYOUT
+   ========================================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #faf5ef;
+    color: #1e293b;
+    line-height: 1.5;
+    padding-bottom: 50px;
+}
+
+.cabecera {
+    background-color: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-bottom: 30px;
+    border-bottom: 4px solid #10b981;
+}
+
+.contenedor-principal {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.bloque {
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.bloque h2 {
+    color: #0f172a;
+    margin-bottom: 8px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 6px;
+}
+
+.bloque h3 {
+    font-size: 1rem;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    color: #334155;
+}
+
+code {
+    background-color: #e2e8f0;
+    color: #0f172a;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* =========================================================
+   CONTENEDOR GRID BASE Y CELDAS
+   ========================================================= */
+.grid-demo {
+    display: grid; /* Activa CSS Grid en el contenedor padre */
+    gap: 12px;     /* Separación tanto entre filas (row-gap) como columnas (column-gap) */
+    background-color: #cbd5e1;
+    border: 2px dashed #475569;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 6px;
+}
+
+.celda {
+    color: white;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    padding: 18px 12px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.celda code {
+    background-color: rgba(0, 0, 0, 0.25);
+    color: white;
+}
+
+/* Colores para distinguir las celdas */
+.c1 { background-color: #2563eb; } /* Azul */
+.c2 { background-color: #16a34a; } /* Verde */
+.c3 { background-color: #dc2626; } /* Rojo */
+.c4 { background-color: #9333ea; } /* Morado */
+
+
+/* =========================================================
+   1. COLUMNAS, UNIDAD FR Y REPEAT()
+   ========================================================= */
+.grid-fracciones {
+    /* 3 columnas: la central ocupa 2 fracciones y las laterales 1 fracción cada una */
+    grid-template-columns: 1fr 2fr 1fr;
+}
+
+.grid-repeat {
+    /* repeat(4, 1fr) equivale a escribir: 1fr 1fr 1fr 1fr */
+    grid-template-columns: repeat(4, 1fr);
+}
+
+
+/* =========================================================
+   2. EXPANSIÓN DE CELDAS (grid-column y grid-row)
+   ========================================================= */
+.grid-expansion {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: minmax(70px, auto);
+}
+
+/* Empieza en la línea vertical 1 y termina en la 3 (ocupa 2 columnas) */
+.span-dos-cols {
+    grid-column: 1 / 3;
+}
+
+/* Se expande 2 filas hacia abajo desde donde le toque */
+.span-dos-filas {
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* 1 / -1 significa desde la primera línea hasta la última línea de la cuadrícula */
+.span-fila-completa {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================================
+   3. MAQUETACIÓN WEB CON GRID-TEMPLATE-AREAS
+   ========================================================= */
+.grid-maqueta {
+    display: grid;
+    height: 460px;
+    margin-top: 12px;
+    gap: 8px;
+    background-color: #334155;
+    padding: 8px;
+    border-radius: 6px;
+
+    /* Definimos 2 columnas (70% contenido y 30% barra lateral) */
+    grid-template-columns: 70% calc(30% - 8px);
+
+    /* Definimos la altura de las 4 filas: cabecera, menú, contenido, footer */
+    grid-template-rows: 20% 12% 1fr 14%;
+
+    /* Dibujamos el mapa visual de áreas */
+    grid-template-areas:
+        "cabecera cabecera"
+        "menu     menu"
+        "contenido lateral"
+        "footer   footer";
+}
+
+.grid-maqueta > * {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    padding: 10px;
+    text-align: center;
+}
+
+.area-cabecera {
+    grid-area: cabecera;
+    background-color: #7dd3fc;
+}
+
+.area-menu {
+    grid-area: menu;
+    background-color: #fef08a;
+}
+
+.area-contenido {
+    grid-area: contenido;
+    background-color: #bbf7d0;
+}
+
+.area-lateral {
+    grid-area: lateral;
+    background-color: #fed7aa;
+}
+
+.area-footer {
+    grid-area: footer;
+    background-color: #fbcfe8;
+}
+
+
+/* =========================================================
+   4. CUADRÍCULA RESPONSIVE AUTOMÁTICA (auto-fit + minmax)
+   ========================================================= */
+.grid-responsive {
+    /* Crea tantas columnas como quepan con un mínimo de 180px y máximo 1fr */
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+
+/* =========================================================
+   5. ALINEACIÓN DENTRO DE LAS CELDAS
+   ========================================================= */
+.grid-alineacion {
+    grid-template-columns: repeat(3, 1fr);
+    height: 180px;
+    /* Centra todas las cajas horizontal y verticalmente dentro de su celda */
+    justify-items: center;
+    align-items: center;
+}
+
+/* Alinea únicamente esta celda en la esquina inferior derecha */
+.esquina-inferior {
+    justify-self: end;
+    align-self: end;
+}
+
