@@ -1,0 +1,276 @@
+/* =========================================================
+   DECLARACIÓN DE VARIABLES GLOBALES EN :ROOT
+   =========================================================
+   - Siempre empiezan por doble guion: --nombre-variable
+   - Son sensibles a mayúsculas/minúsculas
+   - Se leen con la función: var(--nombre-variable)
+*/
+:root {
+    /* Paleta de colores global */
+    --color-primario: #2563eb;
+    --color-secundario: #16a34a;
+    --color-acento: #ea580c;
+    --color-fondo-pagina: #f1f5f9;
+    --color-texto: #1e293b;
+
+    /* Tipografía y tamaños */
+    --fuente-principal: Arial, Helvetica, sans-serif;
+    --fuente-codigo: 'Courier New', Courier, monospace;
+    --tamano-titulo: 1.4rem;
+
+    /* Medidas, bordes y sombras reutilizables */
+    --espaciado-base: 10px;
+    --radio-borde: 8px;
+    --sombra-suave: 0 2px 6px rgba(0, 0, 0, 0.06);
+
+    /* Variable que sobrescribiremos localmente en las tarjetas */
+    --color-tarjeta: #2563eb;
+
+    /* Variables para demostración de Tema Claro / Tema Oscuro */
+    --bg-panel: #ffffff;
+    --texto-panel: #0f172a;
+    --borde-panel: #cbd5e1;
+    --bg-etiqueta: #dbeafe;
+    --texto-etiqueta: #1e40af;
+}
+
+
+/* =========================================================
+   ESTILOS GENERALES DE LA PÁGINA USANDO VARIABLES
+   ========================================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    background-color: var(--color-fondo-pagina);
+    color: var(--color-texto);
+    line-height: 1.5;
+    padding-bottom: 50px;
+}
+
+.cabecera {
+    background-color: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-bottom: 30px;
+    border-bottom: 4px solid var(--color-primario);
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.bloque {
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radio-borde);
+    padding: 22px;
+    margin-bottom: 28px;
+    box-shadow: var(--sombra-suave);
+}
+
+.bloque h2 {
+    font-size: var(--tamano-titulo);
+    color: #0f172a;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+
+.bloque p {
+    margin-bottom: 15px;
+    color: #334155;
+}
+
+code {
+    font-family: var(--fuente-codigo);
+    background-color: rgba(148, 163, 184, 0.25);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+
+/* =========================================================
+   1. USO DE VARIABLES GLOBALES DE :ROOT
+   ========================================================= */
+.muestra-globales {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.caja-global {
+    color: white;
+    padding: 18px;
+    border-radius: var(--radio-borde);
+    text-align: center;
+}
+
+.caja-global code {
+    background-color: rgba(0, 0, 0, 0.25);
+    color: white;
+}
+
+.caja-primaria {
+    background-color: var(--color-primario);
+}
+
+.caja-secundaria {
+    background-color: var(--color-secundario);
+}
+
+.caja-acento {
+    background-color: var(--color-acento);
+}
+
+
+/* =========================================================
+   2. VALOR DE RESPALDO (FALLBACK)
+   ========================================================= */
+.caja-fallback {
+    /* Como --color-que-no-existe no está declarada en ningún sitio,
+       CSS aplica automáticamente el segundo valor (#dc2626) */
+    background-color: var(--color-que-no-existe, #dc2626);
+    color: white;
+    padding: 16px;
+    border-radius: var(--radio-borde);
+    text-align: center;
+}
+
+.caja-fallback code {
+    background-color: rgba(0, 0, 0, 0.25);
+    color: white;
+}
+
+
+/* =========================================================
+   3. ÁMBITO LOCAL Y SOBRESCRITURA (SCOPE)
+   ========================================================= */
+.grid-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+}
+
+/* La tarjeta y sus hijos usan la variable --color-tarjeta */
+.tarjeta-var {
+    border: 2px solid var(--color-tarjeta);
+    border-radius: var(--radio-borde);
+    padding: 18px;
+    background-color: #f8fafc;
+}
+
+.tarjeta-var h3 {
+    color: var(--color-tarjeta);
+    margin-bottom: 8px;
+}
+
+.tarjeta-var__boton {
+    display: inline-block;
+    background-color: var(--color-tarjeta);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 14px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+
+/* En los modificadores solo cambiamos el valor de la variable local */
+.tarjeta-var--exito {
+    --color-tarjeta: #16a34a;
+}
+
+.tarjeta-var--especial {
+    --color-tarjeta: #9333ea;
+}
+
+
+/* =========================================================
+   4. COMBINACIÓN DE VARIABLES CON CALC()
+   ========================================================= */
+.demo-calc {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.barra-calc {
+    background-color: #0284c7;
+    color: white;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.barra-calc code {
+    background-color: rgba(0, 0, 0, 0.25);
+    color: white;
+}
+
+.barra-x1 {
+    padding: var(--espaciado-base);
+    /* 10px */
+}
+
+.barra-x2 {
+    padding: calc(var(--espaciado-base) * 2);
+    /* 20px */
+}
+
+.barra-x3 {
+    padding: calc(var(--espaciado-base) * 3);
+    /* 30px */
+}
+
+
+/* =========================================================
+   5. TEMAS (MODO CLARO Y MODO OSCURO) CON VARIABLES
+   ========================================================= */
+.comparativa-temas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.panel-tema {
+    background-color: var(--bg-panel);
+    color: var(--texto-panel);
+    border: 2px solid var(--borde-panel);
+    border-radius: var(--radio-borde);
+    padding: 20px;
+}
+
+.panel-tema h3 {
+    margin-bottom: 8px;
+}
+
+.panel-tema p {
+    color: var(--texto-panel);
+    opacity: 0.85;
+}
+
+.etiqueta-tema {
+    display: inline-block;
+    background-color: var(--bg-etiqueta);
+    color: var(--texto-etiqueta);
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+/* Al añadir .tema-oscuro solo redefinimos las variables de tema */
+.tema-oscuro {
+    --bg-panel: #0f172a;
+    --texto-panel: #f8fafc;
+    --borde-panel: #334155;
+    --bg-etiqueta: #1e3a8a;
+    --texto-etiqueta: #93c5fd;
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guía Visual de Repaso - Variables en CSS (Custom Properties)</title>
+    <link rel="stylesheet" href="repaso_variables.css" />
+</head>
+
+<body>
+    <header class="cabecera">
+        <h1>Guía Práctica: Variables en CSS (Custom Properties)</h1>
+        <p>Definición en <code>:root</code>, función <code>var()</code>, valores por defecto, ámbito local y temas</p>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- ==========================================
+             1. VARIABLES GLOBALES EN :ROOT Y FUNCIÓN VAR()
+             ========================================== -->
+        <section class="bloque">
+            <h2>1. Variables globales en <code>:root</code> y uso con <code>var()</code></h2>
+            <p>
+                Las variables que declaramos dentro de <code>:root { --nombre: valor; }</code> están disponibles en todo el documento HTML. Si cambias el valor en <code>:root</code>, se actualiza en toda la web al instante:
+            </p>
+
+            <div class="muestra-globales">
+                <div class="caja-global caja-primaria">
+                    <strong>Color Primario</strong><br />
+                    <code>background: var(--color-primario);</code>
+                </div>
+                <div class="caja-global caja-secundaria">
+                    <strong>Color Secundario</strong><br />
+                    <code>background: var(--color-secundario);</code>
+                </div>
+                <div class="caja-global caja-acento">
+                    <strong>Color Acento</strong><br />
+                    <code>background: var(--color-acento);</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             2. VALOR DE RESPALDO (FALLBACK) EN VAR()
+             ========================================== -->
+        <section class="bloque">
+            <h2>2. Valor de respaldo o por defecto (<em>Fallback</em>)</h2>
+            <p>
+                La función <code>var()</code> acepta un segundo parámetro opcional: <code>var(--variable, valor-respaldo)</code>. Si la variable no existe o está mal escrita, CSS aplicará automáticamente el valor de respaldo:
+            </p>
+
+            <div class="caja-fallback">
+                Esta caja usa <code>background-color: var(--color-que-no-existe, #dc2626);</code>.<br />
+                Como <code>--color-que-no-existe</code> no está declarada, se pinta de rojo (<code>#dc2626</code>).
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3. ÁMBITO LOCAL Y SOBRESCRITURA DE VARIABLES
+             ========================================== -->
+        <section class="bloque">
+            <h2>3. Ámbito local y sobrescritura (<em>Scope</em>)</h2>
+            <p>
+                Las tres tarjetas siguientes usan exactamente la misma regla CSS (<code>border-color: var(--color-tarjeta)</code> y <code>background: var(--color-tarjeta)</code> en el botón), pero redefinimos el valor de <code>--color-tarjeta</code> dentro de cada modificador:
+            </p>
+
+            <div class="grid-tarjetas">
+                <!-- Usa el valor global de :root -->
+                <article class="tarjeta-var">
+                    <h3>Tarjeta Estándar</h3>
+                    <p>Toma <code>--color-tarjeta</code> directamente de <code>:root</code> (azul).</p>
+                    <a href="#" class="tarjeta-var__boton">Botón con var(--color-tarjeta)</a>
+                </article>
+
+                <!-- Redefine --color-tarjeta a verde solo dentro de esta clase -->
+                <article class="tarjeta-var tarjeta-var--exito">
+                    <h3>Tarjeta Éxito</h3>
+                    <p>Redefine localmente <code>--color-tarjeta: #16a34a;</code> (verde).</p>
+                    <a href="#" class="tarjeta-var__boton">Botón con var(--color-tarjeta)</a>
+                </article>
+
+                <!-- Redefine --color-tarjeta a morado solo dentro de esta clase -->
+                <article class="tarjeta-var tarjeta-var--especial">
+                    <h3>Tarjeta Especial</h3>
+                    <p>Redefine localmente <code>--color-tarjeta: #9333ea;</code> (morado).</p>
+                    <a href="#" class="tarjeta-var__boton">Botón con var(--color-tarjeta)</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4. COMBINACIÓN DE VARIABLES CON CALC()
+             ========================================== -->
+        <section class="bloque">
+            <h2>4. Operaciones matemáticas con <code>calc()</code> y variables</h2>
+            <p>
+                Podemos multiplicar o sumar una variable base (<code>--espaciado-base: 10px</code>) usando <code>calc()</code> para mantener proporciones exactas:
+            </p>
+
+            <div class="demo-calc">
+                <div class="barra-calc barra-x1">
+                    <code>padding: var(--espaciado-base)</code> (10px)
+                </div>
+                <div class="barra-calc barra-x2">
+                    <code>padding: calc(var(--espaciado-base) * 2)</code> (20px)
+                </div>
+                <div class="barra-calc barra-x3">
+                    <code>padding: calc(var(--espaciado-base) * 3)</code> (30px)
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             5. TEMAS (MODO CLARO VS MODO OSCURO) CON VARIABLES
+             ========================================== -->
+        <section class="bloque">
+            <h2>5. Caso real: Modo Claro y Modo Oscuro con el mismo CSS</h2>
+            <p>
+                Ambos paneles tienen el mismo código HTML y usan las mismas variables (<code>--bg-panel</code>, <code>--texto-panel</code>, <code>--borde-panel</code>). El segundo solo añade la clase <code>.tema-oscuro</code> que cambia el valor de esas variables:
+            </p>
+
+            <div class="comparativa-temas">
+                <!-- Panel en Modo Claro (valores por defecto de :root) -->
+                <div class="panel-tema">
+                    <h3>Modo Claro (por defecto)</h3>
+                    <p>Usa los valores iniciales de <code>--bg-panel</code> y <code>--texto-panel</code> definidos en <code>:root</code>.</p>
+                    <span class="etiqueta-tema">Etiqueta con variables</span>
+                </div>
+
+                <!-- Panel en Modo Oscuro (redefine las variables) -->
+                <div class="panel-tema tema-oscuro">
+                    <h3>Modo Oscuro (<code>.tema-oscuro</code>)</h3>
+                    <p>Solo reasigna el valor de las variables dentro de <code>.tema-oscuro</code> sin repetir reglas CSS.</p>
+                    <span class="etiqueta-tema">Etiqueta con variables</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</body>
+
+</html>
+

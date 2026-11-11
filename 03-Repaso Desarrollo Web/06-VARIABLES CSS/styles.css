@@ -1,0 +1,33 @@
+/*
+    * * * * V a r i a b l e s en CSS (Custom Properties) * * * *
+    Siempre tienen que estar definidas dentro de la clase :root
+    Ejemplo:
+    :root {
+        --variable: value;
+    }
+
+*/
+:root {
+    --color-principal: red;
+    --color-secundario: green;
+    --fuente: Verdana;
+    --fuente-size: 50px;
+}
+
+h1 {
+    color: var(--color-principal);
+    font-family: var(--fuente);
+    font-size: var(--fuente-size);
+}
+
+p {
+    font-family: var(var(--fuente));
+}
+
+a {
+    color: var(--color-secundario);
+}
+
+h3 {
+    font-size: var(--fuente-size);
+}
