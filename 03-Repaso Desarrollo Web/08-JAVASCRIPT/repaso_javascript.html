@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guía Práctica de Repaso - JavaScript Moderno</title>
+    <link rel="stylesheet" href="repaso_javascript.css" />
+    <!-- El atributo defer hace que el script se ejecute cuando el HTML ya se ha cargado -->
+    <script src="repaso_javascript.js" defer></script>
+</head>
+
+<body>
+    <header class="cabecera">
+        <h1>Guía Práctica de Repaso: JavaScript Esencial</h1>
+        <p>Variables, condicionales, bucles, arrays, funciones flecha, DOM y eventos interactivos</p>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- ==========================================
+             1. VARIABLES, CONSTANTES Y TEMPLATE STRINGS
+             ========================================== -->
+        <section class="bloque">
+            <h2>1. Variables (<code>let</code>, <code>const</code>, <code>var</code>) y Template Strings</h2>
+            <p>
+                En JavaScript moderno se recomienda usar <code>let</code> para variables que cambian y <code>const</code> para constantes. Con las comillas invertidas (<code>`...`</code>) interpolamos variables usando <code>${variable}</code>:
+            </p>
+            <div id="demo-variables" class="resultado-js"></div>
+        </section>
+
+        <!-- ==========================================
+             2. CONDICIONALES (if / else y operador ternario)
+             ========================================== -->
+        <section class="bloque">
+            <h2>2. Condicionales (<code>if / else</code> y comparación estricta <code>===</code>)</h2>
+            <p>Prueba a introducir una altura en metros para evaluar la condición en tiempo real:</p>
+
+            <div class="controles">
+                <label for="input-altura">Altura (m):</label>
+                <input type="number" id="input-altura" step="0.01" value="1.75" />
+                <button type="button" id="btn-evaluar-altura" class="btn">Evaluar altura</button>
+            </div>
+            <div id="demo-condicional" class="resultado-js"></div>
+        </section>
+
+        <!-- ==========================================
+             3. BUCLES (for, for...of)
+             ========================================== -->
+        <section class="bloque">
+            <h2>3. Bucles (<code>for</code> y <code>for...of</code>)</h2>
+            <p>Generación automática de elementos HTML mediante un bucle <code>for</code>:</p>
+            <div id="demo-bucle" class="resultado-js fila-etiquetas"></div>
+        </section>
+
+        <!-- ==========================================
+             4. ARRAYS Y MÉTODOS MODERNOS (forEach, filter, map)
+             ========================================== -->
+        <section class="bloque">
+            <h2>4. Arrays y Objetos (<code>forEach</code>, <code>filter</code>, <code>push</code>)</h2>
+            <p>
+                Recorremos un array de nombres y te permitimos añadir nuevos elementos dinámicamente con <code>.push()</code>:
+            </p>
+
+            <div class="controles">
+                <input type="text" id="input-nuevo-nombre" placeholder="Escribe un nombre..." />
+                <button type="button" id="btn-agregar-nombre" class="btn btn--verde">Añadir al Array</button>
+            </div>
+            <div id="demo-arrays" class="resultado-js"></div>
+        </section>
+
+        <!-- ==========================================
+             5. FUNCIONES Y ARROW FUNCTIONS (() => {})
+             ========================================== -->
+        <section class="bloque">
+            <h2>5. Funciones y Funciones Flecha (<code>const fn = (a, b) => { ... }</code>)</h2>
+            <p>
+                Las funciones reciben parámetros, procesan datos y devuelven un resultado con <code>return</code>:
+            </p>
+            <div id="demo-funciones" class="resultado-js"></div>
+        </section>
+
+        <!-- ==========================================
+             6. DOM Y EVENTOS (querySelector + addEventListener)
+             ========================================== -->
+        <section class="bloque">
+            <h2>6. Manipulación del DOM y Eventos (<code>addEventListener</code>)</h2>
+            <p>
+                Con <code>document.querySelector()</code> seleccionamos cualquier etiqueta HTML y con <code>addEventListener('click', ...)</code> respondemos a las acciones del usuario:
+            </p>
+
+            <div class="panel-eventos">
+                <div class="contador-caja">
+                    <span>Contador de clics:</span>
+                    <strong id="valor-contador">0</strong>
+                </div>
+                <div class="controles">
+                    <button type="button" id="btn-sumar" class="btn">+1 Sumar</button>
+                    <button type="button" id="btn-restar" class="btn btn--rojo">-1 Restar</button>
+                    <button type="button" id="btn-reset" class="btn btn--gris">Reiniciar</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</body>
+
+</html>
+

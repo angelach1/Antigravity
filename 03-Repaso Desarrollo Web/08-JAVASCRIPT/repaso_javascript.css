@@ -1,0 +1,176 @@
+/* =========================================================
+   ESTILOS DE LA GUÍA PRÁCTICA DE JAVASCRIPT
+   ========================================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.5;
+    padding-bottom: 50px;
+}
+
+.cabecera {
+    background-color: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 26px 15px;
+    margin-bottom: 30px;
+    border-bottom: 4px solid #eab308; /* Amarillo característico de JS */
+}
+
+.cabecera h1 {
+    margin-bottom: 6px;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.bloque {
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 22px;
+    margin-bottom: 26px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.bloque h2 {
+    color: #0f172a;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+
+.bloque > p {
+    color: #475569;
+    margin-bottom: 14px;
+}
+
+code {
+    background-color: #e2e8f0;
+    color: #0f172a;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* Cajas donde JavaScript inyecta el resultado */
+.resultado-js {
+    background-color: #f8fafc;
+    border-left: 4px solid #2563eb;
+    padding: 14px 16px;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+.controles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.controles input {
+    padding: 8px 12px;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.btn {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn--verde {
+    background-color: #16a34a;
+}
+
+.btn--rojo {
+    background-color: #dc2626;
+}
+
+.btn--gris {
+    background-color: #64748b;
+}
+
+/* Etiquetas generadas por el bucle */
+.fila-etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip-anio {
+    background-color: #dbeafe;
+    color: #1e40af;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+}
+
+/* Lista de nombres del array */
+.lista-nombres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin-top: 8px;
+}
+
+.lista-nombres li {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+/* Panel del contador de eventos */
+.panel-eventos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 16px;
+    border-radius: 6px;
+}
+
+.contador-caja {
+    font-size: 1.2rem;
+}
+
+.contador-caja strong {
+    display: inline-block;
+    background-color: #0f172a;
+    color: #facc15;
+    padding: 4px 14px;
+    border-radius: 6px;
+    margin-left: 8px;
+    font-size: 1.4rem;
+}
+
