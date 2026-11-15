@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guía Práctica de Repaso - TypeScript</title>
+    <link rel="stylesheet" href="repaso_typescript.css" />
+    <!-- Cargamos el archivo JavaScript generado al compilar repaso_typescript.ts con tsc -->
+    <script src="repaso_typescript.js" defer type="module"></script>
+</head>
+
+<body>
+    <header class="cabecera">
+        <h1>Guía Práctica de Repaso: TypeScript Esencial</h1>
+        <p>Tipado estático, arrays, tuplas, uniones, interfaces, funciones tipadas y DOM</p>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- ==========================================
+             1. TIPOS DE DATOS BÁSICOS
+             ========================================== -->
+        <section class="bloque">
+            <h2>1. Tipos básicos (<code>string</code>, <code>number</code>, <code>boolean</code>, <code>any</code>)</h2>
+            <p>
+                En TypeScript indicamos el tipo después de dos puntos (<code>let nombre: string = "Ángel"</code>). Si intentas asignarle un número más adelante, el compilador te avisará antes de ejecutar el código:
+            </p>
+            <div id="ts-tipos-basicos" class="resultado-ts"></div>
+        </section>
+
+        <!-- ==========================================
+             2. ARRAYS TIPADOS Y TUPLAS
+             ========================================== -->
+        <section class="bloque">
+            <h2>2. Arrays tipados (<code>string[]</code>) y Tuplas (<code>[string, number, boolean]</code>)</h2>
+            <p>
+                Un <strong>Array</strong> contiene cualquier cantidad de elementos del mismo tipo, mientras que una <strong>Tupla</strong> tiene una longitud fija y un tipo específico en cada posición:
+            </p>
+            <div id="ts-arrays-tuplas" class="resultado-ts"></div>
+        </section>
+
+        <!-- ==========================================
+             3. UNIÓN DE TIPOS (|) Y ALIAS (type)
+             ========================================== -->
+        <section class="bloque">
+            <h2>3. Unión de tipos (<code>string | number</code>) y Alias (<code>type</code>)</h2>
+            <p>
+                Con la barra vertical <code>|</code> permitimos que una variable o parámetro acepte varios tipos válidos, y con <code>type</code> creamos nuestros propios nombres de tipo:
+            </p>
+            <div id="ts-uniones" class="resultado-ts"></div>
+        </section>
+
+        <!-- ==========================================
+             4. INTERFACES Y OBJETOS TIPADOS
+             ========================================== -->
+        <section class="bloque">
+            <h2>4. Interfaces (<code>interface</code>) y propiedades opcionales (<code>?</code>)</h2>
+            <p>
+                Una <code>interface</code> define la estructura exacta que debe cumplir un objeto (qué propiedades son obligatorias, cuáles son de solo lectura con <code>readonly</code> y cuáles son opcionales con <code>?</code>):
+            </p>
+            <div id="ts-interfaces" class="grid-usuarios"></div>
+        </section>
+
+        <!-- ==========================================
+             5. FUNCIONES TIPADAS Y DOM INTERACTIVO
+             ========================================== -->
+        <section class="bloque">
+            <h2>5. Funciones con tipos en parámetros, retorno y DOM (<code>HTMLInputElement</code>)</h2>
+            <p>
+                En TypeScript tipamos tanto los parámetros de entrada como lo que devuelve la función (<code>(precio: number, iva: number): number => ...</code>):
+            </p>
+
+            <div class="controles">
+                <label for="input-precio">Precio base (€):</label>
+                <input type="number" id="input-precio" value="100" />
+                <button type="button" id="btn-calcular-ts" class="btn">Calcular con función tipada</button>
+            </div>
+            <div id="ts-funciones" class="resultado-ts"></div>
+        </section>
+
+    </main>
+</body>
+
+</html>
