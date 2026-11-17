@@ -1,0 +1,6 @@
+{
+  "name": "TaskFlow Pro",
+  "description": "Gestor de tareas, agenda semanal y espacio de productividad profesional con TaskFlow Pro.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

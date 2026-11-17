@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --tf-surface: #fcf9f5;
+  --tf-surface-dim: #dcdad6;
+  --tf-surface-lowest: #ffffff;
+  --tf-surface-low: #f6f3ef;
+  --tf-surface-container: #f0ede9;
+  --tf-surface-high: #ebe8e4;
+  --tf-surface-highest: #e5e2de;
+  --tf-on-surface: #1c1c19;
+  --tf-on-surface-variant: #5b403c;
+  --tf-outline: #8f706b;
+  --tf-outline-variant: #e4beb8;
+  --tf-border-subtle: rgba(91, 64, 60, 0.14);
+  --tf-primary: #6e0000;
+  --tf-on-primary: #ffffff;
+  --tf-primary-container: #990000;
+  --tf-on-primary-container: #ffa092;
+  --tf-primary-fixed: #ffdad4;
+  --tf-on-primary-fixed: #410000;
+  --tf-secondary: #b6171e;
+  --tf-tertiary: #611a07;
+  --tf-error: #ba1a1a;
+  --tf-error-container: #ffdad6;
+  --tf-on-error-container: #93000a;
+}
+
+.dark {
+  --tf-surface: #161412;
+  --tf-surface-dim: #100e0d;
+  --tf-surface-lowest: #1f1c19;
+  --tf-surface-low: #1b1816;
+  --tf-surface-container: #24201d;
+  --tf-surface-high: #2d2825;
+  --tf-surface-highest: #36302c;
+  --tf-on-surface: #f3f0ec;
+  --tf-on-surface-variant: #d2bdb8;
+  --tf-outline: #9e8883;
+  --tf-outline-variant: #523e3a;
+  --tf-border-subtle: rgba(228, 190, 184, 0.14);
+  --tf-primary: #a81c1c;
+  --tf-on-primary: #ffffff;
+  --tf-primary-container: #c42b2b;
+  --tf-on-primary-container: #ffdad4;
+  --tf-primary-fixed: #4d130f;
+  --tf-on-primary-fixed: #ffdad4;
+  --tf-secondary: #e0524d;
+  --tf-tertiary: #d48972;
+  --tf-error: #ffb4ab;
+  --tf-error-container: #690005;
+  --tf-on-error-container: #ffdad6;
+}
+
+@theme {
+  --color-surface: var(--tf-surface);
+  --color-surface-dim: var(--tf-surface-dim);
+  --color-surface-lowest: var(--tf-surface-lowest);
+  --color-surface-low: var(--tf-surface-low);
+  --color-surface-container: var(--tf-surface-container);
+  --color-surface-high: var(--tf-surface-high);
+  --color-surface-highest: var(--tf-surface-highest);
+  --color-on-surface: var(--tf-on-surface);
+  --color-on-surface-variant: var(--tf-on-surface-variant);
+  --color-outline: var(--tf-outline);
+  --color-outline-variant: var(--tf-outline-variant);
+  --color-border-subtle: var(--tf-border-subtle);
+  --color-primary: var(--tf-primary);
+  --color-on-primary: var(--tf-on-primary);
+  --color-primary-container: var(--tf-primary-container);
+  --color-on-primary-container: var(--tf-on-primary-container);
+  --color-primary-fixed: var(--tf-primary-fixed);
+  --color-on-primary-fixed: var(--tf-on-primary-fixed);
+  --color-secondary: var(--tf-secondary);
+  --color-tertiary: var(--tf-tertiary);
+  --color-error: var(--tf-error);
+  --color-error-container: var(--tf-error-container);
+  --color-on-error-container: var(--tf-on-error-container);
+
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--tf-surface);
+    color: var(--tf-on-surface);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.mat-icon {
+  user-select: none;
+  vertical-align: middle;
+}
