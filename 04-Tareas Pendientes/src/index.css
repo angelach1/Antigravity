@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --surface: #fcf9f5;
+    --surface-low: #f6f3ef;
+    --surface-container: #f0ede9;
+    --surface-high: #ebe8e4;
+    --surface-highest: #e5e2de;
+    --surface-lowest: #ffffff;
+    --on-surface: #1c1c19;
+    --on-surface-variant: #5b403c;
+    --outline: #8f706b;
+    --outline-variant: #e4beb8;
+    --primary: #6e0000;
+    --primary-container: #990000;
+    --secondary: #b6171e;
+    --tertiary: #611a07;
+    --primary-fixed: #ffdad4;
+  }
+
+  .dark {
+    --surface: #141311;
+    --surface-low: #191715;
+    --surface-container: #201d1a;
+    --surface-high: #272320;
+    --surface-highest: #302b27;
+    --surface-lowest: #1c1a17;
+    --on-surface: #f3f0ec;
+    --on-surface-variant: #c7b6b2;
+    --outline: #9b8480;
+    --outline-variant: #3e312e;
+    --primary: #ffb4a8;
+    --primary-container: #990000;
+    --secondary: #ff8a80;
+    --tertiary: #ffb4a1;
+    --primary-fixed: #410000;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--surface);
+    color: var(--on-surface);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "TaskFlow Pro",
+  "description": "Espacio de trabajo ejecutivo para gestión de tareas, calendario de bloques y configuración personal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
