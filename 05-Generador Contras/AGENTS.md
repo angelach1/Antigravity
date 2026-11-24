@@ -41,7 +41,7 @@ Preferencias de estilos:
 
 - colores azules y fríos
 - Uso de medidas con rem, usando un font-size base de 10px
-- Uso de HTML5 y CSS3 nativo (sin tailwind, ni frameworks)
+- Uso de HTML5 y CSS3 nativo (sin tailwind, ni frameworks) 
 - Uso de variables CSS para mantener los estilos consistentes.
 - flexbox (si es necesario)
 - grid (si es necesario)
@@ -61,6 +61,7 @@ Preferencias de código:
 - HTML semántico
 - CSS semántico
 - JavaScript semántico
+- Metodología BEM
 - No usar alert, confirm, o prompt.
 - Todo el feedback al usuario debe ser visual y estar integrado en la interfaz.
 - La aplicación debe ser 100% funcional en móviles y en ordenadores.

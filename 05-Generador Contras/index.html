@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Generador de contraseñas aleatorias, seguras y complejas en línea." />
+    <title>Generador de Contraseñas Seguras</title>
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+    <script src="./assets/js/main.js" defer></script>
+</head>
+
+<body class="page">
+
+    <!-- =========================================================
+         CABECERA PRINCIPAL DE LA APLICACIÓN (Bloque BEM: .header)
+         ========================================================= -->
+    <header class="header">
+        <div class="header__container">
+            <img
+                src="./assets/img/shield-lock.svg"
+                alt="Icono de escudo de seguridad"
+                class="header__logo"
+                width="48"
+                height="48"
+            />
+            <div class="header__titles">
+                <h1 class="header__title">Generador de Contraseñas Seguras</h1>
+                <p class="header__subtitle">
+                    Crea claves aleatorias de alta entropía al instante (6 a 128 caracteres)
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         CONTENIDO PRINCIPAL (Bloque BEM: .generator)
+         ========================================================= -->
+    <main class="main">
+        <section class="generator" aria-labelledby="generator-heading">
+            <h2 id="generator-heading" class="generator__heading">
+                Configuración y generación de contraseña
+            </h2>
+
+            <!-- Panel de visualización de la contraseña generada -->
+            <div class="display" role="region" aria-label="Contraseña generada">
+                <div class="display__screen">
+                    <input
+                        type="text"
+                        id="password-output"
+                        class="display__input"
+                        readonly
+                        aria-label="Contraseña generada actualmente"
+                        value=""
+                        placeholder="Pulsa «Generar contraseña»..."
+                    />
+                    <span id="length-badge" class="display__badge" aria-live="polite">
+                        16 caracteres
+                    </span>
+                </div>
+
+                <!-- Botones de acción sobre la contraseña actual -->
+                <div class="display__actions">
+                    <button
+                        type="button"
+                        id="btn-toggle-visibility"
+                        class="btn btn--secondary display__btn"
+                        aria-pressed="false"
+                        aria-label="Ocultar o mostrar contraseña generada"
+                        title="Mostrar u ocultar contraseña"
+                    >
+                        <span id="toggle-visibility-text" class="btn__text">Ocultar</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btn-copy"
+                        class="btn btn--accent display__btn"
+                        aria-label="Copiar contraseña al portapapeles"
+                        title="Copiar al portapapeles"
+                    >
+                        <span id="copy-btn-text" class="btn__text">Copiar</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btn-clear"
+                        class="btn btn--danger display__btn"
+                        aria-label="Borrar contraseña generada"
+                        title="Borrar contraseña actual"
+                    >
+                        <span class="btn__text">Borrar</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Banner de feedback visual integrado (sin alert/confirm/prompt) -->
+            <div
+                id="feedback-banner"
+                class="feedback feedback--hidden"
+                role="status"
+                aria-live="polite"
+            >
+                <span id="feedback-text" class="feedback__message"></span>
+            </div>
+
+            <!-- Indicador visual de fortaleza de la contraseña (baja, media, alta) -->
+            <div class="strength" aria-live="polite">
+                <div class="strength__header">
+                    <span class="strength__label">Fortaleza de la contraseña:</span>
+                    <strong id="strength-text" class="strength__value strength__value--high">
+                        Alta
+                    </strong>
+                </div>
+                <div
+                    class="strength__track"
+                    role="progressbar"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="100"
+                    id="strength-progressbar"
+                    aria-label="Nivel de seguridad de la contraseña"
+                >
+                    <div id="strength-bar" class="strength__fill strength__fill--high"></div>
+                </div>
+                <p id="strength-detail" class="strength__hint">
+                    Combinación robusta de caracteres con alta resistencia frente a fuerza bruta.
+                </p>
+            </div>
+
+            <!-- Formulario de configuración de parámetros -->
+            <form id="generator-form" class="controls" novalidate>
+
+                <!-- Control de longitud (6 a 128 caracteres) -->
+                <div class="controls__group">
+                    <div class="controls__label-row">
+                        <label for="length-range" class="controls__label">
+                            Longitud de la contraseña (6 - 128 caracteres):
+                        </label>
+                        <div class="controls__number-wrap">
+                            <label for="length-number" class="sr-only">
+                                Número exacto de caracteres
+                            </label>
+                            <input
+                                type="number"
+                                id="length-number"
+                                class="controls__number"
+                                min="6"
+                                max="128"
+                                value="16"
+                                aria-describedby="length-help"
+                            />
+                        </div>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="length-range"
+                        class="controls__range"
+                        min="6"
+                        max="128"
+                        value="16"
+                    />
+
+                    <div id="length-help" class="controls__scale">
+                        <span class="controls__scale-item">Mínimo: 6</span>
+                        <span class="controls__scale-item">Recomendado: 16+</span>
+                        <span class="controls__scale-item">Máximo: 128</span>
+                    </div>
+                </div>
+
+                <!-- Selección de tipos de caracteres a incluir -->
+                <fieldset class="options">
+                    <legend class="options__legend">
+                        Tipos de caracteres a incluir en la contraseña
+                    </legend>
+
+                    <div class="options__grid">
+                        <!-- Letras minúsculas (a-z) -->
+                        <label class="option-card" for="chk-lowercase">
+                            <input
+                                type="checkbox"
+                                id="chk-lowercase"
+                                class="option-card__checkbox"
+                                checked
+                            />
+                            <span class="option-card__content">
+                                <span class="option-card__title">Letras minúsculas</span>
+                                <code class="option-card__sample">a - z</code>
+                            </span>
+                        </label>
+
+                        <!-- Letras mayúsculas (A-Z) -->
+                        <label class="option-card" for="chk-uppercase">
+                            <input
+                                type="checkbox"
+                                id="chk-uppercase"
+                                class="option-card__checkbox"
+                                checked
+                            />
+                            <span class="option-card__content">
+                                <span class="option-card__title">Letras mayúsculas</span>
+                                <code class="option-card__sample">A - Z</code>
+                            </span>
+                        </label>
+
+                        <!-- Números (0-9) -->
+                        <label class="option-card" for="chk-numbers">
+                            <input
+                                type="checkbox"
+                                id="chk-numbers"
+                                class="option-card__checkbox"
+                                checked
+                            />
+                            <span class="option-card__content">
+                                <span class="option-card__title">Números</span>
+                                <code class="option-card__sample">0 - 9</code>
+                            </span>
+                        </label>
+
+                        <!-- Símbolos (!@#$%^&*()_+) -->
+                        <label class="option-card" for="chk-symbols">
+                            <input
+                                type="checkbox"
+                                id="chk-symbols"
+                                class="option-card__checkbox"
+                                checked
+                            />
+                            <span class="option-card__content">
+                                <span class="option-card__title">Símbolos especiales</span>
+                                <code class="option-card__sample">!@#$%^&amp;*()_+</code>
+                            </span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- Botones para generar una o más contraseñas -->
+                <div class="controls__submit-row">
+                    <button
+                        type="submit"
+                        id="btn-generate"
+                        class="btn btn--primary controls__submit-btn"
+                    >
+                        <span class="btn__text">Generar nueva contraseña</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btn-generate-batch"
+                        class="btn btn--secondary controls__batch-btn"
+                        title="Generar un lote de 5 contraseñas adicionales en el historial"
+                    >
+                        <span class="btn__text">Generar 5 contraseñas más</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- =========================================================
+             HISTORIAL DE CONTRASEÑAS GENERADAS (Bloque BEM: .history)
+             ========================================================= -->
+        <section class="history" aria-labelledby="history-heading">
+            <div class="history__header">
+                <h2 id="history-heading" class="history__title">
+                    Contraseñas generadas recientemente
+                </h2>
+                <button
+                    type="button"
+                    id="btn-clear-history"
+                    class="btn btn--ghost history__clear-btn"
+                >
+                    <span class="btn__text">Limpiar historial</span>
+                </button>
+            </div>
+            <p class="history__subtitle">
+                Puedes generar tantas contraseñas como necesites y copiar cualquiera de ellas con un clic:
+            </p>
+            <ul id="history-list" class="history__list" aria-live="polite"></ul>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         PIE DE PÁGINA (Bloque BEM: .footer)
+         ========================================================= -->
+    <footer class="footer">
+        <p class="footer__text">
+            Generador criptográfico local con <code>window.crypto.getRandomValues</code> · Ninguna contraseña se envía por red.
+        </p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "generador-contrasenas-seguras",
+  "version": "1.0.0",
+  "description": "Aplicación web de generación de contraseñas aleatorias, seguras y complejas (HTML5, CSS3 BEM y Vanilla JS).",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx --yes serve ."
+  },
+  "keywords": [
+    "contraseñas",
+    "seguridad",
+    "generador",
+    "vanilla-js",
+    "bem",
+    "html5",
+    "css3"
+  ],
+  "author": "Ángel Alhambra",
+  "license": "MIT"
+}
