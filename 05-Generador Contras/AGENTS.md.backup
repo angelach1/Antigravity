@@ -1,0 +1,43 @@
+## AGENTS.md
+
+# Generador de Contraseñas (PasswordGen) — Angular + TypeScript + Tailwind CSS
+
+Aplicación web de generación de contraseñas desarrollada siguiendo todas las especificaciones de [AGENTS.md](./AGENTS.md).
+
+## Características implementadas
+
+- **Formulario configurable**:
+  - Longitud (8–128 caracteres)
+  - Inclusión/exclusión de mayúsculas, números y símbolos
+  - Opción de "Solo letras" (solo mayúsculas + minúsculas)
+- **Generación segura y determinista**: Función pura `generatePassword` que asegura resultados reproducibles con la misma semilla y configuración.
+- **Visualización de la contraseña** con icono de "copiar al portapapeles" y notificaciones *toast*.
+- **Indicador visual de fortaleza**: Barra de seguridad (débil/aceptable/fuerte/excelente) según longitud, diversidad y exclusión de caracteres.
+- **Copy-to-Clipboard**: Integración con `navigator.clipboard` y manejo de permisos de portapapeles.
+- **Diseño responsive**: Adaptable a móvil, tablet y escritorio con Tailwind CSS.
+- **Módulostandalone**: Componente único `PasswordGeneratorComponent` con estrategia de detección de cambios `OnPush`.
+
+---
+
+## Arquitectura y Documentación del Proceso
+
+1. **Modelado de dominio (`src/app/models/password-config.model.ts`)**:
+   - Interfaz que representa la configuración de la contraseña con tipos explícitos para longitud, inclusiones y método de generación.
+
+2. **Servicio de generación (`src/app/services/password-generator.service.ts`)**:
+   - **Lógica central y determinista**: Función `generatePassword` que construye el conjunto de caracteres a partir de los parámetros configurados y genera la contraseña mediante un generador de números pseudoaleatorios (PRNG) basado en una semilla (momento actual o valor fijo).
+   - **Soporte para copy-paste**: Métodos para copiar al portapapeles y solicitar permisos en iOS.
+
+3. **Interfaz del Generador (`src/app/screens/password-generator.component.ts`)**:
+   - Componente standalone con `ChangeDetectionStrategy.OnPush`.
+   - Formulario reactivo (`ReactiveFormsModule`) con validadores de longitud y reglas de negocio (por ejemplo, que se seleccione al menos un tipo de carácter).
+   - Indicador visual de fortaleza que adapta el color (rojo/amarillo/verde) y el mensaje según la calidad de la contraseña generada.
+   - Notificaciones *toast* integradas para indicar acciones exitosas (contraseña copiada, contraseña generada) o errores.
+
+## Run and deploy your AI Studio app
+
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`
