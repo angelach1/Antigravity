@@ -24,7 +24,7 @@ Tecnologías / Stack:
 - html5
 - css3
 - javascript
-- React
+- Angular
 - Tailwind CSS
 - TypeScript
 

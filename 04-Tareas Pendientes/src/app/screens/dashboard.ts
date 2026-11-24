@@ -6,24 +6,46 @@ import {TaskItem, TaskPriority, TaskStatus} from '../models/task.model';
 import {NavigationState} from '../state/navigation';
 import {TODAY_ISO, TaskStore} from '../state/task-store';
 
+/** Modos de filtrado por estado: todas, pendientes (no completadas), en_curso o completada */
 type StatusFilter = 'todas' | TaskStatus;
 type PriorityFilter = 'todas' | TaskPriority;
 type SortMode = 'fecha' | 'prioridad' | 'titulo';
 
+/**
+ * Pantalla principal del Gestor de Tareas Pendientes (DashboardScreen).
+ * Implementa todos los requisitos funcionales definidos en AGENTS.md:
+ * - Lista de tareas responsive
+ * - Formulario rápido y modal para agregar tarea
+ * - Checkbox para marcar como completada / pendiente
+ * - Botón directo para eliminar tarea (con opción de Deshacer)
+ * - Filtro para mostrar todas, pendientes, en curso o completadas
+ * - Feedback visual en tiempo real y verificación de persistencia en localStorage
+ */
 @Component({
   selector: 'app-dashboard-screen',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ReactiveFormsModule, MatIconModule, TaskModal],
   template: `
     <div class="space-y-6">
-      <!-- Page Header -->
+      <!-- Cabecera de página e indicador de persistencia en localStorage -->
       <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p class="text-xs font-medium text-on-surface-variant">
-            Martes, 17 de noviembre de 2026
-          </p>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <p class="text-xs font-medium text-on-surface-variant">
+              Martes, 17 de noviembre de 2026
+            </p>
+            <span
+              class="inline-flex items-center gap-1 rounded-full bg-surface-container px-2.5 py-0.5 text-[11px] font-medium text-on-surface-variant"
+              title="Los cambios se guardan automáticamente en el navegador (localStorage)"
+            >
+              <mat-icon class="text-[13px]! text-primary">
+                {{ store.storageSynced() ? 'cloud_done' : 'cloud_off' }}
+              </mat-icon>
+              {{ store.storageSynced() ? 'Sincronizado en localStorage' : 'Modo sin almacenamiento' }}
+            </span>
+          </div>
           <h1 class="mt-1 text-2xl font-bold tracking-tight text-on-surface sm:text-[28px]">
-            Gestor de Tareas
+            Gestor de Tareas Pendientes
           </h1>
         </div>
 
@@ -31,20 +53,120 @@ type SortMode = 'fecha' | 'prioridad' | 'titulo';
           <button
             type="button"
             (click)="openCreateModal()"
-            class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-on-primary transition-colors hover:bg-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap shrink-0"
+            class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-on-primary transition-colors hover:bg-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap shrink-0 cursor-pointer"
           >
             <mat-icon class="text-[18px]!">add</mat-icon>
-            Nueva tarea
+            Nueva tarea avanzada
           </button>
         </div>
       </div>
 
-      <!-- 4-Column KPI Summary Strip -->
+      <!-- Banner de Feedback Visual (Toast reactivo con opción de Deshacer) -->
+      @if (store.feedback(); as notice) {
+        <div
+          role="status"
+          aria-live="polite"
+          [class.bg-primary-fixed]="notice.type === 'success' || notice.type === 'info'"
+          [class.text-on-primary-fixed]="notice.type === 'success' || notice.type === 'info'"
+          [class.bg-error-container]="notice.type === 'danger' || notice.type === 'warning'"
+          [class.text-on-error-container]="notice.type === 'danger' || notice.type === 'warning'"
+          class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-subtle px-4 py-3 text-sm font-medium shadow-xs transition-all"
+        >
+          <div class="flex items-center gap-2.5">
+            <mat-icon class="text-[19px]!">
+              {{
+                notice.type === 'success'
+                  ? 'check_circle'
+                  : notice.type === 'danger'
+                    ? 'delete_sweep'
+                    : 'info'
+              }}
+            </mat-icon>
+            <span>{{ notice.message }}</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            @if (notice.canUndo && store.lastDeletedTask()) {
+              <button
+                type="button"
+                (click)="undoDelete()"
+                class="inline-flex items-center gap-1 rounded-lg bg-surface-lowest px-3 py-1 text-xs font-semibold text-on-surface shadow-xs hover:bg-surface-container cursor-pointer"
+              >
+                <mat-icon class="text-[15px]!">undo</mat-icon>
+                Deshacer
+              </button>
+            }
+            <button
+              type="button"
+              (click)="store.dismissFeedback()"
+              aria-label="Cerrar notificación"
+              class="inline-flex h-7 w-7 items-center justify-center rounded-lg opacity-75 hover:opacity-100 cursor-pointer"
+            >
+              <mat-icon class="text-[17px]!">close</mat-icon>
+            </button>
+          </div>
+        </div>
+      }
+
+      <!-- Barra de creación rápida de tareas (Botón para agregar tarea en 1 paso) -->
+      <section
+        aria-label="Agregar tarea rápida"
+        class="rounded-xl border border-border-subtle bg-surface-lowest p-4 shadow-2xs"
+      >
+        <form
+          [formGroup]="quickTaskForm"
+          (ngSubmit)="submitQuickTask()"
+          class="flex flex-col gap-3 sm:flex-row sm:items-center"
+        >
+          <div class="relative flex-1">
+            <mat-icon
+              class="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[19px]! text-outline"
+            >
+              add_task
+            </mat-icon>
+            <input
+              type="text"
+              formControlName="title"
+              placeholder="Escribe una nueva tarea pendiente y pulsa Enter o «Agregar tarea»..."
+              aria-label="Título de la nueva tarea"
+              class="w-full rounded-lg border border-border-subtle bg-surface py-2.5 pr-3.5 pl-10 text-sm text-on-surface placeholder:text-outline focus:border-primary focus:outline-none"
+            />
+          </div>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <label class="sr-only" for="quick-priority">Prioridad de la tarea</label>
+            <select
+              id="quick-priority"
+              formControlName="priority"
+              class="rounded-lg border border-border-subtle bg-surface px-3 py-2.5 text-xs font-medium text-on-surface focus:border-primary focus:outline-none"
+            >
+              <option value="alta">Prioridad Alta</option>
+              <option value="media">Prioridad Media</option>
+              <option value="baja">Prioridad Baja</option>
+            </select>
+
+            <button
+              type="submit"
+              class="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-on-primary transition-colors hover:bg-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <mat-icon class="text-[18px]!">add_circle</mat-icon>
+              Agregar tarea
+            </button>
+          </div>
+        </form>
+        @if (quickTaskForm.controls.title.touched && quickTaskForm.controls.title.invalid) {
+          <p class="mt-2 text-xs text-error">
+            Escribe al menos 2 caracteres para agregar la tarea.
+          </p>
+        }
+      </section>
+
+      <!-- Resumen KPI de 4 columnas -->
       <section aria-label="Resumen operativo" class="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <div class="rounded-xl border border-border-subtle bg-surface-lowest px-5 py-4">
-          <p class="text-xs font-medium text-on-surface-variant">Pendientes hoy</p>
+          <p class="text-xs font-medium text-on-surface-variant">Total pendientes</p>
           <p class="mt-2 font-mono text-2xl font-semibold tabular-nums text-on-surface">
-            {{ store.pendingTodayCount() }}
+            {{ store.pendingCount() }}
           </p>
         </div>
 
@@ -70,13 +192,13 @@ type SortMode = 'fecha' | 'prioridad' | 'titulo';
         </div>
       </section>
 
-      <!-- Filter & Sort Toolbar -->
+      <!-- Barra de Filtros (Todas, Pendientes, En curso, Completadas) y Ordenación -->
       <section
         aria-label="Filtros de tareas"
         class="flex flex-col gap-3 rounded-xl border border-border-subtle bg-surface-lowest p-3 sm:flex-row sm:items-center sm:justify-between"
       >
         <div class="flex flex-wrap items-center gap-1 rounded-lg bg-surface-container p-1">
-          @for (tab of statusTabs; track tab.value) {
+          @for (tab of statusTabs(); track tab.value) {
             <button
               type="button"
               (click)="statusFilter.set(tab.value)"
@@ -84,9 +206,17 @@ type SortMode = 'fecha' | 'prioridad' | 'titulo';
               [class.text-on-surface]="statusFilter() === tab.value"
               [class.shadow-xs]="statusFilter() === tab.value"
               [class.text-on-surface-variant]="statusFilter() !== tab.value"
-              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors hover:text-on-surface whitespace-nowrap shrink-0"
+              class="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors hover:text-on-surface whitespace-nowrap shrink-0 cursor-pointer"
             >
-              {{ tab.label }}
+              <span>{{ tab.label }}</span>
+              <span
+                [class.bg-primary]="statusFilter() === tab.value"
+                [class.text-on-primary]="statusFilter() === tab.value"
+                [class.bg-surface-container-high]="statusFilter() !== tab.value"
+                class="rounded-full px-1.5 py-0.2 font-mono text-[10px] tabular-nums"
+              >
+                {{ tab.count }}
+              </span>
             </button>
           }
         </div>
@@ -121,61 +251,75 @@ type SortMode = 'fecha' | 'prioridad' | 'titulo';
             <button
               type="button"
               (click)="clearFilters()"
-              class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-primary hover:bg-primary-fixed/60 whitespace-nowrap shrink-0"
+              class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-primary hover:bg-primary-fixed/60 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <mat-icon class="text-[16px]!">filter_alt_off</mat-icon>
-              Limpiar
+              Ver todas
             </button>
           }
         </div>
       </section>
 
-      <!-- Workspace Split: Task List + Detail Inspector -->
+      <!-- División principal: Lista de Tareas + Panel Inspector de Detalle -->
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
-        <!-- Task List -->
+        <!-- Columna izquierda: Lista de tareas -->
         <div class="lg:col-span-7 xl:col-span-8">
           <div class="overflow-hidden rounded-xl border border-border-subtle bg-surface-lowest">
-            <div class="flex items-center justify-between border-b border-border-subtle px-5 py-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle px-5 py-3.5">
               <h2 class="text-sm font-semibold text-on-surface">
                 Lista de tareas
                 <span class="ml-1.5 font-mono text-xs font-normal tabular-nums text-outline">
                   ({{ filteredTasks().length }})
                 </span>
               </h2>
-              @if (store.activeProjectFilter() !== 'Todos') {
-                <span class="text-xs font-medium text-primary">
-                  Área: {{ store.activeProjectFilter() }}
-                </span>
-              }
+
+              <div class="flex items-center gap-3">
+                @if (store.activeProjectFilter() !== 'Todos') {
+                  <span class="text-xs font-medium text-primary">
+                    Área: {{ store.activeProjectFilter() }}
+                  </span>
+                }
+                @if (store.completedCount() > 0) {
+                  <button
+                    type="button"
+                    (click)="store.clearCompletedTasks()"
+                    class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium text-on-surface-variant transition-colors hover:bg-error-container hover:text-on-error-container cursor-pointer"
+                    title="Eliminar todas las tareas que ya están completadas"
+                  >
+                    <mat-icon class="text-[15px]!">cleaning_services</mat-icon>
+                    Limpiar completadas ({{ store.completedCount() }})
+                  </button>
+                }
+              </div>
             </div>
 
             @if (filteredTasks().length === 0) {
               <div class="flex flex-col items-center justify-center px-6 py-14 text-center">
                 <mat-icon class="text-[36px]! text-outline">inventory_2</mat-icon>
                 <p class="mt-3 text-sm font-semibold text-on-surface">
-                  No hay tareas que coincidan
+                  No hay tareas en esta vista
                 </p>
                 <p class="mt-1 max-w-sm text-xs text-on-surface-variant">
-                  Ajusta los filtros de búsqueda o crea una nueva tarea para este bloque de trabajo.
+                  Ajusta los filtros activos o utiliza la barra superior para agregar una nueva tarea pendiente.
                 </p>
-                <div class="mt-5 flex items-center gap-3">
+                <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
                   @if (hasActiveFilters()) {
                     <button
                       type="button"
                       (click)="clearFilters()"
-                      class="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle px-3.5 py-2 text-xs font-medium text-on-surface hover:bg-surface-container"
+                      class="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle px-3.5 py-2 text-xs font-medium text-on-surface hover:bg-surface-container cursor-pointer"
                     >
                       <mat-icon class="text-[16px]!">restart_alt</mat-icon>
-                      Restablecer filtros
+                      Mostrar todas las tareas
                     </button>
                   }
                   <button
                     type="button"
                     (click)="openCreateModal()"
-                    class="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-medium text-on-primary hover:bg-primary-container"
+                    class="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-medium text-on-primary hover:bg-primary-container cursor-pointer"
                   >
                     <mat-icon class="text-[16px]!">add</mat-icon>
-                    Crear primera tarea
+                    Crear tarea
                   </button>
                 </div>
               </div>
@@ -188,42 +332,44 @@ type SortMode = 'fecha' | 'prioridad' | 'titulo';
                     [class.py-3.5]="store.settings().density !== 'compact'"
                     class="group flex items-start gap-3.5 px-5 transition-colors hover:bg-surface-low/80"
                   >
-                    <!-- Square Completion Checkbox -->
+                    <!-- Checkbox para marcar tarea como completada o pendiente -->
                     <button
                       type="button"
+                      role="checkbox"
+                      [attr.aria-checked]="task.status === 'completada'"
                       (click)="store.toggleTaskComplete(task.id)"
                       [attr.aria-label]="
                         task.status === 'completada'
                           ? 'Marcar como pendiente: ' + task.title
-                          : 'Completar tarea: ' + task.title
+                          : 'Marcar como completada: ' + task.title
                       "
                       [class.bg-primary]="task.status === 'completada'"
                       [class.border-primary]="task.status === 'completada'"
                       [class.text-on-primary]="task.status === 'completada'"
                       [class.border-outline]="task.status !== 'completada'"
-                      class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer"
                     >
                       @if (task.status === 'completada') {
                         <mat-icon class="text-[15px]! leading-none!">check</mat-icon>
                       }
                     </button>
 
-                    <!-- Task Content Trigger -->
+                    <!-- Contenido principal de la tarea -->
                     <button
                       type="button"
                       (click)="selectedTaskId.set(task.id)"
-                      class="min-w-0 flex-1 text-left focus-visible:outline-none"
+                      class="min-w-0 flex-1 text-left focus-visible:outline-none cursor-pointer"
                     >
                       <p
                         [class.line-through]="task.status === 'completada'"
                         [class.text-outline]="task.status === 'completada'"
                         [class.text-on-surface]="task.status !== 'completada'"
-                        class="text-sm font-medium leading-snug"
+                        class="text-sm font-medium leading-snug transition-colors"
                       >
                         {{ task.title }}
                       </p>
 
-                      <!-- Unboxed Inline Metadata with Typographic Separators -->
+                      <!-- Metadatos en línea -->
                       <div
                         class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-on-surface-variant"
                       >
@@ -233,7 +379,12 @@ type SortMode = 'fecha' | 'prioridad' | 'titulo';
                           {{ formatShortDate(task.dueDate) }} {{ task.dueTime }}
                         </span>
                         <span aria-hidden="true">·</span>
-                        <span class="tabular-nums">{{ task.durationMinutes }} min</span>
+                        <span
+                          [class.text-primary]="task.status === 'en_curso'"
+                          [class.font-medium]="task.status === 'en_curso'"
+                        >
+                          {{ statusLabel(task.status) }}
+                        </span>
                         @if (task.subtasks.length > 0) {
                           <span aria-hidden="true">·</span>
                           <span class="tabular-nums">
@@ -243,14 +394,14 @@ type SortMode = 'fecha' | 'prioridad' | 'titulo';
                       </div>
                     </button>
 
-                    <!-- Priority & Status Indicator (Icon + Explicit Text) -->
-                    <div class="flex items-center gap-3 shrink-0">
+                    <!-- Indicador de prioridad + Botón Editar + Botón Eliminar directo -->
+                    <div class="flex items-center gap-1.5 shrink-0">
                       <span
                         [class.text-primary]="task.priority === 'alta'"
                         [class.font-semibold]="task.priority === 'alta'"
                         [class.text-tertiary]="task.priority === 'media'"
                         [class.text-on-surface-variant]="task.priority === 'baja'"
-                        class="hidden sm:inline-flex items-center gap-1 text-xs whitespace-nowrap"
+                        class="mr-1.5 hidden sm:inline-flex items-center gap-1 text-xs whitespace-nowrap"
                       >
                         <mat-icon class="text-[15px]!">
                           {{ priorityIcon(task.priority) }}
@@ -261,10 +412,21 @@ type SortMode = 'fecha' | 'prioridad' | 'titulo';
                       <button
                         type="button"
                         (click)="openEditModal(task)"
-                        aria-label="Editar tarea"
-                        class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-on-surface-variant opacity-70 transition-colors hover:bg-surface-container hover:text-on-surface hover:opacity-100"
+                        [attr.aria-label]="'Editar tarea: ' + task.title"
+                        title="Editar tarea"
+                        class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-on-surface-variant opacity-75 transition-colors hover:bg-surface-container hover:text-on-surface hover:opacity-100 cursor-pointer"
                       >
                         <mat-icon class="text-[17px]!">edit</mat-icon>
+                      </button>
+
+                      <button
+                        type="button"
+                        (click)="deleteSelectedTask(task.id)"
+                        [attr.aria-label]="'Eliminar tarea: ' + task.title"
+                        title="Eliminar tarea"
+                        class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-on-surface-variant opacity-75 transition-colors hover:bg-error-container hover:text-error hover:opacity-100 cursor-pointer"
+                      >
+                        <mat-icon class="text-[18px]!">delete_outline</mat-icon>
                       </button>
                     </div>
                   </li>
@@ -274,7 +436,7 @@ type SortMode = 'fecha' | 'prioridad' | 'titulo';
           </div>
         </div>
 
-        <!-- Detail Inspector Panel -->
+        <!-- Columna derecha: Inspector de detalle de la tarea seleccionada -->
         <aside class="lg:col-span-5 xl:col-span-4">
           @if (selectedTask(); as task) {
             <div class="rounded-xl border border-border-subtle bg-surface-lowest p-5 space-y-5">
@@ -291,7 +453,7 @@ type SortMode = 'fecha' | 'prioridad' | 'titulo';
                   type="button"
                   (click)="openEditModal(task)"
                   aria-label="Modificar tarea"
-                  class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-subtle text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
+                  class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-subtle text-on-surface-variant hover:bg-surface-container hover:text-on-surface cursor-pointer"
                 >
                   <mat-icon class="text-[17px]!">edit</mat-icon>
                 </button>
@@ -303,7 +465,7 @@ type SortMode = 'fecha' | 'prioridad' | 'titulo';
                 </p>
               }
 
-              <!-- Structured Attributes -->
+              <!-- Atributos estructurados -->
               <div class="grid grid-cols-2 gap-3 border-y border-border-subtle py-4 text-xs">
                 <div>
                   <span class="block text-outline">Fecha límite</span>
@@ -341,7 +503,7 @@ type SortMode = 'fecha' | 'prioridad' | 'titulo';
                 </div>
               </div>
 
-              <!-- Subtasks Checklist -->
+              <!-- Lista de subtareas -->
               <div>
                 <h3 class="text-xs font-semibold tracking-wide text-on-surface uppercase">
                   Subtareas ({{ completedSubtasks(task) }}/{{ task.subtasks.length }})
@@ -350,28 +512,38 @@ type SortMode = 'fecha' | 'prioridad' | 'titulo';
                 @if (task.subtasks.length > 0) {
                   <ul class="mt-2.5 space-y-2">
                     @for (sub of task.subtasks; track sub.id) {
-                      <li class="flex items-center gap-2.5">
+                      <li class="flex items-center justify-between gap-2.5 group/sub">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                          <button
+                            type="button"
+                            (click)="store.toggleSubtask(task.id, sub.id)"
+                            [attr.aria-label]="'Alternar subtarea ' + sub.title"
+                            [class.bg-primary]="sub.done"
+                            [class.border-primary]="sub.done"
+                            [class.text-on-primary]="sub.done"
+                            [class.border-outline]="!sub.done"
+                            class="flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border transition-colors cursor-pointer"
+                          >
+                            @if (sub.done) {
+                              <mat-icon class="text-[12px]! leading-none!">check</mat-icon>
+                            }
+                          </button>
+                          <span
+                            [class.line-through]="sub.done"
+                            [class.text-outline]="sub.done"
+                            class="text-xs text-on-surface truncate"
+                          >
+                            {{ sub.title }}
+                          </span>
+                        </div>
                         <button
                           type="button"
-                          (click)="store.toggleSubtask(task.id, sub.id)"
-                          [attr.aria-label]="'Alternar subtarea ' + sub.title"
-                          [class.bg-primary]="sub.done"
-                          [class.border-primary]="sub.done"
-                          [class.text-on-primary]="sub.done"
-                          [class.border-outline]="!sub.done"
-                          class="flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border transition-colors"
+                          (click)="store.deleteSubtask(task.id, sub.id)"
+                          aria-label="Eliminar subtarea"
+                          class="inline-flex h-6 w-6 items-center justify-center rounded text-outline opacity-0 group-hover/sub:opacity-100 hover:text-error transition-opacity cursor-pointer"
                         >
-                          @if (sub.done) {
-                            <mat-icon class="text-[12px]! leading-none!">check</mat-icon>
-                          }
+                          <mat-icon class="text-[14px]!">close</mat-icon>
                         </button>
-                        <span
-                          [class.line-through]="sub.done"
-                          [class.text-outline]="sub.done"
-                          class="text-xs text-on-surface"
-                        >
-                          {{ sub.title }}
-                        </span>
                       </li>
                     }
                   </ul>
@@ -387,7 +559,7 @@ type SortMode = 'fecha' | 'prioridad' | 'titulo';
                   />
                   <button
                     type="submit"
-                    class="inline-flex items-center gap-1 rounded-lg border border-border-subtle px-2.5 py-1.5 text-xs font-medium text-on-surface hover:bg-surface-container shrink-0"
+                    class="inline-flex items-center gap-1 rounded-lg border border-border-subtle px-2.5 py-1.5 text-xs font-medium text-on-surface hover:bg-surface-container shrink-0 cursor-pointer"
                   >
                     <mat-icon class="text-[15px]!">add</mat-icon>
                     Añadir
@@ -395,12 +567,12 @@ type SortMode = 'fecha' | 'prioridad' | 'titulo';
                 </form>
               </div>
 
-              <!-- Quick Actions -->
+              <!-- Acciones rápidas del panel de detalle -->
               <div class="flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-4">
                 <button
                   type="button"
                   (click)="store.rescheduleByDays(task.id, 1)"
-                  class="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle px-3 py-1.5 text-xs font-medium text-on-surface hover:bg-surface-container whitespace-nowrap"
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle px-3 py-1.5 text-xs font-medium text-on-surface hover:bg-surface-container whitespace-nowrap cursor-pointer"
                 >
                   <mat-icon class="text-[16px]!">event</mat-icon>
                   Mover +1 día
@@ -409,10 +581,10 @@ type SortMode = 'fecha' | 'prioridad' | 'titulo';
                 <button
                   type="button"
                   (click)="deleteSelectedTask(task.id)"
-                  class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-error hover:bg-error-container whitespace-nowrap"
+                  class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-error hover:bg-error-container whitespace-nowrap cursor-pointer"
                 >
                   <mat-icon class="text-[16px]!">delete_outline</mat-icon>
-                  Eliminar
+                  Eliminar tarea
                 </button>
               </div>
             </div>
@@ -447,30 +619,70 @@ export class DashboardScreen {
   private readonly nav = inject(NavigationState);
   readonly todayIso = TODAY_ISO;
 
+  /** Filtro principal de estado: 'todas' | 'pendiente' | 'en_curso' | 'completada' */
   readonly statusFilter = signal<StatusFilter>('todas');
+
+  /** Filtro secundario por nivel de prioridad */
   readonly priorityFilter = signal<PriorityFilter>('todas');
+
+  /** Criterio de ordenación de la lista */
   readonly sortMode = signal<SortMode>('fecha');
+
+  /** ID de la tarea seleccionada actualmente en el panel lateral */
   readonly selectedTaskId = signal<string | null>('tsk-101');
+
+  /** Control de apertura del modal de creación/edición */
   readonly modalOpen = signal(false);
+
+  /** Tarea en edición dentro del modal (o null si se está creando una nueva) */
   readonly editingTask = signal<TaskItem | null>(null);
 
-  readonly statusTabs: {value: StatusFilter; label: string}[] = [
-    {value: 'todas', label: 'Todas'},
-    {value: 'pendiente', label: 'Pendientes'},
-    {value: 'en_curso', label: 'En curso'},
-    {value: 'completada', label: 'Completadas'},
-  ];
+  /** Pestañas de filtrado con sus contadores reactivos en tiempo real */
+  readonly statusTabs = computed<{value: StatusFilter; label: string; count: number}[]>(() => {
+    const all = this.store.tasks();
+    return [
+      {value: 'todas', label: 'Todas', count: all.length},
+      {
+        value: 'pendiente',
+        label: 'Pendientes',
+        count: all.filter((t) => t.status !== 'completada').length,
+      },
+      {
+        value: 'en_curso',
+        label: 'En curso',
+        count: all.filter((t) => t.status === 'en_curso').length,
+      },
+      {
+        value: 'completada',
+        label: 'Completadas',
+        count: all.filter((t) => t.status === 'completada').length,
+      },
+    ];
+  });
 
+  /** Formulario reactivo para agregar una tarea rápida desde la barra superior */
+  readonly quickTaskForm = new FormGroup({
+    title: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.minLength(2)],
+    }),
+    priority: new FormControl<TaskPriority>('media', {nonNullable: true}),
+  });
+
+  /** Formulario reactivo para agregar subtareas en el inspector */
   readonly subtaskForm = new FormGroup({
     title: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
   });
 
+  /**
+   * Lista de tareas filtrada y ordenada reactivamente según estado, proyecto,
+   * prioridad y texto de búsqueda.
+   */
   readonly filteredTasks = computed(() => {
     const query = this.store.searchQuery().trim().toLowerCase();
     const project = this.store.activeProjectFilter();
     const status = this.statusFilter();
     const priority = this.priorityFilter();
-    const showCompleted = this.store.settings().showCompleted;
     const sort = this.sortMode();
 
     const priorityRank: Record<TaskPriority, number> = {alta: 0, media: 1, baja: 2};
@@ -478,9 +690,14 @@ export class DashboardScreen {
     return this.store
       .tasks()
       .filter((t) => {
-        if (!showCompleted && status === 'todas' && t.status === 'completada') return false;
         if (project !== 'Todos' && t.project !== project) return false;
-        if (status !== 'todas' && t.status !== status) return false;
+
+        // Filtro por estado: 'pendiente' muestra todas las no completadas;
+        // 'en_curso' y 'completada' filtran su estado exacto.
+        if (status === 'pendiente' && t.status === 'completada') return false;
+        if (status === 'en_curso' && t.status !== 'en_curso') return false;
+        if (status === 'completada' && t.status !== 'completada') return false;
+
         if (priority !== 'todas' && t.priority !== priority) return false;
         if (
           query &&
@@ -505,6 +722,7 @@ export class DashboardScreen {
       });
   });
 
+  /** Tarea activa en el panel de detalle */
   readonly selectedTask = computed(() => {
     const id = this.selectedTaskId();
     const list = this.store.tasks();
@@ -515,6 +733,7 @@ export class DashboardScreen {
     return this.filteredTasks()[0] ?? null;
   });
 
+  /** Indica si hay algún filtro activo distinto de "Todas" */
   readonly hasActiveFilters = computed(
     () =>
       this.statusFilter() !== 'todas' ||
@@ -527,16 +746,33 @@ export class DashboardScreen {
     this.nav.consumeTransition();
   }
 
+  /** Agrega una tarea inmediatamente desde el formulario rápido */
+  submitQuickTask(): void {
+    if (this.quickTaskForm.invalid) {
+      this.quickTaskForm.markAllAsTouched();
+      return;
+    }
+    const {title, priority} = this.quickTaskForm.getRawValue();
+    const created = this.store.quickAddTask(title, priority);
+    if (created) {
+      this.selectedTaskId.set(created.id);
+      this.quickTaskForm.reset({title: '', priority: 'media'});
+    }
+  }
+
+  /** Abre el modal vacío para crear una tarea con todos los campos */
   openCreateModal(): void {
     this.editingTask.set(null);
     this.modalOpen.set(true);
   }
 
+  /** Abre el modal cargando los datos de la tarea a editar */
   openEditModal(task: TaskItem): void {
     this.editingTask.set(task);
     this.modalOpen.set(true);
   }
 
+  /** Procesa el guardado del modal (creación o edición) */
   handleModalSave(payload: TaskFormPayload): void {
     const current = this.editingTask();
     if (current) {
@@ -549,18 +785,30 @@ export class DashboardScreen {
     this.modalOpen.set(false);
   }
 
+  /** Elimina una tarea y selecciona automáticamente la siguiente disponible */
   deleteSelectedTask(id: string): void {
     this.store.deleteTask(id);
     const next = this.filteredTasks()[0] ?? null;
     this.selectedTaskId.set(next ? next.id : null);
   }
 
+  /** Restaura la última tarea eliminada y la vuelve a seleccionar */
+  undoDelete(): void {
+    const deleted = this.store.lastDeletedTask();
+    this.store.undoLastDelete();
+    if (deleted) {
+      this.selectedTaskId.set(deleted.id);
+    }
+  }
+
+  /** Agrega una subtarea a la tarea seleccionada */
   submitSubtask(taskId: string): void {
     if (this.subtaskForm.invalid) return;
     this.store.addSubtask(taskId, this.subtaskForm.controls.title.value);
     this.subtaskForm.reset({title: ''});
   }
 
+  /** Restablece todos los filtros para mostrar todas las tareas */
   clearFilters(): void {
     this.statusFilter.set('todas');
     this.priorityFilter.set('todas');

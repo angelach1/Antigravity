@@ -1,6 +1,7 @@
 import {isPlatformBrowser} from '@angular/common';
 import {Injectable, PLATFORM_ID, computed, effect, inject, signal} from '@angular/core';
 import {
+  FeedbackNotice,
   Subtask,
   TaskItem,
   TaskPriority,
@@ -9,11 +10,14 @@ import {
   UserSettings,
 } from '../models/task.model';
 
-const TASKS_STORAGE_KEY = 'taskflow_pro_tasks_v1';
-const SETTINGS_STORAGE_KEY = 'taskflow_pro_settings_v1';
+/** Claves de almacenamiento en localStorage */
+export const TASKS_STORAGE_KEY = 'taskflow_pro_tasks_v1';
+export const SETTINGS_STORAGE_KEY = 'taskflow_pro_settings_v1';
 
+/** Fecha base de referencia en formato ISO YYYY-MM-DD */
 export const TODAY_ISO = '2026-11-17';
 
+/** Configuración inicial por defecto del usuario */
 const DEFAULT_SETTINGS: UserSettings = {
   fullName: 'Ángel Alhambra',
   role: 'Director de Producto',
@@ -27,6 +31,7 @@ const DEFAULT_SETTINGS: UserSettings = {
   digestTime: '08:30',
 };
 
+/** Conjunto de tareas iniciales de demostración (solo cuando localStorage aún no ha sido inicializado) */
 const INITIAL_TASKS: TaskItem[] = [
   {
     id: 'tsk-101',
@@ -186,38 +191,70 @@ const INITIAL_TASKS: TaskItem[] = [
   },
 ];
 
+/**
+ * Servicio centralizado de gestión de estado de tareas y persistencia en localStorage.
+ * Utiliza Signals de Angular para reactividad instantánea y sincronización automática.
+ */
 @Injectable({providedIn: 'root'})
 export class TaskStore {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly isBrowser = isPlatformBrowser(this.platformId);
+  private feedbackTimer: ReturnType<typeof setTimeout> | null = null;
 
+  /** Lista reactiva de tareas sincronizada con localStorage */
   readonly tasks = signal<TaskItem[]>(this.loadTasks());
+
+  /** Preferencias de usuario sincronizadas con localStorage */
   readonly settings = signal<UserSettings>(this.loadSettings());
+
+  /** Filtro de área/proyecto seleccionado en la barra lateral */
   readonly activeProjectFilter = signal<TaskProject | 'Todos'>('Todos');
+
+  /** Término de búsqueda global */
   readonly searchQuery = signal<string>('');
 
+  /** Notificación de feedback visual activa (Toast) */
+  readonly feedback = signal<FeedbackNotice | null>(null);
+
+  /** Última tarea eliminada para permitir la acción "Deshacer" */
+  readonly lastDeletedTask = signal<TaskItem | null>(null);
+
+  /** Marca temporal de la última sincronización exitosa con localStorage */
+  readonly storageSynced = signal<boolean>(this.isBrowser);
+
+  /** Contador de tareas pendientes (incluye 'pendiente' y 'en_curso') */
+  readonly pendingCount = computed(
+    () => this.tasks().filter((t) => t.status !== 'completada').length,
+  );
+
+  /** Contador de tareas programadas para hoy que aún no están completadas */
   readonly pendingTodayCount = computed(
     () =>
       this.tasks().filter((t) => t.dueDate === TODAY_ISO && t.status !== 'completada').length,
   );
 
+  /** Contador de tareas de prioridad alta no completadas */
   readonly highPriorityCount = computed(
     () =>
       this.tasks().filter((t) => t.priority === 'alta' && t.status !== 'completada').length,
   );
 
+  /** Contador de tareas completadas */
   readonly completedCount = computed(
     () => this.tasks().filter((t) => t.status === 'completada').length,
   );
 
+  /** Total de tareas registradas */
   readonly totalCount = computed(() => this.tasks().length);
 
+  /** Porcentaje global de cumplimiento (0 a 100) */
   readonly completionRate = computed(() => {
     const total = this.tasks().length;
     if (total === 0) return 0;
     return Math.round((this.completedCount() / total) * 100);
   });
 
+  /** Iniciales del usuario para el avatar de cabecera */
   readonly profileInitials = computed(() => {
     const name = this.settings().fullName.trim();
     if (!name) return 'TF';
@@ -226,6 +263,7 @@ export class TaskStore {
     return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
   });
 
+  /** Contadores de tareas pendientes desglosados por área/proyecto */
   readonly projectCounts = computed(() => {
     const list = this.tasks().filter((t) => t.status !== 'completada');
     return {
@@ -238,30 +276,45 @@ export class TaskStore {
   });
 
   constructor() {
+    // Efecto reactivo: guarda automáticamente la lista de tareas en localStorage ante cualquier cambio
     effect(() => {
       const currentTasks = this.tasks();
-      if (this.isBrowser) {
-        try {
-          localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(currentTasks));
-        } catch {
-          // Ignore storage quota errors
-        }
-      }
+      this.persistTasksToStorage(currentTasks);
     });
 
+    // Efecto reactivo: guarda las preferencias de usuario y aplica el tema claro/oscuro
     effect(() => {
       const currentSettings = this.settings();
       if (this.isBrowser) {
         try {
           localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(currentSettings));
         } catch {
-          // Ignore storage quota errors
+          // Ignorar errores de cuota de almacenamiento
         }
         document.documentElement.classList.toggle('dark', currentSettings.theme === 'dark');
       }
     });
+
+    // Sincronización entre pestañas si localStorage cambia en otra ventana del navegador
+    if (this.isBrowser && typeof window !== 'undefined') {
+      window.addEventListener('storage', (event: StorageEvent) => {
+        if (event.key === TASKS_STORAGE_KEY && event.newValue !== null) {
+          try {
+            const parsed = JSON.parse(event.newValue);
+            if (Array.isArray(parsed)) {
+              this.tasks.set(this.sanitizeTasks(parsed));
+            }
+          } catch {
+            // Ignorar JSON malformado externo
+          }
+        }
+      });
+    }
   }
 
+  /**
+   * Crea una nueva tarea, la persiste y muestra feedback visual al usuario.
+   */
   addTask(input: {
     title: string;
     description: string;
@@ -273,44 +326,113 @@ export class TaskStore {
     durationMinutes: number;
   }): TaskItem {
     const newTask: TaskItem = {
-      id: `tsk-${Date.now()}`,
+      id: `tsk-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       title: input.title.trim(),
       description: input.description.trim(),
       project: input.project,
       priority: input.priority,
       status: input.status,
-      dueDate: input.dueDate,
-      dueTime: input.dueTime,
+      dueDate: input.dueDate || TODAY_ISO,
+      dueTime: input.dueTime || '10:00',
       durationMinutes: Number(input.durationMinutes) || 30,
       subtasks: [],
       createdAt: new Date().toISOString(),
     };
     this.tasks.update((prev) => [newTask, ...prev]);
+    this.notify(`Tarea «${newTask.title}» agregada correctamente`, 'success');
     return newTask;
   }
 
+  /**
+   * Método rápido para agregar una tarea solo con su título y prioridad opcional.
+   */
+  quickAddTask(title: string, priority: TaskPriority = 'media'): TaskItem | null {
+    const cleanTitle = title.trim();
+    if (!cleanTitle) return null;
+    const defaultProject =
+      this.activeProjectFilter() !== 'Todos' ? this.activeProjectFilter() as TaskProject : 'Producto';
+
+    return this.addTask({
+      title: cleanTitle,
+      description: '',
+      project: defaultProject,
+      priority,
+      status: 'pendiente',
+      dueDate: TODAY_ISO,
+      dueTime: '12:00',
+      durationMinutes: 30,
+    });
+  }
+
+  /**
+   * Actualiza los datos de una tarea existente.
+   */
   updateTask(id: string, patch: Partial<Omit<TaskItem, 'id' | 'createdAt'>>): void {
     this.tasks.update((prev) => prev.map((t) => (t.id === id ? {...t, ...patch} : t)));
+    this.notify('Cambios guardados en la tarea', 'info');
   }
 
+  /**
+   * Elimina una tarea por su ID y ofrece opción de deshacer en el banner de feedback.
+   */
   deleteTask(id: string): void {
+    const target = this.tasks().find((t) => t.id === id) ?? null;
+    if (!target) return;
+    this.lastDeletedTask.set(target);
     this.tasks.update((prev) => prev.filter((t) => t.id !== id));
+    this.notify(`Tarea «${target.title}» eliminada`, 'danger', true);
   }
 
+  /**
+   * Restaura la última tarea eliminada.
+   */
+  undoLastDelete(): void {
+    const deleted = this.lastDeletedTask();
+    if (!deleted) return;
+    this.tasks.update((prev) => [deleted, ...prev]);
+    this.lastDeletedTask.set(null);
+    this.notify(`Tarea «${deleted.title}» restaurada`, 'success');
+  }
+
+  /**
+   * Elimina de una vez todas las tareas que ya están marcadas como completadas.
+   */
+  clearCompletedTasks(): void {
+    const completedTotal = this.completedCount();
+    if (completedTotal === 0) return;
+    this.tasks.update((prev) => prev.filter((t) => t.status !== 'completada'));
+    this.notify(`Se eliminaron ${completedTotal} tareas completadas`, 'info');
+  }
+
+  /**
+   * Alterna el estado de una tarea entre 'completada' y 'pendiente' (Checkbox).
+   */
   toggleTaskComplete(id: string): void {
+    const target = this.tasks().find((t) => t.id === id);
+    if (!target) return;
+
+    const nextStatus: TaskStatus = target.status === 'completada' ? 'pendiente' : 'completada';
     this.tasks.update((prev) =>
-      prev.map((t) =>
-        t.id === id
-          ? {...t, status: t.status === 'completada' ? 'pendiente' : 'completada'}
-          : t,
-      ),
+      prev.map((t) => (t.id === id ? {...t, status: nextStatus} : t)),
     );
+
+    const msg =
+      nextStatus === 'completada'
+        ? `¡Tarea «${target.title}» completada!`
+        : `Tarea «${target.title}» marcada como pendiente`;
+    this.notify(msg, nextStatus === 'completada' ? 'success' : 'info');
   }
 
+  /**
+   * Cambia explícitamente el estado de una tarea ('pendiente', 'en_curso' o 'completada').
+   */
   setTaskStatus(id: string, status: TaskStatus): void {
     this.updateTask(id, {status});
   }
 
+  /**
+   * Alterna el estado completado/pendiente de una subtarea.
+   */
   toggleSubtask(taskId: string, subtaskId: string): void {
     this.tasks.update((prev) =>
       prev.map((t) => {
@@ -323,6 +445,9 @@ export class TaskStore {
     );
   }
 
+  /**
+   * Agrega una nueva subtarea a una tarea principal.
+   */
   addSubtask(taskId: string, title: string): void {
     const clean = title.trim();
     if (!clean) return;
@@ -334,8 +459,25 @@ export class TaskStore {
     this.tasks.update((prev) =>
       prev.map((t) => (t.id === taskId ? {...t, subtasks: [...t.subtasks, newSub]} : t)),
     );
+    this.notify('Subtarea agregada', 'success');
   }
 
+  /**
+   * Elimina una subtarea específica de una tarea principal.
+   */
+  deleteSubtask(taskId: string, subtaskId: string): void {
+    this.tasks.update((prev) =>
+      prev.map((t) =>
+        t.id === taskId
+          ? {...t, subtasks: t.subtasks.filter((s) => s.id !== subtaskId)}
+          : t,
+      ),
+    );
+  }
+
+  /**
+   * Reprograma la fecha límite de una tarea sumando o restando días.
+   */
   rescheduleByDays(id: string, daysDelta: number): void {
     const task = this.tasks().find((t) => t.id === id);
     if (!task) return;
@@ -345,29 +487,142 @@ export class TaskStore {
     this.updateTask(id, {dueDate: nextIso});
   }
 
+  /**
+   * Actualiza las preferencias del usuario.
+   */
   updateSettings(patch: Partial<UserSettings>): void {
     this.settings.update((prev) => ({...prev, ...patch}));
   }
 
+  /**
+   * Restaura los datos de demostración originales en localStorage.
+   */
   resetDemoData(): void {
     this.tasks.set(INITIAL_TASKS);
     this.settings.set(DEFAULT_SETTINGS);
     this.activeProjectFilter.set('Todos');
     this.searchQuery.set('');
+    this.lastDeletedTask.set(null);
+    this.notify('Datos de demostración restaurados correctamente', 'info');
   }
 
+  /**
+   * Cierra manualmente la notificación de feedback visual activa.
+   */
+  dismissFeedback(): void {
+    if (this.feedbackTimer) {
+      clearTimeout(this.feedbackTimer);
+      this.feedbackTimer = null;
+    }
+    this.feedback.set(null);
+  }
+
+  /**
+   * Muestra una notificación temporal de feedback visual al usuario.
+   */
+  notify(
+    message: string,
+    type: FeedbackNotice['type'] = 'info',
+    canUndo = false,
+  ): void {
+    if (this.feedbackTimer) {
+      clearTimeout(this.feedbackTimer);
+    }
+    this.feedback.set({
+      id: `fb-${Date.now()}`,
+      message,
+      type,
+      canUndo,
+    });
+    this.feedbackTimer = setTimeout(() => {
+      this.feedback.set(null);
+      this.feedbackTimer = null;
+    }, 4000);
+  }
+
+  /**
+   * Guarda de forma segura la lista de tareas en localStorage.
+   */
+  private persistTasksToStorage(tasks: TaskItem[]): void {
+    if (!this.isBrowser) return;
+    try {
+      localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(tasks));
+      this.storageSynced.set(true);
+    } catch {
+      this.storageSynced.set(false);
+    }
+  }
+
+  /**
+   * Carga las tareas desde localStorage.
+   * IMPORTANTE: Respeta cuando el usuario ha vaciado la lista ([]), devolviendo
+   * INITIAL_TASKS únicamente cuando la clave aún no existe en localStorage (raw === null).
+   */
   private loadTasks(): TaskItem[] {
     if (!this.isBrowser) return INITIAL_TASKS;
     try {
       const raw = localStorage.getItem(TASKS_STORAGE_KEY);
-      if (!raw) return INITIAL_TASKS;
-      const parsed = JSON.parse(raw) as TaskItem[];
-      return Array.isArray(parsed) && parsed.length > 0 ? parsed : INITIAL_TASKS;
+      if (raw === null) {
+        return INITIAL_TASKS;
+      }
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) {
+        return INITIAL_TASKS;
+      }
+      return this.sanitizeTasks(parsed);
     } catch {
       return INITIAL_TASKS;
     }
   }
 
+  /**
+   * Valida y normaliza cada tarea leída de localStorage para garantizar integridad de tipos.
+   */
+  private sanitizeTasks(items: unknown[]): TaskItem[] {
+    const validProjects: TaskProject[] = ['Producto', 'Operaciones', 'Clientes', 'Diseño'];
+    const validPriorities: TaskPriority[] = ['alta', 'media', 'baja'];
+    const validStatuses: TaskStatus[] = ['pendiente', 'en_curso', 'completada'];
+
+    return items
+      .filter((item): item is Partial<TaskItem> => typeof item === 'object' && item !== null)
+      .map((item, index) => ({
+        id: typeof item.id === 'string' && item.id.trim() ? item.id : `tsk-restored-${index}`,
+        title: typeof item.title === 'string' && item.title.trim() ? item.title.trim() : 'Tarea sin título',
+        description: typeof item.description === 'string' ? item.description : '',
+        project: validProjects.includes(item.project as TaskProject)
+          ? (item.project as TaskProject)
+          : 'Producto',
+        priority: validPriorities.includes(item.priority as TaskPriority)
+          ? (item.priority as TaskPriority)
+          : 'media',
+        status: validStatuses.includes(item.status as TaskStatus)
+          ? (item.status as TaskStatus)
+          : 'pendiente',
+        dueDate:
+          typeof item.dueDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.dueDate)
+            ? item.dueDate
+            : TODAY_ISO,
+        dueTime:
+          typeof item.dueTime === 'string' && /^\d{2}:\d{2}$/.test(item.dueTime)
+            ? item.dueTime
+            : '10:00',
+        durationMinutes: Number(item.durationMinutes) > 0 ? Number(item.durationMinutes) : 30,
+        createdAt: typeof item.createdAt === 'string' ? item.createdAt : new Date().toISOString(),
+        subtasks: Array.isArray(item.subtasks)
+          ? item.subtasks
+              .filter((s): s is Subtask => typeof s === 'object' && s !== null && typeof s.title === 'string')
+              .map((s, sIdx) => ({
+                id: typeof s.id === 'string' ? s.id : `sub-${index}-${sIdx}`,
+                title: s.title.trim(),
+                done: Boolean(s.done),
+              }))
+          : [],
+      }));
+  }
+
+  /**
+   * Carga las preferencias de usuario desde localStorage con fallback seguro.
+   */
   private loadSettings(): UserSettings {
     if (!this.isBrowser) return DEFAULT_SETTINGS;
     try {
