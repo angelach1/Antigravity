@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+        name="description"
+        content="Conversor de monedas en tiempo real con tasas actualizadas mediante API REST global y respaldo local."
+    />
+    <title>Apex Currency — Conversor de Monedas en Tiempo Real</title>
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+    <script src="./assets/js/main.js" defer></script>
+</head>
+
+<body class="app">
+
+    <!-- =========================================================
+         BARRA DE NAVEGACIÓN SUPERIOR (.topbar)
+         ========================================================= -->
+    <header class="topbar">
+        <div class="topbar__inner">
+            <a href="#" id="brand-link" class="topbar__brand" aria-label="Inicio Apex Currency">
+                <img
+                    src="./assets/img/logo.svg"
+                    alt="Logotipo de Apex Currency"
+                    class="topbar__logo"
+                    width="34"
+                    height="34"
+                />
+                <span class="topbar__name">Apex Currency</span>
+            </a>
+
+            <!-- Pestañas de navegación de las 4 vistas del diseño -->
+            <nav class="topbar__nav" aria-label="Secciones principales">
+                <button
+                    type="button"
+                    class="topbar__tab topbar__tab--active"
+                    data-view="conversor"
+                    aria-current="page"
+                >
+                    Conversor
+                </button>
+                <button
+                    type="button"
+                    class="topbar__tab"
+                    data-view="tasas"
+                >
+                    Tasas en vivo
+                </button>
+                <button
+                    type="button"
+                    class="topbar__tab"
+                    data-view="historico"
+                >
+                    Histórico
+                </button>
+                <button
+                    type="button"
+                    class="topbar__tab"
+                    data-view="alertas"
+                >
+                    Alertas
+                </button>
+            </nav>
+
+            <!-- Acciones de tema claro/oscuro y perfil -->
+            <div class="topbar__actions">
+                <button
+                    type="button"
+                    id="btn-theme-toggle"
+                    class="topbar__icon-btn"
+                    aria-label="Alternar entre tema claro y tema oscuro"
+                    title="Cambiar tema claro / oscuro"
+                >
+                    <span id="theme-icon" class="topbar__theme-symbol" aria-hidden="true">☾</span>
+                </button>
+                <div class="topbar__avatar" title="Perfil Institucional Activo" aria-label="Usuario activo">
+                    <span>ÁA</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         BANNER DE FEEDBACK VISUAL E INDICADOR DE CARGA
+         ========================================================= -->
+    <div id="feedback-toast" class="toast toast--hidden" role="status" aria-live="polite">
+        <span id="feedback-toast-text" class="toast__text"></span>
+    </div>
+
+    <!-- =========================================================
+         CONTENEDOR PRINCIPAL DE VISTAS (.main)
+         ========================================================= -->
+    <main class="main">
+
+        <!-- =====================================================
+             VISTA 1: CONVERSOR DE MONEDAS EN TIEMPO REAL
+             ===================================================== -->
+        <section id="view-conversor" class="view view--active" aria-labelledby="hero-title">
+
+            <!-- Cabecera Hero con estado de conexión API e indicador de carga -->
+            <div class="hero">
+                <div id="api-status-pill" class="status-pill">
+                    <span id="api-status-dot" class="status-pill__dot status-pill__dot--online"></span>
+                    <span id="api-status-label" class="status-pill__status">API REST CONECTADA</span>
+                    <span class="status-pill__sep" aria-hidden="true">•</span>
+                    <button
+                        type="button"
+                        id="btn-refresh-rates"
+                        class="status-pill__refresh"
+                        title="Actualizar tasas de cambio desde el API ahora"
+                    >
+                        <span id="loading-spinner" class="status-pill__spinner" aria-hidden="true">↻</span>
+                        <span id="sync-time-text">Última sincronización hace 1s</span>
+                    </button>
+                    <span class="status-pill__sep" aria-hidden="true">•</span>
+                    <span id="api-latency-badge" class="status-pill__latency">24ms</span>
+                </div>
+
+                <h1 id="hero-title" class="hero__title">
+                    Conversor de Monedas en
+                    <span class="hero__title-accent">Tiempo Real</span>
+                </h1>
+                <p class="hero__subtitle">
+                    Tasas de cambio actualizadas al segundo mediante API REST global. Conversión
+                    instantánea con spreads interbancarios verificados sin demoras.
+                </p>
+            </div>
+
+            <!-- Rejilla principal de 2 columnas: Conversor + Paneles de estado -->
+            <div class="dashboard-grid">
+
+                <!-- COLUMNA IZQUIERDA: Tarjeta del Conversor + 3 KPIs -->
+                <div class="dashboard-grid__left">
+                    <article class="converter-card" aria-label="Formulario de conversión en tiempo real">
+                        <!-- Fila de importe rápido -->
+                        <div class="converter-card__quick-row">
+                            <span class="converter-card__quick-label">IMPORTE RÁPIDO</span>
+                            <div class="converter-card__quick-btns">
+                                <button type="button" class="quick-btn" data-add="100">+100</button>
+                                <button type="button" class="quick-btn" data-add="500">+500</button>
+                                <button type="button" class="quick-btn" data-add="1000">+1.000</button>
+                                <button type="button" class="quick-btn" data-add="5000">+5.000</button>
+                            </div>
+                        </div>
+
+                        <!-- Bloque: TÚ ENVÍAS (Moneda de origen y cantidad) -->
+                        <div class="currency-box">
+                            <div class="currency-box__header">
+                                <label for="amount-input" class="currency-box__label">TÚ ENVÍAS</label>
+                                <span class="currency-box__note">Sin comisiones de red</span>
+                            </div>
+                            <div class="currency-box__controls">
+                                <input
+                                    type="number"
+                                    id="amount-input"
+                                    class="currency-box__input"
+                                    value="1500"
+                                    min="0"
+                                    step="any"
+                                    placeholder="0,00"
+                                    aria-label="Cantidad a convertir"
+                                />
+                                <div class="currency-select-wrap">
+                                    <label for="from-currency" class="sr-only">Moneda de origen</label>
+                                    <select id="from-currency" class="currency-select"></select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botón central para intercambiar moneda de origen y destino -->
+                        <div class="converter-card__swap-row">
+                            <button
+                                type="button"
+                                id="btn-swap-currencies"
+                                class="swap-btn"
+                                aria-label="Intercambiar moneda de origen y destino"
+                                title="Intercambiar divisas"
+                            >
+                                <span aria-hidden="true">⇅</span>
+                            </button>
+                        </div>
+
+                        <!-- Bloque: RECIBES APROXIMADAMENTE (Resultado en tiempo real y moneda destino) -->
+                        <div class="currency-box currency-box--result">
+                            <div class="currency-box__header">
+                                <span class="currency-box__label">RECIBES APROXIMADAMENTE</span>
+                                <span class="currency-box__direct">● Tasa Interbancaria Directa</span>
+                            </div>
+                            <div class="currency-box__controls">
+                                <output
+                                    id="converted-output"
+                                    class="currency-box__result"
+                                    for="amount-input from-currency to-currency"
+                                    aria-live="polite"
+                                >
+                                    1382,40
+                                </output>
+                                <div class="currency-select-wrap">
+                                    <label for="to-currency" class="sr-only">Moneda de destino</label>
+                                    <select id="to-currency" class="currency-select"></select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Resumen de tasa de cambio unitaria e inversa -->
+                        <div class="rate-summary">
+                            <div class="rate-summary__lines">
+                                <p class="rate-summary__line">
+                                    <span>Tasa de cambio: </span>
+                                    <strong id="direct-rate-text" class="rate-summary__strong">
+                                        1 USD = 0.91842 EUR
+                                    </strong>
+                                </p>
+                                <p class="rate-summary__line rate-summary__line--sub">
+                                    <span>Tasa inversa: </span>
+                                    <span id="inverse-rate-text">1 EUR = 1.08883 USD</span>
+                                </p>
+                            </div>
+                            <div class="rate-summary__badges">
+                                <span id="card-latency-pill" class="badge badge--neutral">
+                                    ● API latencia: 24ms
+                                </span>
+                                <span id="card-variation-pill" class="badge badge--positive">
+                                    ↗ +0.42%
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Pie de la tarjeta del conversor -->
+                        <div class="converter-card__footer">
+                            <span id="conversion-summary-line" class="converter-card__equation">
+                                ⚡ 1.500,00 USD = 1.377,63 EUR
+                            </span>
+                            <span id="source-mode-label" class="converter-card__guarantee">
+                                Garantizado por 60s
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- 3 Tarjetas KPI inferiores (Spread, Máx 24h, Mín 24h) -->
+                    <div class="kpi-row">
+                        <div class="kpi-card">
+                            <span class="kpi-card__title">SPREAD INTERBANCARIO</span>
+                            <strong class="kpi-card__value">0.002%</strong>
+                            <span class="kpi-card__meta kpi-card__meta--green">Ultra competitivo</span>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-card__title">MÁX 24 HORAS</span>
+                            <strong id="kpi-max-24h" class="kpi-card__value">0.9248 EUR</strong>
+                            <span class="kpi-card__meta">Pico 08:45 UTC</span>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-card__title">MÍN 24 HORAS</span>
+                            <strong id="kpi-min-24h" class="kpi-card__value">0.9142 EUR</strong>
+                            <span class="kpi-card__meta">Suelo 02:15 UTC</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUMNA DERECHA: Comportamiento en vivo + Estado de la API Global -->
+                <aside class="dashboard-grid__right">
+                    <!-- Tarjeta de gráfico de comportamiento en vivo -->
+                    <article class="side-card">
+                        <div class="side-card__header">
+                            <div>
+                                <span class="side-card__eyebrow">COMPORTAMIENTO EN VIVO</span>
+                                <h2 id="chart-pair-heading" class="side-card__title">USD / EUR</h2>
+                            </div>
+                            <div class="period-switch" role="group" aria-label="Periodo del gráfico">
+                                <button
+                                    type="button"
+                                    class="period-switch__btn period-switch__btn--active"
+                                    data-period="24H"
+                                >
+                                    24H
+                                </button>
+                                <button
+                                    type="button"
+                                    class="period-switch__btn"
+                                    data-period="7D"
+                                >
+                                    7D
+                                </button>
+                                <button
+                                    type="button"
+                                    class="period-switch__btn"
+                                    data-period="1M"
+                                >
+                                    1M
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="mini-chart">
+                            <div id="mini-chart-canvas" class="mini-chart__canvas"></div>
+                            <div class="mini-chart__axis">
+                                <span>00:00</span>
+                                <span>06:00</span>
+                                <span>12:00</span>
+                                <span>18:00</span>
+                                <span class="mini-chart__now">Ahora</span>
+                            </div>
+                        </div>
+
+                        <div class="side-card__footer">
+                            <span class="side-card__vol">📊 Volatilidad intradiaria baja (0.18%)</span>
+                            <span id="chart-delta-badge" class="badge badge--positive">
+                                +0.0038 (+0.42%)
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta de Estado de la API Global -->
+                    <article class="side-card">
+                        <div class="side-card__header">
+                            <h2 class="side-card__title">⚡ Estado de la API Global</h2>
+                            <span id="sla-badge" class="badge badge--positive">99.98% SLA</span>
+                        </div>
+
+                        <dl class="api-specs">
+                            <div class="api-specs__row">
+                                <dt class="api-specs__term">🏛 Proveedor de Tasas</dt>
+                                <dd id="api-provider-value" class="api-specs__desc">
+                                    Global Interbank Pool (MoneyConvert)
+                                </dd>
+                            </div>
+                            <div class="api-specs__row">
+                                <dt class="api-specs__term">🕒 Frecuencia de Refresco</dt>
+                                <dd class="api-specs__desc">En cada petición + tiempo real</dd>
+                            </div>
+                            <div class="api-specs__row">
+                                <dt class="api-specs__term">🖧 Fuente de Datos Activa</dt>
+                                <dd id="api-endpoint-value" class="api-specs__desc">
+                                    cdn.moneyconvert.net (Online)
+                                </dd>
+                            </div>
+                        </dl>
+
+                        <div class="speed-meter">
+                            <div class="speed-meter__labels">
+                                <span>Velocidad de respuesta</span>
+                                <strong id="speed-meter-text" class="speed-meter__val">
+                                    24 ms (Excelente)
+                                </strong>
+                            </div>
+                            <div class="speed-meter__track">
+                                <div id="speed-meter-bar" class="speed-meter__fill"></div>
+                            </div>
+                        </div>
+                    </article>
+                </aside>
+            </div>
+
+            <!-- Sección Inferior: Pares Populares -->
+            <section class="popular-section" aria-labelledby="popular-heading">
+                <div class="popular-section__header">
+                    <div>
+                        <span class="popular-section__eyebrow">MERCADOS CAMBIARIOS</span>
+                        <h2 id="popular-heading" class="popular-section__title">
+                            Pares Populares Frente a USD y EUR
+                        </h2>
+                    </div>
+                    <p class="popular-section__hint">
+                        Actualización continua con cotización spot interbancaria. Haz clic en «Cargar» para sincronizar en el conversor.
+                    </p>
+                </div>
+
+                <div id="popular-pairs-grid" class="popular-grid"></div>
+            </section>
+        </section>
+
+        <!-- =====================================================
+             VISTA 2: TASAS EN VIVO (Cotizaciones Interbancarias)
+             ===================================================== -->
+        <section id="view-tasas" class="view" aria-labelledby="live-rates-title">
+            <div class="subview-header">
+                <div>
+                    <span class="popular-section__eyebrow">● STREAMING REST EN DIRECTO</span>
+                    <h2 id="live-rates-title" class="subview-header__title">
+                        Cotizaciones Interbancarias en Vivo
+                    </h2>
+                </div>
+                <div class="base-switcher" role="group" aria-label="Seleccionar divisa base">
+                    <span class="base-switcher__label">DIVISA BASE:</span>
+                    <button type="button" class="base-btn base-btn--active" data-base="EUR">EUR (€)</button>
+                    <button type="button" class="base-btn" data-base="USD">USD ($)</button>
+                    <button type="button" class="base-btn" data-base="GBP">GBP (£)</button>
+                    <button type="button" class="base-btn" data-base="JPY">JPY (¥)</button>
+                </div>
+            </div>
+
+            <div class="filter-bar">
+                <label for="rates-search-input" class="sr-only">Buscar por divisa o código</label>
+                <input
+                    type="search"
+                    id="rates-search-input"
+                    class="filter-bar__search"
+                    placeholder="Buscar por código o nombre de divisa (ej. USD, Euro, Yen, Peso, Libra)..."
+                />
+            </div>
+
+            <div class="table-card">
+                <table class="rates-table">
+                    <thead>
+                        <tr>
+                            <th>PAR DE DIVISA</th>
+                            <th>COMPRA (BID)</th>
+                            <th>VENTA (ASK)</th>
+                            <th>SPREAD</th>
+                            <th>TASA MID-MARKET</th>
+                            <th>ACCIÓN</th>
+                        </tr>
+                    </thead>
+                    <tbody id="live-rates-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             VISTA 3: HISTÓRICO Y TENDENCIAS DE DIVISAS
+             ===================================================== -->
+        <section id="view-historico" class="view" aria-labelledby="history-view-title">
+            <div class="subview-header">
+                <div>
+                    <span class="popular-section__eyebrow">MÓDULO CUANTITATIVO</span>
+                    <h2 id="history-view-title" class="subview-header__title">
+                        Análisis Histórico y Tendencias de Divisas
+                    </h2>
+                    <p class="popular-section__hint">
+                        Desglose cronológico de las últimas 7 sesiones calculadas sobre el par seleccionado actualmente en el conversor.
+                    </p>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <div class="table-card__toolbar">
+                    <strong id="history-pair-title" class="table-card__heading">
+                        Desglose Cronológico de Sesiones (USD / EUR)
+                    </strong>
+                    <button type="button" id="btn-export-json" class="quick-btn">
+                        Exportar JSON
+                    </button>
+                </div>
+                <table class="rates-table">
+                    <thead>
+                        <tr>
+                            <th>FECHA</th>
+                            <th>APERTURA</th>
+                            <th>MÁXIMO</th>
+                            <th>MÍNIMO</th>
+                            <th>CIERRE</th>
+                            <th>VARIACIÓN %</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historical-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             VISTA 4: ALERTAS DE TIPO DE CAMBIO
+             ===================================================== -->
+        <section id="view-alertas" class="view" aria-labelledby="alerts-view-title">
+            <div class="subview-header">
+                <div>
+                    <span class="popular-section__eyebrow">● MONITORIZACIÓN DE OBJETIVOS</span>
+                    <h2 id="alerts-view-title" class="subview-header__title">
+                        Alertas de Tipo de Cambio en Tiempo Real
+                    </h2>
+                    <p class="popular-section__hint">
+                        Configura avisos visuales para saber cuándo un par de divisas supera o cae de tu tasa objetivo.
+                    </p>
+                </div>
+            </div>
+
+            <div class="alerts-grid">
+                <form id="alert-create-form" class="converter-card" novalidate>
+                    <h3 class="side-card__title">Crear Alerta de Precisión</h3>
+                    <div class="alert-form__group">
+                        <label for="alert-pair-select" class="currency-box__label">PAR DE MONEDAS</label>
+                        <select id="alert-pair-select" class="currency-select currency-select--full">
+                            <option value="EUR/USD">EUR / USD — Euro a Dólar</option>
+                            <option value="USD/EUR">USD / EUR — Dólar a Euro</option>
+                            <option value="GBP/EUR">GBP / EUR — Libra a Euro</option>
+                            <option value="USD/JPY">USD / JPY — Dólar a Yen</option>
+                            <option value="USD/MXN">USD / MXN — Dólar a Peso Mexicano</option>
+                        </select>
+                    </div>
+
+                    <div class="alert-form__group">
+                        <label for="alert-condition-select" class="currency-box__label">CONDICIÓN DE ACTIVACIÓN</label>
+                        <select id="alert-condition-select" class="currency-select currency-select--full">
+                            <option value="sube">Sube por encima de (&gt;)</option>
+                            <option value="cae">Cae por debajo de (&lt;)</option>
+                        </select>
+                    </div>
+
+                    <div class="alert-form__group">
+                        <label for="alert-target-input" class="currency-box__label">TASA OBJETIVO</label>
+                        <input
+                            type="number"
+                            id="alert-target-input"
+                            class="currency-box__input currency-box__input--bordered"
+                            step="0.0001"
+                            min="0.0001"
+                            value="1.0920"
+                            required
+                        />
+                    </div>
+
+                    <button type="submit" class="btn-primary-green">
+                        + Crear Alerta de Tipo de Cambio
+                    </button>
+                </form>
+
+                <div class="converter-card">
+                    <h3 class="side-card__title">Alertas Activas</h3>
+                    <ul id="alerts-list" class="alerts-list"></ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         PIE DE PÁGINA (.footer)
+         ========================================================= -->
+    <footer class="footer">
+        <div class="footer__inner">
+            <span>
+                ✔ Tasas mid-market en tiempo real agregadas desde fuentes interbancarias globales (con respaldo JSON local automático).
+            </span>
+            <span>APEX ENGINE v4.2.0 · © 2026 Apex Currency</span>
+        </div>
+    </footer>
+
+</body>
+
+</html>
