@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consulta el tiempo actual y el pronóstico de las próximas 24 horas de cualquier ciudad del mundo con Open-Meteo.">
+  <title>Bruma Nórdica — El Tiempo</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Source+Sans+3:wght@400;600&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Cabecera principal con marca, buscador y acciones de ciudades guardadas -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="material-symbols-outlined">wb_sunny</span>
+        </span>
+        <div>
+          <h1 class="brand-title">Bruma Nórdica</h1>
+          <p class="brand-subtitle">Previsión meteorológica Open-Meteo</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="search-wrapper">
+          <form id="search-form" class="search-form" autocomplete="off" novalidate>
+            <div class="search-input-group">
+              <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+              <input
+                id="city-search-input"
+                class="search-input"
+                type="search"
+                placeholder="Buscar ciudad (ej. Madrid, Bilbao...)"
+                aria-label="Buscar ciudad"
+                aria-autocomplete="list"
+                aria-controls="suggestions-list"
+                aria-expanded="false"
+              >
+            </div>
+            <button type="submit" class="btn btn-primary">Buscar</button>
+          </form>
+          <ul id="suggestions-list" class="suggestions-list" role="listbox" aria-label="Sugerencias de ciudades" hidden></ul>
+        </div>
+
+        <div class="header-actions">
+          <button id="save-city-btn" type="button" class="btn btn-secondary">
+            <span class="material-symbols-outlined" aria-hidden="true">bookmark_add</span>
+            <span>Guardar ciudad</span>
+          </button>
+          <button id="open-cities-modal-btn" type="button" class="btn btn-outline">
+            <span class="material-symbols-outlined" aria-hidden="true">bookmarks</span>
+            <span>Mis ciudades</span>
+            <span id="saved-count-badge" class="badge-count tabular-nums">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Banner de estado y mensajes visuales para el usuario -->
+    <div id="status-banner" class="status-banner status-banner--info" role="status" aria-live="polite" hidden>
+      <span id="status-icon" class="material-symbols-outlined" aria-hidden="true">info</span>
+      <span id="status-text"></span>
+    </div>
+
+    <!-- Contenido principal -->
+    <main id="weather-main">
+      <!-- Clima actual -->
+      <section id="clima-actual" class="current-weather-section" aria-labelledby="current-city-name">
+        <article class="current-hero">
+          <header>
+            <h2 id="current-city-name" class="current-city-name">Cargando ciudad...</h2>
+            <p id="current-updated" class="current-updated tabular-nums">Última actualización: --:--</p>
+          </header>
+
+          <div class="current-temp-row">
+            <span id="current-weather-icon" class="material-symbols-outlined weather-main-icon" aria-hidden="true">partly_cloudy_day</span>
+            <span id="current-temp" class="current-temp-value tabular-nums">--°C</span>
+          </div>
+
+          <p id="current-description" class="current-condition-desc">Consultando previsión...</p>
+        </article>
+
+        <div class="metrics-grid" aria-label="Detalles meteorológicos actuales">
+          <article class="metric-card">
+            <header class="metric-header">
+              <h3 class="metric-label">Sensación térmica</h3>
+              <span class="material-symbols-outlined metric-icon" aria-hidden="true">thermostat</span>
+            </header>
+            <p id="metric-feels-like" class="metric-value tabular-nums">-- °C</p>
+          </article>
+
+          <article class="metric-card">
+            <header class="metric-header">
+              <h3 class="metric-label">Humedad</h3>
+              <span class="material-symbols-outlined metric-icon" aria-hidden="true">humidity_percentage</span>
+            </header>
+            <p id="metric-humidity" class="metric-value tabular-nums">-- %</p>
+          </article>
+
+          <article class="metric-card">
+            <header class="metric-header">
+              <h3 class="metric-label">Velocidad del viento</h3>
+              <span class="material-symbols-outlined metric-icon" aria-hidden="true">air</span>
+            </header>
+            <p id="metric-wind-speed" class="metric-value tabular-nums">-- km/h</p>
+          </article>
+
+          <article class="metric-card">
+            <header class="metric-header">
+              <h3 class="metric-label">Dirección del viento</h3>
+              <span class="material-symbols-outlined metric-icon" aria-hidden="true">explore</span>
+            </header>
+            <p id="metric-wind-dir" class="metric-value tabular-nums">--</p>
+          </article>
+
+          <article class="metric-card">
+            <header class="metric-header">
+              <h3 class="metric-label">Presión atmosférica</h3>
+              <span class="material-symbols-outlined metric-icon" aria-hidden="true">speed</span>
+            </header>
+            <p id="metric-pressure" class="metric-value tabular-nums">-- hPa</p>
+          </article>
+
+          <article class="metric-card">
+            <header class="metric-header">
+              <h3 class="metric-label">Visibilidad</h3>
+              <span class="material-symbols-outlined metric-icon" aria-hidden="true">visibility</span>
+            </header>
+            <p id="metric-visibility" class="metric-value tabular-nums">-- km</p>
+          </article>
+
+          <article class="metric-card">
+            <header class="metric-header">
+              <h3 class="metric-label">Cota de nieve</h3>
+              <span class="material-symbols-outlined metric-icon" aria-hidden="true">ac_unit</span>
+            </header>
+            <p id="metric-snow-level" class="metric-value tabular-nums">-- m</p>
+          </article>
+
+          <article class="metric-card">
+            <header class="metric-header">
+              <h3 class="metric-label">Coordenadas</h3>
+              <span class="material-symbols-outlined metric-icon" aria-hidden="true">location_on</span>
+            </header>
+            <p id="metric-coords" class="metric-value tabular-nums">--, --</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Pronóstico de las próximas 24 horas -->
+      <section id="pronostico-24h" class="forecast-section" aria-labelledby="forecast-heading">
+        <header class="section-header">
+          <h2 id="forecast-heading" class="section-title">
+            Próximas 24 horas · <span id="forecast-city-label">---</span>
+          </h2>
+          <p id="forecast-updated-label" class="section-meta tabular-nums">Actualizado a las --:--</p>
+        </header>
+
+        <div id="hourly-forecast-strip" class="hourly-strip" aria-label="Previsión por horas"></div>
+      </section>
+
+      <!-- Mapa de ubicación en Google Maps -->
+      <section id="mapa-ciudad" class="map-section" aria-labelledby="map-heading">
+        <header class="section-header">
+          <h2 id="map-heading" class="section-title">
+            Mapa de ubicación · <span id="map-city-label">---</span>
+          </h2>
+          <a
+            id="map-external-link"
+            class="map-external-link"
+            href="https://www.google.com/maps"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Abrir en Google Maps</span>
+            <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+          </a>
+        </header>
+
+        <div class="map-container">
+          <iframe
+            id="city-map-frame"
+            class="city-map-frame"
+            title="Mapa de la ciudad seleccionada en Google Maps"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Datos meteorológicos proporcionados por Open-Meteo</p>
+      <p>Bruma Nórdica · HTML5, CSS3 y JavaScript nativo</p>
+    </footer>
+  </div>
+
+  <!-- Ventana modal para gestionar y añadir localidades guardadas -->
+  <dialog id="saved-cities-modal" class="cities-dialog" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <header class="dialog-header">
+      <div>
+        <h2 id="modal-title" class="dialog-title">Ciudades guardadas</h2>
+        <p id="modal-desc" class="dialog-desc">Selecciona una localidad para ver su tiempo actual y las próximas 24 horas.</p>
+      </div>
+      <button id="close-modal-btn" type="button" class="btn btn-icon" aria-label="Cerrar ventana">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="dialog-body">
+      <form id="modal-add-city-form" class="modal-add-form" novalidate>
+        <label for="modal-city-input" class="metric-label">Añadir nueva localidad</label>
+        <div class="modal-add-row">
+          <input id="modal-city-input" class="search-input" type="text" placeholder="Ej. Valencia, Granada, Tokio...">
+          <button type="submit" class="btn btn-primary">Añadir</button>
+        </div>
+      </form>
+
+      <div id="modal-feedback" class="status-banner status-banner--info" role="status" aria-live="polite" hidden></div>
+      <ul id="saved-cities-list" class="saved-cities-list" aria-label="Listado de ciudades guardadas"></ul>
+    </div>
+
+    <footer class="dialog-footer">
+      <button id="close-modal-footer-btn" type="button" class="btn btn-outline">Cerrar</button>
+    </footer>
+  </dialog>
+
+  <script type="module" src="./assets/js/main.js"></script>
+</body>
+</html>

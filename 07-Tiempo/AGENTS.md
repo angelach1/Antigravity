@@ -32,6 +32,7 @@ La aplicación web será capaz de mostrar el tiempo actual de una ciudad selecci
   - Hora de la última actualización
   - Visibilidad
   - Cota de nieve
+  - Mapa interactivo de Google Maps centrado en la ciudad seleccionada (integrado en la interfaz sin requerir API key, con enlace para abrirlo en Google Maps)
 
 - Clima próximo 24 horas:
   - Mostrar el tiempo actual de la ciudad seleccionada por el usuario 
@@ -51,8 +52,14 @@ La aplicación web será capaz de mostrar el tiempo actual de una ciudad selecci
   - Poder eliminar una ciudad de la lista guardada.
   - Evitar guardar duplicados
   
-Stack de tecnología:
+- Consideraciones importantes:
+  - La parte de gestionar las localidades, así como la parte de añadir localidades, debe hacerse en una ventana modal.
+  - Aparte tendré el buscador para buscar el tiempo de nuevas localidades.
+  - El diseño de la ventana modal debe ser el mismo que el diseño de la aplicación web
+  - Una vez que tenga guardadas las localidades, podré ir dando click en cada una de ellas para ver el tiempo actual y el tiempo de las próximas 24 horas.
+  - Tanto el clima actual como el pronóstico de las próximas 24 horas se muestran directamente en la vista principal, sin botones ni pestañas de navegación entre vistas.
 
+Stack de tecnología:
 - HTML5
 - CSS3 (sin frameworks)
 - JavaScript (Vanilla, sin frameworks)

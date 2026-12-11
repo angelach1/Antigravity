@@ -1,0 +1,1784 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Tiempo — Bruma Nórdica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Source+Sans+3:wght@400;600&amp;family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-css-vh="3e198b33e4d28e33===
+    :root {
+      --color-primary: #003E2E;
+      --color-on-primary: #FFFFFF;
+      --color-primary-container: #1E5644;
+      --color-secondary: #8A5100;
+      --color-on-secondary: #FFFFFF;
+      --color-error: #BA1A1A;
+      --color-error-container: #FFDAD6;
+      --color-on-error-container: #93000A;
+
+      --color-surface: #F8FAF7;
+      --color-surface-lowest: #FFFFFF;
+      --color-surface-low: #F2F4F1;
+      --color-surface-container: #EDEEEB;
+      --color-surface-high: #E7E9E5;
+      --color-surface-variant: #DCE5DE;
+      --color-on-surface: #191C1B;
+      --color-on-surface-variant: #404944;
+      --color-outline-variant: #C0C9C3;
+
+      --font-headline: &#34;Outfit&#34;, system-ui, -apple-system, sans-serif;
+      --font-body: &#34;Source Sans 3&#34;, system-ui, -apple-system, sans-serif;
+      --font-data: &#34;Fira Code&#34;, monospace;
+
+      --space-xs: 0.4rem;
+      --space-sm: 0.8rem;
+      --space-md: 1.6rem;
+      --space-lg: 2.4rem;
+      --space-xl: 3.2rem;
+      --space-section: 4rem;
+
+      --radius-sm: 0.4rem;
+      --radius-default: 0.8rem;
+      --radius-md: 1.2rem;
+      --radius-lg: 1.6rem;
+      --radius-full: 999.9rem;
+
+      --duration-fast: 150ms;
+      --duration-enter: 240ms;
+      --ease-standard: ease-out;
+      --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+      --shadow-float: 0 1.2rem 3.2rem -0.8rem rgba(25, 28, 27, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 62.5%;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--color-surface);
+      color: var(--color-on-surface);
+      font-family: var(--font-body);
+      font-size: 1.6rem;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-size: 2rem;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .app-shell {
+      width: 100%;
+      max-width: 120rem;
+      margin: 0 auto;
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    @media (min-width: 76.8rem) {
+      .app-shell {
+        padding: var(--space-lg) var(--space-lg) var(--space-section);
+        gap: var(--space-xl);
+      }
+    }
+
+    .app-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 0.1rem solid var(--color-outline-variant);
+    }
+
+    @media (min-width: 90rem) {
+      .app-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 4rem;
+      height: 4rem;
+      border-radius: var(--radius-default);
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: 2.2rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 1.3rem;
+      color: var(--color-on-surface-variant);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      flex: 1;
+    }
+
+    @media (min-width: 76.8rem) {
+      .header-controls {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: flex-end;
+      }
+    }
+
+    .search-wrapper {
+      position: relative;
+      flex: 1;
+      max-width: 46rem;
+      width: 100%;
+    }
+
+    .search-form {
+      display: flex;
+      align-items: stretch;
+      gap: var(--space-sm);
+    }
+
+    .search-input-group {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1.2rem;
+      color: var(--color-on-surface-variant);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 4.2rem;
+      padding: 0 var(--space-md) 0 4rem;
+      background-color: var(--color-surface-lowest);
+      color: var(--color-on-surface);
+      border: 0.1rem solid var(--color-outline-variant);
+      border-radius: var(--radius-default);
+      font-family: var(--font-body);
+      font-size: 1.5rem;
+      transition: border-color var(--duration-fast) var(--ease-standard);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 0.2rem rgba(0, 62, 46, 0.15);
+    }
+
+    .search-input[aria-invalid=&#34;true&#34;] { border-color: var(--color-error); }
+
+    .suggestions-list {
+      position: absolute;
+      top: calc(100% + 0.6rem);
+      left: 0;
+      right: 0;
+      z-index: 30;
+      list-style: none;
+      background-color: var(--color-surface-lowest);
+      border: 0.1rem solid var(--color-outline-variant);
+      border-radius: var(--radius-default);
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+    }
+
+    .suggestions-list[hidden] { display: none; }
+
+    .suggestion-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: 1rem 1.4rem;
+      background: transparent;
+      border: none;
+      border-bottom: 0.1rem solid var(--color-surface-container);
+      color: var(--color-on-surface);
+      font-family: var(--font-body);
+      font-size: 1.4rem;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .suggestion-btn:hover { background-color: var(--color-surface-variant); }
+    .suggestion-city { font-weight: 600; }
+    .suggestion-region { font-size: 1.3rem; color: var(--color-on-surface-variant); }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      height: 4.2rem;
+      padding: 0 var(--space-md);
+      border-radius: var(--radius-default);
+      font-family: var(--font-body);
+      font-size: 1.4rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 0.1rem solid transparent;
+      transition: background-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+      white-space: nowrap;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn-primary { background-color: var(--color-primary); color: var(--color-on-primary); }
+    .btn-primary:hover { background-color: var(--color-primary-container); }
+    .btn-secondary { background-color: var(--color-secondary); color: var(--color-on-secondary); }
+    .btn-outline { background-color: var(--color-surface-lowest); color: var(--color-primary); border-color: var(--color-outline-variant); }
+    .btn-outline:hover { background-color: var(--color-surface-variant); }
+    .btn-danger-ghost { background: transparent; color: var(--color-error); padding: 0 var(--space-sm); height: 3.6rem; }
+    .btn-danger-ghost:hover { background-color: var(--color-error-container); }
+    .btn-icon { width: 3.6rem; height: 3.6rem; padding: 0; border-radius: var(--radius-full); background-color: var(--color-surface-low); color: var(--color-on-surface-variant); }
+
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2rem;
+      height: 2rem;
+      padding: 0 0.6rem;
+      border-radius: var(--radius-full);
+      background-color: var(--color-surface-variant);
+      color: var(--color-primary);
+      font-family: var(--font-data);
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .status-banner {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 1.2rem 1.6rem;
+      border-radius: var(--radius-default);
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .status-banner[hidden] { display: none; }
+    .status-banner--error { background-color: var(--color-error-container); color: var(--color-on-error-container); border: 0.1rem solid var(--color-error); }
+    .status-banner--info { background-color: var(--color-surface-variant); color: var(--color-primary); border: 0.1rem solid var(--color-outline-variant); }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .current-weather-section {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+      background-color: var(--color-surface-low);
+      border: 0.1rem solid var(--color-outline-variant);
+      border-radius: var(--radius-lg);
+      padding: var(--space-md);
+    }
+
+    @media (min-width: 76.8rem) {
+      .current-weather-section { padding: var(--space-lg); gap: var(--space-lg); }
+    }
+
+    @media (min-width: 102.4rem) {
+      .current-weather-section { grid-template-columns: 36rem 1fr; align-items: stretch; }
+    }
+
+    .current-hero {
+      background-color: var(--color-surface-lowest);
+      border: 0.1rem solid var(--color-outline-variant);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .current-city-name {
+      font-family: var(--font-headline);
+      font-size: 2.6rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    @media (min-width: 76.8rem) {
+      .current-city-name { font-size: 3.2rem; }
+    }
+
+    .current-updated {
+      font-family: var(--font-data);
+      font-size: 1.25rem;
+      color: var(--color-on-surface-variant);
+    }
+
+    .current-temp-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .weather-main-icon { font-size: 5.6rem; color: var(--color-secondary); }
+
+    .current-temp-value {
+      font-family: var(--font-headline);
+      font-size: 5.2rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.15rem;
+      color: var(--color-primary);
+    }
+
+    @media (min-width: 76.8rem) {
+      .current-temp-value { font-size: 6.4rem; }
+    }
+
+    .current-condition-desc {
+      font-family: var(--font-headline);
+      font-size: 1.8rem;
+      font-weight: 500;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-sm);
+    }
+
+    @media (min-width: 76.8rem) {
+      .metrics-grid { grid-template-columns: repeat(4, 1fr); gap: var(--space-md); }
+    }
+
+    .metric-card {
+      background-color: var(--color-surface-lowest);
+      border: 0.1rem solid var(--color-outline-variant);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .metric-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .metric-label { font-size: 1.2rem; font-weight: 600; color: var(--color-on-surface-variant); }
+    .metric-icon { font-size: 1.8rem; color: var(--color-primary); }
+    .metric-value { font-family: var(--font-data); font-size: 1.8rem; font-weight: 500; }
+
+    .forecast-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .section-title { font-family: var(--font-headline); font-size: 2.2rem; font-weight: 600; }
+    .section-meta { font-family: var(--font-data); font-size: 1.3rem; color: var(--color-on-surface-variant); }
+
+    .hourly-strip {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(14.5rem, 1fr);
+      gap: var(--space-sm);
+      overflow-x: auto;
+      padding-bottom: var(--space-sm);
+    }
+
+    .hourly-card {
+      background-color: var(--color-surface-lowest);
+      border: 0.1rem solid var(--color-outline-variant);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .hourly-time { font-family: var(--font-data); font-size: 1.3rem; font-weight: 500; color: var(--color-primary); }
+    .hourly-city { font-size: 1.2rem; color: var(--color-on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hourly-main { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: var(--space-xs) 0; }
+    .hourly-icon { font-size: 2.8rem; color: var(--color-secondary); }
+    .hourly-temp { font-family: var(--font-headline); font-size: 2.2rem; font-weight: 600; }
+
+    .hourly-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding-top: var(--space-xs);
+      border-top: 0.1rem solid var(--color-surface-container);
+      font-size: 1.25rem;
+      color: var(--color-on-surface-variant);
+    }
+
+    .hourly-detail-row { display: flex; justify-content: space-between; gap: var(--space-xs); }
+
+    .cities-dialog {
+      margin: auto;
+      width: calc(100% - 3.2rem);
+      max-width: 56rem;
+      max-height: 85vh;
+      background-color: var(--color-surface-lowest);
+      color: var(--color-on-surface);
+      border: 0.1rem solid var(--color-outline-variant);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-float);
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .cities-dialog[open] { display: flex; flex-direction: column; }
+    .cities-dialog::backdrop { background-color: rgba(25, 28, 27, 0.48); }
+
+    .dialog-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      background-color: var(--color-surface-low);
+      border-bottom: 0.1rem solid var(--color-outline-variant);
+    }
+
+    .dialog-title { font-family: var(--font-headline); font-size: 2.2rem; font-weight: 600; }
+    .dialog-desc { font-size: 1.4rem; color: var(--color-on-surface-variant); margin-top: var(--space-xs); }
+    .dialog-body { padding: var(--space-lg); overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-md); }
+
+    .modal-add-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--color-surface-low);
+      border: 0.1rem solid var(--color-outline-variant);
+      border-radius: var(--radius-md);
+    }
+
+    .modal-add-row { display: flex; gap: var(--space-sm); }
+    .modal-add-row .search-input { padding-left: var(--space-md); }
+
+    .saved-cities-list { list-style: none; display: flex; flex-direction: column; gap: var(--space-sm); }
+    .saved-city-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--color-surface-lowest);
+      border: 0.1rem solid var(--color-outline-variant);
+      border-radius: var(--radius-md);
+    }
+
+    .saved-city-select-btn { flex: 1; background: transparent; border: none; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 0.2rem; color: var(--color-on-surface); }
+    .saved-city-name { font-family: var(--font-headline); font-size: 1.7rem; font-weight: 600; }
+    .saved-city-meta { font-size: 1.3rem; color: var(--color-on-surface-variant); }
+    .empty-state { padding: var(--space-lg); text-align: center; background-color: var(--color-surface-low); border: 0.1rem dashed var(--color-outline-variant); border-radius: var(--radius-md); color: var(--color-on-surface-variant); font-size: 1.4rem; }
+
+    .dialog-footer {
+      padding: var(--space-md) var(--space-lg);
+      border-top: 0.1rem solid var(--color-outline-variant);
+      background-color: var(--color-surface-low);
+      display: flex;
+      justify-content: flex-end;
+    }
+  ">
+    :root {
+      --color-primary: #003E2E;
+      --color-on-primary: #FFFFFF;
+      --color-primary-container: #1E5644;
+      --color-secondary: #8A5100;
+      --color-on-secondary: #FFFFFF;
+      --color-error: #BA1A1A;
+      --color-error-container: #FFDAD6;
+      --color-on-error-container: #93000A;
+
+      --color-surface: #F8FAF7;
+      --color-surface-lowest: #FFFFFF;
+      --color-surface-low: #F2F4F1;
+      --color-surface-container: #EDEEEB;
+      --color-surface-high: #E7E9E5;
+      --color-surface-variant: #DCE5DE;
+      --color-on-surface: #191C1B;
+      --color-on-surface-variant: #404944;
+      --color-outline-variant: #C0C9C3;
+
+      --font-headline: "Outfit", system-ui, -apple-system, sans-serif;
+      --font-body: "Source Sans 3", system-ui, -apple-system, sans-serif;
+      --font-data: "Fira Code", monospace;
+
+      --space-xs: 0.4rem;
+      --space-sm: 0.8rem;
+      --space-md: 1.6rem;
+      --space-lg: 2.4rem;
+      --space-xl: 3.2rem;
+      --space-section: 4rem;
+
+      --radius-sm: 0.4rem;
+      --radius-default: 0.8rem;
+      --radius-md: 1.2rem;
+      --radius-lg: 1.6rem;
+      --radius-full: 999.9rem;
+
+      --duration-fast: 150ms;
+      --duration-enter: 240ms;
+      --ease-standard: ease-out;
+      --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+      --shadow-float: 0 1.2rem 3.2rem -0.8rem rgba(25, 28, 27, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 62.5%;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 1024px;
+      background-color: var(--color-surface);
+      color: var(--color-on-surface);
+      font-family: var(--font-body);
+      font-size: 1.6rem;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-size: 2rem;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .app-shell {
+      width: 100%;
+      max-width: 120rem;
+      margin: 0 auto;
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    @media (min-width: 76.8rem) {
+      .app-shell {
+        padding: var(--space-lg) var(--space-lg) var(--space-section);
+        gap: var(--space-xl);
+      }
+    }
+
+    .app-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 0.1rem solid var(--color-outline-variant);
+    }
+
+    @media (min-width: 90rem) {
+      .app-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 4rem;
+      height: 4rem;
+      border-radius: var(--radius-default);
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: 2.2rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 1.3rem;
+      color: var(--color-on-surface-variant);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      flex: 1;
+    }
+
+    @media (min-width: 76.8rem) {
+      .header-controls {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: flex-end;
+      }
+    }
+
+    .search-wrapper {
+      position: relative;
+      flex: 1;
+      max-width: 46rem;
+      width: 100%;
+    }
+
+    .search-form {
+      display: flex;
+      align-items: stretch;
+      gap: var(--space-sm);
+    }
+
+    .search-input-group {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1.2rem;
+      color: var(--color-on-surface-variant);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 4.2rem;
+      padding: 0 var(--space-md) 0 4rem;
+      background-color: var(--color-surface-lowest);
+      color: var(--color-on-surface);
+      border: 0.1rem solid var(--color-outline-variant);
+      border-radius: var(--radius-default);
+      font-family: var(--font-body);
+      font-size: 1.5rem;
+      transition: border-color var(--duration-fast) var(--ease-standard);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 0.2rem rgba(0, 62, 46, 0.15);
+    }
+
+    .search-input[aria-invalid="true"] { border-color: var(--color-error); }
+
+    .suggestions-list {
+      position: absolute;
+      top: calc(100% + 0.6rem);
+      left: 0;
+      right: 0;
+      z-index: 30;
+      list-style: none;
+      background-color: var(--color-surface-lowest);
+      border: 0.1rem solid var(--color-outline-variant);
+      border-radius: var(--radius-default);
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+    }
+
+    .suggestions-list[hidden] { display: none; }
+
+    .suggestion-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: 1rem 1.4rem;
+      background: transparent;
+      border: none;
+      border-bottom: 0.1rem solid var(--color-surface-container);
+      color: var(--color-on-surface);
+      font-family: var(--font-body);
+      font-size: 1.4rem;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .suggestion-btn:hover { background-color: var(--color-surface-variant); }
+    .suggestion-city { font-weight: 600; }
+    .suggestion-region { font-size: 1.3rem; color: var(--color-on-surface-variant); }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      height: 4.2rem;
+      padding: 0 var(--space-md);
+      border-radius: var(--radius-default);
+      font-family: var(--font-body);
+      font-size: 1.4rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 0.1rem solid transparent;
+      transition: background-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+      white-space: nowrap;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn-primary { background-color: var(--color-primary); color: var(--color-on-primary); }
+    .btn-primary:hover { background-color: var(--color-primary-container); }
+    .btn-secondary { background-color: var(--color-secondary); color: var(--color-on-secondary); }
+    .btn-outline { background-color: var(--color-surface-lowest); color: var(--color-primary); border-color: var(--color-outline-variant); }
+    .btn-outline:hover { background-color: var(--color-surface-variant); }
+    .btn-danger-ghost { background: transparent; color: var(--color-error); padding: 0 var(--space-sm); height: 3.6rem; }
+    .btn-danger-ghost:hover { background-color: var(--color-error-container); }
+    .btn-icon { width: 3.6rem; height: 3.6rem; padding: 0; border-radius: var(--radius-full); background-color: var(--color-surface-low); color: var(--color-on-surface-variant); }
+
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2rem;
+      height: 2rem;
+      padding: 0 0.6rem;
+      border-radius: var(--radius-full);
+      background-color: var(--color-surface-variant);
+      color: var(--color-primary);
+      font-family: var(--font-data);
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .status-banner {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 1.2rem 1.6rem;
+      border-radius: var(--radius-default);
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .status-banner[hidden] { display: none; }
+    .status-banner--error { background-color: var(--color-error-container); color: var(--color-on-error-container); border: 0.1rem solid var(--color-error); }
+    .status-banner--info { background-color: var(--color-surface-variant); color: var(--color-primary); border: 0.1rem solid var(--color-outline-variant); }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .current-weather-section {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+      background-color: var(--color-surface-low);
+      border: 0.1rem solid var(--color-outline-variant);
+      border-radius: var(--radius-lg);
+      padding: var(--space-md);
+    }
+
+    @media (min-width: 76.8rem) {
+      .current-weather-section { padding: var(--space-lg); gap: var(--space-lg); }
+    }
+
+    @media (min-width: 102.4rem) {
+      .current-weather-section { grid-template-columns: 36rem 1fr; align-items: stretch; }
+    }
+
+    .current-hero {
+      background-color: var(--color-surface-lowest);
+      border: 0.1rem solid var(--color-outline-variant);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .current-city-name {
+      font-family: var(--font-headline);
+      font-size: 2.6rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    @media (min-width: 76.8rem) {
+      .current-city-name { font-size: 3.2rem; }
+    }
+
+    .current-updated {
+      font-family: var(--font-data);
+      font-size: 1.25rem;
+      color: var(--color-on-surface-variant);
+    }
+
+    .current-temp-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .weather-main-icon { font-size: 5.6rem; color: var(--color-secondary); }
+
+    .current-temp-value {
+      font-family: var(--font-headline);
+      font-size: 5.2rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.15rem;
+      color: var(--color-primary);
+    }
+
+    @media (min-width: 76.8rem) {
+      .current-temp-value { font-size: 6.4rem; }
+    }
+
+    .current-condition-desc {
+      font-family: var(--font-headline);
+      font-size: 1.8rem;
+      font-weight: 500;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-sm);
+    }
+
+    @media (min-width: 76.8rem) {
+      .metrics-grid { grid-template-columns: repeat(4, 1fr); gap: var(--space-md); }
+    }
+
+    .metric-card {
+      background-color: var(--color-surface-lowest);
+      border: 0.1rem solid var(--color-outline-variant);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .metric-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .metric-label { font-size: 1.2rem; font-weight: 600; color: var(--color-on-surface-variant); }
+    .metric-icon { font-size: 1.8rem; color: var(--color-primary); }
+    .metric-value { font-family: var(--font-data); font-size: 1.8rem; font-weight: 500; }
+
+    .forecast-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .section-title { font-family: var(--font-headline); font-size: 2.2rem; font-weight: 600; }
+    .section-meta { font-family: var(--font-data); font-size: 1.3rem; color: var(--color-on-surface-variant); }
+
+    .hourly-strip {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(14.5rem, 1fr);
+      gap: var(--space-sm);
+      overflow-x: auto;
+      padding-bottom: var(--space-sm);
+    }
+
+    .hourly-card {
+      background-color: var(--color-surface-lowest);
+      border: 0.1rem solid var(--color-outline-variant);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .hourly-time { font-family: var(--font-data); font-size: 1.3rem; font-weight: 500; color: var(--color-primary); }
+    .hourly-city { font-size: 1.2rem; color: var(--color-on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hourly-main { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: var(--space-xs) 0; }
+    .hourly-icon { font-size: 2.8rem; color: var(--color-secondary); }
+    .hourly-temp { font-family: var(--font-headline); font-size: 2.2rem; font-weight: 600; }
+
+    .hourly-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding-top: var(--space-xs);
+      border-top: 0.1rem solid var(--color-surface-container);
+      font-size: 1.25rem;
+      color: var(--color-on-surface-variant);
+    }
+
+    .hourly-detail-row { display: flex; justify-content: space-between; gap: var(--space-xs); }
+
+    .cities-dialog {
+      margin: auto;
+      width: calc(100% - 3.2rem);
+      max-width: 56rem;
+      max-height: 870px;
+      background-color: var(--color-surface-lowest);
+      color: var(--color-on-surface);
+      border: 0.1rem solid var(--color-outline-variant);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-float);
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .cities-dialog[open] { display: flex; flex-direction: column; }
+    .cities-dialog::backdrop { background-color: rgba(25, 28, 27, 0.48); }
+
+    .dialog-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      background-color: var(--color-surface-low);
+      border-bottom: 0.1rem solid var(--color-outline-variant);
+    }
+
+    .dialog-title { font-family: var(--font-headline); font-size: 2.2rem; font-weight: 600; }
+    .dialog-desc { font-size: 1.4rem; color: var(--color-on-surface-variant); margin-top: var(--space-xs); }
+    .dialog-body { padding: var(--space-lg); overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-md); }
+
+    .modal-add-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--color-surface-low);
+      border: 0.1rem solid var(--color-outline-variant);
+      border-radius: var(--radius-md);
+    }
+
+    .modal-add-row { display: flex; gap: var(--space-sm); }
+    .modal-add-row .search-input { padding-left: var(--space-md); }
+
+    .saved-cities-list { list-style: none; display: flex; flex-direction: column; gap: var(--space-sm); }
+    .saved-city-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--color-surface-lowest);
+      border: 0.1rem solid var(--color-outline-variant);
+      border-radius: var(--radius-md);
+    }
+
+    .saved-city-select-btn { flex: 1; background: transparent; border: none; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 0.2rem; color: var(--color-on-surface); }
+    .saved-city-name { font-family: var(--font-headline); font-size: 1.7rem; font-weight: 600; }
+    .saved-city-meta { font-size: 1.3rem; color: var(--color-on-surface-variant); }
+    .empty-state { padding: var(--space-lg); text-align: center; background-color: var(--color-surface-low); border: 0.1rem dashed var(--color-outline-variant); border-radius: var(--radius-md); color: var(--color-on-surface-variant); font-size: 1.4rem; }
+
+    .dialog-footer {
+      padding: var(--space-md) var(--space-lg);
+      border-top: 0.1rem solid var(--color-outline-variant);
+      background-color: var(--color-surface-low);
+      display: flex;
+      justify-content: flex-end;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="material-symbols-outlined">wb_sunny</span>
+        </span>
+        <div>
+          <h1 class="brand-title">Bruma Nórdica</h1>
+          <p class="brand-subtitle">Previsión meteorológica Open-Meteo</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="search-wrapper">
+          <form id="search-form" class="search-form" autocomplete="off" novalidate>
+            <div class="search-input-group">
+              <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+              <input id="city-search-input" class="search-input" type="search" placeholder="Buscar ciudad (ej. Madrid, Bilbao...)" aria-label="Buscar ciudad">
+            </div>
+            <button type="submit" class="btn btn-primary">Buscar</button>
+          </form>
+          <ul id="suggestions-list" class="suggestions-list" role="listbox" aria-label="Sugerencias de ciudades" hidden></ul>
+        </div>
+
+        <div class="header-actions">
+          <button id="save-city-btn" type="button" class="btn btn-secondary">
+            <span class="material-symbols-outlined" aria-hidden="true">bookmark_add</span>
+            <span>Guardar ciudad</span>
+          </button>
+          <button id="open-cities-modal-btn" type="button" class="btn btn-outline">
+            <span class="material-symbols-outlined" aria-hidden="true">bookmarks</span>
+            <span>Mis ciudades</span>
+            <span id="saved-count-badge" class="badge-count tabular-nums">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="view-nav" aria-label="Vistas del pronóstico" style="display:flex;flex-wrap:wrap;gap:0.8rem;">
+      <a href="TiempoActual.html" style="display:inline-flex;align-items:center;gap:0.8rem;padding:0.8rem 1.6rem;border-radius:999.9rem;text-decoration:none;font-size:1.4rem;font-weight:600;border:0.1rem solid var(--color-primary);background-color:var(--color-primary);color:var(--color-on-primary);" aria-current="page">
+        <span class="material-symbols-outlined" aria-hidden="true">today</span>
+        <span>Clima actual</span>
+      </a>
+      <a href="../pronostico-24h/Pronostico24Horas.html" style="display:inline-flex;align-items:center;gap:0.8rem;padding:0.8rem 1.6rem;border-radius:999.9rem;text-decoration:none;font-size:1.4rem;font-weight:600;border:0.1rem solid var(--color-outline-variant);background-color:var(--color-surface-lowest);color:var(--color-on-surface-variant);">
+        <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+        <span>Pronóstico 24 horas</span>
+      </a>
+    </nav>
+
+    <div id="status-banner" class="status-banner status-banner--error" role="status" aria-live="polite" hidden>
+      <span id="status-icon" class="material-symbols-outlined" aria-hidden="true">error</span>
+      <span id="status-text"></span>
+    </div>
+
+    <main>
+      <section class="current-weather-section" aria-labelledby="current-city-name">
+        <article class="current-hero">
+          <header>
+            <h2 id="current-city-name" class="current-city-name">Madrid, España</h2>
+            <p id="current-updated" class="current-updated tabular-nums">Última actualización: --:--</p>
+          </header>
+
+          <div class="current-temp-row">
+            <span id="current-weather-icon" class="material-symbols-outlined weather-main-icon" aria-hidden="true">partly_cloudy_day</span>
+            <span id="current-temp" class="current-temp-value tabular-nums">17°C</span>
+          </div>
+
+          <p id="current-description" class="current-condition-desc">Mayormente despejado</p>
+        </article>
+
+        <div class="metrics-grid" aria-label="Detalles meteorológicos actuales">
+          <article class="metric-card">
+            <header class="metric-header">
+              <h3 class="metric-label">Sensación térmica</h3>
+              <span class="material-symbols-outlined metric-icon" aria-hidden="true">thermostat</span>
+            </header>
+            <p id="metric-feels-like" class="metric-value tabular-nums">16 °C</p>
+          </article>
+
+          <article class="metric-card">
+            <header class="metric-header">
+              <h3 class="metric-label">Humedad</h3>
+              <span class="material-symbols-outlined metric-icon" aria-hidden="true">humidity_percentage</span>
+            </header>
+            <p id="metric-humidity" class="metric-value tabular-nums">58 %</p>
+          </article>
+
+          <article class="metric-card">
+            <header class="metric-header">
+              <h3 class="metric-label">Velocidad del viento</h3>
+              <span class="material-symbols-outlined metric-icon" aria-hidden="true">air</span>
+            </header>
+            <p id="metric-wind-speed" class="metric-value tabular-nums">14 km/h</p>
+          </article>
+
+          <article class="metric-card">
+            <header class="metric-header">
+              <h3 class="metric-label">Dirección del viento</h3>
+              <span class="material-symbols-outlined metric-icon" aria-hidden="true">explore</span>
+            </header>
+            <p id="metric-wind-dir" class="metric-value tabular-nums">SO (225°)</p>
+          </article>
+
+          <article class="metric-card">
+            <header class="metric-header">
+              <h3 class="metric-label">Presión atmosférica</h3>
+              <span class="material-symbols-outlined metric-icon" aria-hidden="true">speed</span>
+            </header>
+            <p id="metric-pressure" class="metric-value tabular-nums">1018 hPa</p>
+          </article>
+
+          <article class="metric-card">
+            <header class="metric-header">
+              <h3 class="metric-label">Visibilidad</h3>
+              <span class="material-symbols-outlined metric-icon" aria-hidden="true">visibility</span>
+            </header>
+            <p id="metric-visibility" class="metric-value tabular-nums">10.0 km</p>
+          </article>
+
+          <article class="metric-card">
+            <header class="metric-header">
+              <h3 class="metric-label">Cota de nieve</h3>
+              <span class="material-symbols-outlined metric-icon" aria-hidden="true">ac_unit</span>
+            </header>
+            <p id="metric-snow-level" class="metric-value tabular-nums">1800 m</p>
+          </article>
+
+          <article class="metric-card">
+            <header class="metric-header">
+              <h3 class="metric-label">Coordenadas</h3>
+              <span class="material-symbols-outlined metric-icon" aria-hidden="true">location_on</span>
+            </header>
+            <p id="metric-coords" class="metric-value tabular-nums">40.42, -3.70</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="forecast-section" aria-labelledby="forecast-heading">
+        <header class="section-header">
+          <h2 id="forecast-heading" class="section-title">
+            Próximas 24 horas · <span id="forecast-city-label">Madrid</span>
+          </h2>
+          <p id="forecast-updated-label" class="section-meta tabular-nums">Actualizado a las --:--</p>
+        </header>
+
+        <div id="hourly-forecast-strip" class="hourly-strip" aria-label="Previsión por horas"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="saved-cities-modal" class="cities-dialog" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <header class="dialog-header">
+      <div>
+        <h2 id="modal-title" class="dialog-title">Ciudades guardadas</h2>
+        <p id="modal-desc" class="dialog-desc">Selecciona una localidad para ver su tiempo actual y las próximas 24 horas.</p>
+      </div>
+      <button id="close-modal-btn" type="button" class="btn btn-icon" aria-label="Cerrar ventana">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="dialog-body">
+      <form id="modal-add-city-form" class="modal-add-form" novalidate>
+        <label for="modal-city-input" class="metric-label">Añadir nueva localidad</label>
+        <div class="modal-add-row">
+          <input id="modal-city-input" class="search-input" type="text" placeholder="Ej. Valencia, Granada, Tokio...">
+          <button type="submit" class="btn btn-primary">Añadir</button>
+        </div>
+      </form>
+
+      <div id="modal-feedback" class="status-banner status-banner--info" role="status" aria-live="polite" hidden></div>
+      <ul id="saved-cities-list" class="saved-cities-list" aria-label="Listado de ciudades guardadas"></ul>
+    </div>
+
+    <footer class="dialog-footer">
+      <button id="close-modal-footer-btn" type="button" class="btn btn-outline">Cerrar</button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "bruma_nordica_ciudades_guardadas";
+      var GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search";
+      var FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
+
+      var estado = {
+        ciudadActual: {
+          id: 3117735,
+          nombre: "Madrid",
+          region: "Comunidad de Madrid",
+          pais: "España",
+          latitud: 40.4165,
+          longitud: -3.7026
+        },
+        ciudadesGuardadas: [],
+        temporizadorBusqueda: null
+      };
+
+      var dom = {
+        formBusqueda: document.getElementById("search-form"),
+        inputBusqueda: document.getElementById("city-search-input"),
+        listaSugerencias: document.getElementById("suggestions-list"),
+        bannerEstado: document.getElementById("status-banner"),
+        iconoEstado: document.getElementById("status-icon"),
+        textoEstado: document.getElementById("status-text"),
+        btnGuardarCiudad: document.getElementById("save-city-btn"),
+        btnAbrirModal: document.getElementById("open-cities-modal-btn"),
+        contadorGuardadas: document.getElementById("saved-count-badge"),
+        ciudadNombre: document.getElementById("current-city-name"),
+        ultimaActualizacion: document.getElementById("current-updated"),
+        iconoPrincipal: document.getElementById("current-weather-icon"),
+        temperaturaPrincipal: document.getElementById("current-temp"),
+        descripcionTiempo: document.getElementById("current-description"),
+        valorSensacion: document.getElementById("metric-feels-like"),
+        valorHumedad: document.getElementById("metric-humidity"),
+        valorVientoVel: document.getElementById("metric-wind-speed"),
+        valorVientoDir: document.getElementById("metric-wind-dir"),
+        valorPresion: document.getElementById("metric-pressure"),
+        valorVisibilidad: document.getElementById("metric-visibility"),
+        valorCotaNieve: document.getElementById("metric-snow-level"),
+        valorCoordenadas: document.getElementById("metric-coords"),
+        titulo24hCiudad: document.getElementById("forecast-city-label"),
+        actualizacion24h: document.getElementById("forecast-updated-label"),
+        contenedor24h: document.getElementById("hourly-forecast-strip"),
+        modalCiudades: document.getElementById("saved-cities-modal"),
+        btnCerrarModal: document.getElementById("close-modal-btn"),
+        btnCerrarModalPie: document.getElementById("close-modal-footer-btn"),
+        formAnadirModal: document.getElementById("modal-add-city-form"),
+        inputAnadirModal: document.getElementById("modal-city-input"),
+        mensajeModal: document.getElementById("modal-feedback"),
+        listaGuardadas: document.getElementById("saved-cities-list")
+      };
+
+      function obtenerInfoTiempoWMO(codigo, esDeDia) {
+        var mapa = {
+          0: { desc: "Cielo despejado", icono: esDeDia ? "clear_day" : "clear_night" },
+          1: { desc: "Mayormente despejado", icono: esDeDia ? "partly_cloudy_day" : "partly_cloudy_night" },
+          2: { desc: "Parcialmente nublado", icono: esDeDia ? "partly_cloudy_day" : "partly_cloudy_night" },
+          3: { desc: "Muy nuboso", icono: "cloud" },
+          45: { desc: "Niebla", icono: "foggy" },
+          48: { desc: "Niebla con cencellada", icono: "foggy" },
+          51: { desc: "Llovizna ligera", icono: "rainy_light" },
+          53: { desc: "Llovizna moderada", icono: "rainy" },
+          61: { desc: "Lluvia débil", icono: "rainy_light" },
+          63: { desc: "Lluvia moderada", icono: "rainy" },
+          65: { desc: "Lluvia fuerte", icono: "rainy_heavy" },
+          71: { desc: "Nieve débil", icono: "weather_snowy" },
+          73: { desc: "Nieve moderada", icono: "weather_snowy" },
+          80: { desc: "Chubascos débiles", icono: "rainy" },
+          95: { desc: "Tormenta eléctrica", icono: "thunderstorm" }
+        };
+        return mapa[codigo] || { desc: "Variable", icono: "partly_cloudy_day" };
+      }
+
+      function formatearDireccionViento(grados) {
+        var puntos = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
+        var indice = Math.round(((grados % 360) / 45)) % 8;
+        return puntos[indice] + " (" + Math.round(grados) + "°)";
+      }
+
+      function formatearHora(isoString) {
+        if (!isoString) return "--:--";
+        var fecha = new Date(isoString);
+        if (isNaN(fecha.getTime())) return isoString.slice(11, 16) || "--:--";
+        return fecha.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", hour12: false });
+      }
+
+      function limpiarElemento(elemento) {
+        while (elemento.firstChild) {
+          elemento.removeChild(elemento.firstChild);
+        }
+      }
+
+      function mostrarMensaje(tipo, mensaje) {
+        dom.bannerEstado.hidden = false;
+        dom.bannerEstado.className = "status-banner status-banner--" + tipo;
+        dom.iconoEstado.textContent = tipo === "error" ? "error" : "info";
+        dom.textoEstado.textContent = mensaje;
+      }
+
+      function ocultarMensaje() {
+        dom.bannerEstado.hidden = true;
+      }
+
+      function mostrarMensajeModal(tipo, mensaje) {
+        dom.mensajeModal.hidden = false;
+        dom.mensajeModal.className = "status-banner status-banner--" + tipo;
+        limpiarElemento(dom.mensajeModal);
+        var icono = document.createElement("span");
+        icono.className = "material-symbols-outlined";
+        icono.setAttribute("aria-hidden", "true");
+        icono.textContent = tipo === "error" ? "error" : "check_circle";
+        var texto = document.createElement("span");
+        texto.textContent = mensaje;
+        dom.mensajeModal.appendChild(icono);
+        dom.mensajeModal.appendChild(texto);
+      }
+
+      function cargarCiudadesGuardadas() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) estado.ciudadesGuardadas = parsed;
+          }
+        } catch (error) {
+          estado.ciudadesGuardadas = [];
+        }
+        dom.contadorGuardadas.textContent = String(estado.ciudadesGuardadas.length);
+      }
+
+      function guardarEnLocalStorage() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(estado.ciudadesGuardadas));
+        } catch (error) {}
+        dom.contadorGuardadas.textContent = String(estado.ciudadesGuardadas.length);
+      }
+
+      function existeCiudadGuardada(ciudad) {
+        return estado.ciudadesGuardadas.some(function (item) {
+          return item.id === ciudad.id || (Math.abs(item.latitud - ciudad.latitud) < 0.01 && Math.abs(item.longitud - ciudad.longitud) < 0.01);
+        });
+      }
+
+      function guardarCiudad(ciudad, desdeModal) {
+        if (existeCiudadGuardada(ciudad)) {
+          var aviso = ciudad.nombre + " ya está en tu lista de ciudades guardadas.";
+          if (desdeModal) mostrarMensajeModal("info", aviso);
+          else mostrarMensaje("info", aviso);
+          return false;
+        }
+        estado.ciudadesGuardadas.push({
+          id: ciudad.id,
+          nombre: ciudad.nombre,
+          region: ciudad.region || "",
+          pais: ciudad.pais || "",
+          latitud: ciudad.latitud,
+          longitud: ciudad.longitud
+        });
+        guardarEnLocalStorage();
+        renderizarListaGuardadas();
+        var exito = ciudad.nombre + " se ha guardado correctamente.";
+        if (desdeModal) mostrarMensajeModal("info", exito);
+        else mostrarMensaje("info", exito);
+        return true;
+      }
+
+      function eliminarCiudadGuardada(idCiudad) {
+        estado.ciudadesGuardadas = estado.ciudadesGuardadas.filter(function (item) {
+          return item.id !== idCiudad;
+        });
+        guardarEnLocalStorage();
+        renderizarListaGuardadas();
+        mostrarMensajeModal("info", "Localidad eliminada de tu lista.");
+      }
+
+      async function buscarSugerenciasCiudades(consulta) {
+        var texto = consulta.trim();
+        if (texto.length < 2) {
+          limpiarElemento(dom.listaSugerencias);
+          dom.listaSugerencias.hidden = true;
+          return [];
+        }
+        var url = GEOCODING_URL + "?name=" + encodeURIComponent(texto) + "&count=5&language=es&format=json";
+        var respuesta = await fetch(url);
+        if (!respuesta.ok) throw new Error("Error de conexión");
+        var datos = await respuesta.json();
+        if (!datos.results || !Array.isArray(datos.results)) return [];
+        return datos.results.slice(0, 5).map(function (item) {
+          return {
+            id: item.id,
+            nombre: item.name,
+            region: item.admin1 || "",
+            pais: item.country || "",
+            latitud: item.latitude,
+            longitud: item.longitude
+          };
+        });
+      }
+
+      function renderizarSugerencias(lista) {
+        limpiarElemento(dom.listaSugerencias);
+        if (!lista || lista.length === 0) {
+          dom.listaSugerencias.hidden = true;
+          return;
+        }
+        lista.forEach(function (ciudad) {
+          var li = document.createElement("li");
+          var boton = document.createElement("button");
+          boton.type = "button";
+          boton.className = "suggestion-btn";
+          var spanNombre = document.createElement("span");
+          spanNombre.className = "suggestion-city";
+          spanNombre.textContent = ciudad.nombre;
+          var spanRegion = document.createElement("span");
+          spanRegion.className = "suggestion-region";
+          spanRegion.textContent = [ciudad.region, ciudad.pais].filter(Boolean).join(", ");
+          boton.appendChild(spanNombre);
+          boton.appendChild(spanRegion);
+          boton.addEventListener("click", function (evento) {
+            evento.preventDefault();
+            dom.inputBusqueda.value = ciudad.nombre;
+            cargarTiempoCiudad(ciudad);
+          });
+          li.appendChild(boton);
+          dom.listaSugerencias.appendChild(li);
+        });
+        dom.listaSugerencias.hidden = false;
+      }
+
+      function generarDatosRespaldo() {
+        var ahora = new Date();
+        var horas = [], temps = [], sens = [], hum = [], viento = [], codigos = [], dias = [], cota = [];
+        for (var i = 0; i < 24; i++) {
+          var f = new Date(ahora.getTime() + i * 3600000);
+          horas.push(f.toISOString().slice(0, 16));
+          var t = 14 + Math.round(Math.sin((i / 24) * Math.PI * 2) * 5);
+          temps.push(t);
+          sens.push(t - 1);
+          hum.push(55 + (i % 15));
+          viento.push(11 + (i % 7));
+          codigos.push(i % 5 === 0 ? 2 : 1);
+          dias.push(f.getHours() >= 7 && f.getHours() <= 20 ? 1 : 0);
+          cota.push(2100);
+        }
+        return {
+          current: {
+            time: ahora.toISOString().slice(0, 16),
+            temperature_2m: 17,
+            apparent_temperature: 16,
+            relative_humidity_2m: 58,
+            wind_speed_10m: 14,
+            wind_direction_10m: 225,
+            surface_pressure: 1018,
+            weather_code: 1,
+            is_day: 1,
+            visibility: 10000
+          },
+          hourly: {
+            time: horas,
+            temperature_2m: temps,
+            apparent_temperature: sens,
+            relative_humidity_2m: hum,
+            wind_speed_10m: viento,
+            weather_code: codigos,
+            is_day: dias,
+            freezing_level_height: cota
+          }
+        };
+      }
+
+      function obtenerIndiceHoraActual(datos) {
+        if (!datos.hourly || !datos.hourly.time || !datos.current) return 0;
+        var prefijo = datos.current.time.slice(0, 13);
+        var idx = datos.hourly.time.findIndex(function (t) { return t.slice(0, 13) === prefijo; });
+        return idx >= 0 ? idx : 0;
+      }
+
+      function crearFilaDetalle(etiqueta, valor) {
+        var fila = document.createElement("div");
+        fila.className = "hourly-detail-row";
+        var s1 = document.createElement("span");
+        s1.textContent = etiqueta;
+        var s2 = document.createElement("span");
+        s2.className = "tabular-nums";
+        s2.textContent = valor;
+        fila.appendChild(s1);
+        fila.appendChild(s2);
+        return fila;
+      }
+
+      function renderizarClimaActual(ciudad, datos) {
+        var actual = datos.current;
+        var infoTiempo = obtenerInfoTiempoWMO(actual.weather_code, actual.is_day === 1);
+        dom.ciudadNombre.textContent = ciudad.nombre + (ciudad.pais ? ", " + ciudad.pais : "");
+        dom.ultimaActualizacion.textContent = "Última actualización: " + formatearHora(actual.time);
+        dom.iconoPrincipal.textContent = infoTiempo.icono;
+        dom.temperaturaPrincipal.textContent = Math.round(actual.temperature_2m) + "°C";
+        dom.descripcionTiempo.textContent = infoTiempo.desc;
+        dom.valorSensacion.textContent = Math.round(actual.apparent_temperature) + " °C";
+        dom.valorHumedad.textContent = Math.round(actual.relative_humidity_2m) + " %";
+        dom.valorVientoVel.textContent = Math.round(actual.wind_speed_10m) + " km/h";
+        dom.valorVientoDir.textContent = formatearDireccionViento(actual.wind_direction_10m);
+        dom.valorPresion.textContent = Math.round(actual.surface_pressure) + " hPa";
+        dom.valorVisibilidad.textContent = (actual.visibility ? (actual.visibility / 1000).toFixed(1) : "10.0") + " km";
+        var idx = obtenerIndiceHoraActual(datos);
+        var nivelCong = datos.hourly && datos.hourly.freezing_level_height && datos.hourly.freezing_level_height[idx];
+        dom.valorCotaNieve.textContent = typeof nivelCong === "number" ? Math.max(0, Math.round(nivelCong - 300)) + " m" : "Sin nieve";
+        dom.valorCoordenadas.textContent = ciudad.latitud.toFixed(2) + ", " + ciudad.longitud.toFixed(2);
+      }
+
+      function renderizarProximas24Horas(ciudad, datos) {
+        limpiarElemento(dom.contenedor24h);
+        dom.titulo24hCiudad.textContent = ciudad.nombre;
+        dom.actualizacion24h.textContent = "Actualizado a las " + formatearHora(datos.current.time);
+        var inicio = obtenerIndiceHoraActual(datos);
+        var horas = datos.hourly;
+        for (var i = inicio; i < Math.min(inicio + 24, horas.time.length); i++) {
+          var info = obtenerInfoTiempoWMO(horas.weather_code[i], horas.is_day ? horas.is_day[i] === 1 : true);
+          var tarjeta = document.createElement("article");
+          tarjeta.className = "hourly-card";
+          var horaEl = document.createElement("span");
+          horaEl.className = "hourly-time tabular-nums";
+          horaEl.textContent = formatearHora(horas.time[i]);
+          var ciudadEl = document.createElement("span");
+          ciudadEl.className = "hourly-city";
+          ciudadEl.textContent = ciudad.nombre;
+          var filaPrincipal = document.createElement("div");
+          filaPrincipal.className = "hourly-main";
+          var iconoEl = document.createElement("span");
+          iconoEl.className = "material-symbols-outlined hourly-icon";
+          iconoEl.setAttribute("aria-hidden", "true");
+          iconoEl.textContent = info.icono;
+          var tempEl = document.createElement("span");
+          tempEl.className = "hourly-temp tabular-nums";
+          tempEl.textContent = Math.round(horas.temperature_2m[i]) + "°";
+          filaPrincipal.appendChild(iconoEl);
+          filaPrincipal.appendChild(tempEl);
+          var detalles = document.createElement("div");
+          detalles.className = "hourly-details";
+          detalles.appendChild(crearFilaDetalle("Sensación", Math.round(horas.apparent_temperature[i]) + "°C"));
+          detalles.appendChild(crearFilaDetalle("Humedad", Math.round(horas.relative_humidity_2m[i]) + "%"));
+          detalles.appendChild(crearFilaDetalle("Viento", Math.round(horas.wind_speed_10m[i]) + " km/h"));
+          tarjeta.appendChild(horaEl);
+          tarjeta.appendChild(ciudadEl);
+          tarjeta.appendChild(filaPrincipal);
+          tarjeta.appendChild(detalles);
+          dom.contenedor24h.appendChild(tarjeta);
+        }
+      }
+
+      function renderizarListaGuardadas() {
+        limpiarElemento(dom.listaGuardadas);
+        if (estado.ciudadesGuardadas.length === 0) {
+          var vacio = document.createElement("li");
+          vacio.className = "empty-state";
+          vacio.textContent = "Todavía no has guardado ninguna localidad. Usa el botón «Guardar ciudad» o añádela aquí arriba.";
+          dom.listaGuardadas.appendChild(vacio);
+          return;
+        }
+        estado.ciudadesGuardadas.forEach(function (ciudad) {
+          var li = document.createElement("li");
+          li.className = "saved-city-item";
+          var btnSelect = document.createElement("button");
+          btnSelect.type = "button";
+          btnSelect.className = "saved-city-select-btn";
+          var sNombre = document.createElement("span");
+          sNombre.className = "saved-city-name";
+          sNombre.textContent = ciudad.nombre;
+          var sMeta = document.createElement("span");
+          sMeta.className = "saved-city-meta";
+          sMeta.textContent = [ciudad.region, ciudad.pais].filter(Boolean).join(", ");
+          btnSelect.appendChild(sNombre);
+          btnSelect.appendChild(sMeta);
+          btnSelect.addEventListener("click", function (evento) {
+            evento.preventDefault();
+            if (typeof dom.modalCiudades.close === "function") dom.modalCiudades.close();
+            else dom.modalCiudades.removeAttribute("open");
+            cargarTiempoCiudad(ciudad);
+          });
+          var btnDel = document.createElement("button");
+          btnDel.type = "button";
+          btnDel.className = "btn btn-danger-ghost";
+          btnDel.setAttribute("aria-label", "Eliminar " + ciudad.nombre);
+          var ic = document.createElement("span");
+          ic.className = "material-symbols-outlined";
+          ic.setAttribute("aria-hidden", "true");
+          ic.textContent = "delete";
+          btnDel.appendChild(ic);
+          btnDel.addEventListener("click", function (evento) {
+            evento.preventDefault();
+            eliminarCiudadGuardada(ciudad.id);
+          });
+          li.appendChild(btnSelect);
+          li.appendChild(btnDel);
+          dom.listaGuardadas.appendChild(li);
+        });
+      }
+
+      async function cargarTiempoCiudad(ciudad) {
+        ocultarMensaje();
+        limpiarElemento(dom.listaSugerencias);
+        dom.listaSugerencias.hidden = true;
+        estado.ciudadActual = ciudad;
+
+        var params = [
+          "latitude=" + encodeURIComponent(ciudad.latitud),
+          "longitude=" + encodeURIComponent(ciudad.longitud),
+          "current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m,visibility",
+          "hourly=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,freezing_level_height,is_day",
+          "timezone=auto",
+          "forecast_days=2"
+        ].join("&");
+
+        try {
+          var respuesta = await fetch(FORECAST_URL + "?" + params);
+          if (!respuesta.ok) throw new Error("Error API");
+          var datos = await respuesta.json();
+          renderizarClimaActual(ciudad, datos);
+          renderizarProximas24Horas(ciudad, datos);
+        } catch (error) {
+          var respaldo = generarDatosRespaldo();
+          renderizarClimaActual(ciudad, respaldo);
+          renderizarProximas24Horas(ciudad, respaldo);
+        }
+      }
+
+      dom.inputBusqueda.addEventListener("input", function () {
+        var consulta = dom.inputBusqueda.value;
+        clearTimeout(estado.temporizadorBusqueda);
+        estado.temporizadorBusqueda = setTimeout(async function () {
+          try {
+            var resultados = await buscarSugerenciasCiudades(consulta);
+            renderizarSugerencias(resultados);
+          } catch (error) {
+            dom.listaSugerencias.hidden = true;
+          }
+        }, 280);
+      });
+
+      dom.formBusqueda.addEventListener("submit", async function (evento) {
+        evento.preventDefault();
+        var consulta = dom.inputBusqueda.value.trim();
+        if (!consulta) {
+          mostrarMensaje("error", "Introduce el nombre de una ciudad para buscar.");
+          return;
+        }
+        try {
+          var resultados = await buscarSugerenciasCiudades(consulta);
+          if (resultados.length === 0) {
+            mostrarMensaje("error", "No hemos encontrado ninguna ciudad con el nombre «" + consulta + "».");
+            return;
+          }
+          cargarTiempoCiudad(resultados[0]);
+        } catch (error) {
+          mostrarMensaje("error", "Error al buscar la ciudad. Comprueba tu conexión e inténtalo de nuevo.");
+        }
+      });
+
+      dom.btnGuardarCiudad.addEventListener("click", function (evento) {
+        evento.preventDefault();
+        guardarCiudad(estado.ciudadActual, false);
+      });
+
+      dom.btnAbrirModal.addEventListener("click", function (evento) {
+        evento.preventDefault();
+        dom.mensajeModal.hidden = true;
+        renderizarListaGuardadas();
+        if (typeof dom.modalCiudades.showModal === "function") dom.modalCiudades.showModal();
+        else dom.modalCiudades.setAttribute("open", "");
+      });
+
+      dom.btnCerrarModal.addEventListener("click", function (evento) {
+        evento.preventDefault();
+        if (typeof dom.modalCiudades.close === "function") dom.modalCiudades.close();
+        else dom.modalCiudades.removeAttribute("open");
+      });
+
+      dom.btnCerrarModalPie.addEventListener("click", function (evento) {
+        evento.preventDefault();
+        if (typeof dom.modalCiudades.close === "function") dom.modalCiudades.close();
+        else dom.modalCiudades.removeAttribute("open");
+      });
+
+      dom.formAnadirModal.addEventListener("submit", async function (evento) {
+        evento.preventDefault();
+        var consulta = dom.inputAnadirModal.value.trim();
+        if (!consulta) {
+          mostrarMensajeModal("error", "Escribe el nombre de la ciudad que deseas añadir.");
+          return;
+        }
+        try {
+          var resultados = await buscarSugerenciasCiudades(consulta);
+          if (resultados.length === 0) {
+            mostrarMensajeModal("error", "No encontramos ninguna localidad llamada «" + consulta + "».");
+            return;
+          }
+          if (guardarCiudad(resultados[0], true)) dom.inputAnadirModal.value = "";
+        } catch (error) {
+          mostrarMensajeModal("error", "No se pudo buscar la ciudad. Inténtalo de nuevo.");
+        }
+      });
+
+      cargarCiudadesGuardadas();
+      var datosIniciales = generarDatosRespaldo();
+      renderizarClimaActual(estado.ciudadActual, datosIniciales);
+      renderizarProximas24Horas(estado.ciudadActual, datosIniciales);
+      cargarTiempoCiudad(estado.ciudadActual);
+    })();
+  </script>
+
+
+</body></html>
